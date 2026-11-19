@@ -62,15 +62,6 @@
     "deploy": "gh-pages -d build -a",
     "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%/&vite build&gh-pages -d build --dest %npm_config_pagename%"
   },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not ie <= 11",
-    "not op_mini all"
-  ],
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
     "dotenv": "^8.2.0",
@@ -84,12 +75,5 @@
     "merge-stream": "^2.0.0",
     "sass": "^1.108.2",
     "vite": "^8.3.8"
-  },
-  "allowScripts": {
-    "@parcel/watcher@2.6.0": true,
-    "core-js@2.6.12": true,
-    "core-js@3.51.0": true,
-    "core-js-pure@3.51.0": true,
-    "es5-ext@0.10.64": true
   }
 }
