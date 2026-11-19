@@ -15,9 +15,9 @@ export default defineConfig({
     plugins: [react()],
     resolve: {
         alias: {
-            "Editor": path.resolve(__dirname, "src/Editor"),
-            "resources": path.resolve(__dirname, "src/resources"),
-            "files": path.resolve(__dirname, "src/files")
+            "Editor": path.resolve(import.meta.dirname, "src/Editor"),
+            "resources": path.resolve(import.meta.dirname, "src/resources"),
+            "files": path.resolve(import.meta.dirname, "src/files")
         },
     }
 });
