@@ -25,7 +25,7 @@ export default function WickTextInput (props) {
         if (fullIsValid(val)) { val = internalCleanup(val) }
 
         setDisplayValue(val);
-    }, [props.value])
+    }, [props.value]) // eslint-disable-line react-hooks/exhaustive-deps
 
     function wrappedOnChange (val) {
         props.onChange && props.onChange(val);
