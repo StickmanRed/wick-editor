@@ -59,7 +59,7 @@
     "engine-tests": "cd engine; python -m SimpleHTTPServer 9999",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build -a",
-    "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%&vite build&gh-pages -d build --dest %npm_config_pagename%"
+    "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%/&vite build&gh-pages -d build --dest %npm_config_pagename%"
   },
   "eslintConfig": {
     "extends": "react-app"
