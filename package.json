@@ -4,7 +4,6 @@
   "author": "Wicklets LLC",
   "private": true,
   "homepage": "https://stickmanred.github.io/wick-editor",
-  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/StickmanRed/wick-editor.git"
