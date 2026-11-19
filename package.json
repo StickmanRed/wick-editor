@@ -18,7 +18,6 @@
     "console-feed": "^3.1.10",
     "file-saver": "^2.0.0",
     "localforage": "^1.7.3",
-    "node-sass": "^4.9.4",
     "query-string": "^6.9.0",
     "rc-slider": "^8.6.3",
     "react": "^16.13.1",
@@ -39,7 +38,7 @@
     "react-reflex": "^3.0.6",
     "react-resize-detector": "^3.1.3",
     "react-rnd": "^10.2.3",
-    "react-scripts": "2.0.5",
+    "react-scripts": "5.0.1",
     "react-select": "^2.1.0",
     "react-sizeme": "^2.6.12",
     "react-spinners": "^0.9.0",
@@ -80,12 +79,20 @@
   ],
   "devDependencies": {
     "dotenv": "^8.2.0",
-    "gh-pages": "^2.2.0",
+    "gh-pages": "^5.0.0",
     "gulp": "^4.0.2",
     "gulp-babel": "^8.0.0",
     "gulp-concat": "^2.6.1",
     "gulp-header": "^2.0.9",
     "gulp-rename": "^2.0.0",
-    "gulp-uglify": "^3.0.2"
+    "gulp-uglify": "^3.0.2",
+    "sass": "^1.108.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "core-js@2.6.12": true,
+    "core-js@3.51.0": true,
+    "core-js-pure@3.51.0": true,
+    "es5-ext@0.10.64": true
   }
 }
