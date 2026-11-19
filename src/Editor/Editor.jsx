@@ -28,7 +28,6 @@ import { HTML5Backend } from 'react-dnd-html5-backend'
 import { DndProvider } from 'react-dnd'
 import 'react-reflex/styles.css'
 import { ReflexContainer, ReflexSplitter, ReflexElement } from 'react-reflex'
-import { throttle } from 'underscore';
 import localForage from 'localforage';
 import 'react-toastify/dist/ReactToastify.css';
 import { toast } from 'react-toastify';
@@ -64,6 +63,20 @@ import classNames from 'classnames';
 function ResizeTrigger({ onResize, children }) {
     const { ref } = useResizeDetector({ onResize });
     return <div ref={ref} style={{ width: '100%', height: '100%' }}>{children}</div>;
+}
+
+// Throttle with { trailing: true }
+function throttle (func, interval) {
+  let last = 0, timeout = null;
+  return function (...args) {
+    if (Date.now() - last >= interval) {
+      if (timeout) { clearTimeout(timeout); timeout = null; }
+      func.apply(this, args);
+      last = Date.now();
+    }
+    else if (!timeout)
+      timeout = setTimeout(() => { func.apply(this, args); timeout = null }, interval);
+  }
 }
 
 class Editor extends EditorCore {
@@ -189,14 +202,14 @@ class Editor extends EditorCore {
     this.RESIZE_THROTTLE_AMOUNT_MS = 100;
     this.WINDOW_RESIZE_THROTTLE_AMOUNT_MS = 300;
     this.resizeProps = {
-      onStopResize: throttle(this.onStopResize, this.resizeThrottleAmount),
-      onStopPopoutOutlinerResize: throttle(this.onStopPopoutOutlinerResize, this.resizeThrottleAmount),
-      onStopInspectorResize: throttle(this.onStopInspectorResize, this.resizeThrottleAmount),
-      onStopAssetLibraryResize: throttle(this.onStopAssetLibraryResize, this.resizeThrottleAmount),
-      onStopTimelineResize: throttle(this.onStopTimelineResize, this.resizeThrottleAmount),
-      onStopCodeEditorResize: throttle(this.onStopCodeEditorResize, this.resizeThrottleAmount),
-      onResize: throttle(this.onResize, this.resizeThrottleAmount),
-      onWindowResize: throttle(this.onWindowResize, this.windowResizeThrottleAmount),
+      onStopResize: throttle(this.onStopResize, this.RESIZE_THROTTLE_AMOUNT_MS),
+      onStopPopoutOutlinerResize: throttle(this.onStopPopoutOutlinerResize, this.RESIZE_THROTTLE_AMOUNT_MS),
+      onStopInspectorResize: throttle(this.onStopInspectorResize, this.RESIZE_THROTTLE_AMOUNT_MS),
+      onStopAssetLibraryResize: throttle(this.onStopAssetLibraryResize, this.RESIZE_THROTTLE_AMOUNT_MS),
+      onStopTimelineResize: throttle(this.onStopTimelineResize, this.RESIZE_THROTTLE_AMOUNT_MS),
+      onStopCodeEditorResize: throttle(this.onStopCodeEditorResize, this.RESIZE_THROTTLE_AMOUNT_MS),
+      onResize: throttle(this.onResize, this.RESIZE_THROTTLE_AMOUNT_MS),
+      onWindowResize: throttle(this.onWindowResize, this.WINDOW_RESIZE_THROTTLE_AMOUNT_MS),
     };
     window.addEventListener("resize", this.resizeProps.onWindowResize);
 

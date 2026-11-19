@@ -38,8 +38,7 @@
     "react-toastify": "^4.5.2",
     "react-tooltip": "^4.2.7",
     "reactstrap": "^6.5.0",
-    "tinycolor2": "^1.4.1",
-    "underscore": "^1.13.7"
+    "tinycolor2": "^1.4.1"
   },
   "scripts": {
     "start": "vite",
