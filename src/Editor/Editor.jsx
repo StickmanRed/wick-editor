@@ -32,7 +32,7 @@ import { throttle } from 'underscore';
 import localForage from 'localforage';
 import 'react-toastify/dist/ReactToastify.css';
 import { toast } from 'react-toastify';
-import { SizeMe } from 'react-sizeme';
+import { useResizeDetector } from 'react-resize-detector';
 
 import HotKeyInterface from './hotKeyMap';
 import ActionMapInterface from './actionMap';
@@ -59,6 +59,12 @@ import EditorWrapper from './EditorWrapper';
 import { version } from '../../package.json';
 
 import classNames from 'classnames';
+
+// https://github.com/Candlestickers/Candlestick/pull/174
+function ResizeTrigger({ onResize, children }) {
+    const { ref } = useResizeDetector({ onResize });
+    return <div ref={ref} style={{ width: '100%', height: '100%' }}>{children}</div>;
+}
 
 class Editor extends EditorCore {
   constructor () {
@@ -1020,9 +1026,8 @@ class Editor extends EditorCore {
                         {/*Canvas*/}
                         <ReflexElement {...this.resizeProps}>
                           <DockedPanel>
-                            <SizeMe>{({ size }) => {
-                              this.project.view.render();
-                              return (<Canvas
+                            <ResizeTrigger onResize={() => { this.project.view.render(); }}>
+                              <Canvas
                                 editor={this}
                                 project={this.project}
                                 projectDidChange={this.projectDidChange}
@@ -1035,8 +1040,8 @@ class Editor extends EditorCore {
                                 createAssets={this.createAssets} 
                                 importProjectAsWickFile={this.importProjectAsWickFile}
                                 onRef={ref => this.canvasComponent = ref}
-                              />);}}
-                            </SizeMe>
+                              />
+                            </ResizeTrigger>
                             
                             <CanvasTransforms
                               onionSkinEnabled={this.project.onionSkinEnabled}
