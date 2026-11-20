@@ -18,7 +18,7 @@
  */
 
 import React, { Component } from 'react';
-import { Popover } from 'reactstrap';
+//import { Popover } from 'reactstrap';
 import './_popupmenu.scss'
 
 import classNames from 'classnames';
@@ -26,7 +26,7 @@ import classNames from 'classnames';
 class PopupMenu extends Component {
   render() {
     return (
-      <Popover
+      /*<Popover
         placement="bottom"
         isOpen={this.props.isOpen}
         toggle={this.props.toggle}
@@ -35,7 +35,8 @@ class PopupMenu extends Component {
         className={classNames("popup-menu-popover", this.props.mobile && "mobile")}
       >
         {this.props.children}
-      </Popover>
+      </Popover>*/
+      <></>
     )
   }
 }

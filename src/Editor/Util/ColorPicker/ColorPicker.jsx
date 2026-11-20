@@ -18,14 +18,14 @@
  */
 
 import React, { useState } from 'react';
-import { Popover } from 'reactstrap';
+//import { Popover } from 'reactstrap';
 import WickColorPicker from 'Editor/Util/ColorPicker/WickColorPicker';
 import { CHECKERBOARD_URL } from 'Editor/Util/ColorPicker/ColorPickerComponents/ColorPickerComponents';
 
 import './_colorpicker.scss';
 
 // Check if mouseclick started on popover
-const oldComponentDidMount = Popover.prototype.componentDidMount;
+/*const oldComponentDidMount = Popover.prototype.componentDidMount;
 Popover.prototype.componentDidMount = function () {
   this.downPopover = false;
   this.handleDocumentMouseDown = (e) => {
@@ -68,7 +68,7 @@ Popover.prototype.toggle = function (e, data) {
   }
 
   return this.props.toggle(e, data);
-}
+}*/
 
 function arraysEqual(arr1, arr2) {
   if (arr1 === arr2) return true;
@@ -192,7 +192,7 @@ export default function ColorPicker (props) {
         }}>
           <div className="btn-color-picker-background-opaque"
             style={{ backgroundImage: colorCSSOpaque }} />
-          <Popover
+          {/*<Popover
             tabIndex={-1}
             id={popoverID}
             placement={props.placement}
@@ -222,7 +222,7 @@ export default function ColorPicker (props) {
               lastColorsUsed={props.lastColorsUsed}
               updateLastColors={props.updateLastColors}
             />
-          </Popover>
+          </Popover>*/}
       </button>
   )
 }
