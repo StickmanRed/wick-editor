@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Popover } from 'reactstrap';
+//import { Popover } from 'reactstrap';
 
 import WickInput from 'Editor/Util/WickInput/WickInput';
 import ToolIcon from 'Editor/Util/ToolIcon/ToolIcon';
@@ -28,7 +28,7 @@ export default function SettingsNumericSlider (props) {
         value={props.value}
         {...props.inputRestrictions}
       /></div>
-      <Popover
+      {/*<Popover
         className="settings-numeric-slider-popover"
         isOpen={sliderOn}
         toggle={() => {setSliderOn(!sliderOn)}}
@@ -45,7 +45,7 @@ export default function SettingsNumericSlider (props) {
             value={props.value}
             {...props.inputRestrictions} />
         </div>
-      </Popover>
+      </Popover>*/}
     </div>
   )
 }
