@@ -17,58 +17,12 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { useState } from 'react';
-//import { Popover } from 'reactstrap';
+import React, { useEffect, useRef, useState } from 'react';
+import { Popover } from '@base-ui/react';
 import WickColorPicker from 'Editor/Util/ColorPicker/WickColorPicker';
 import { CHECKERBOARD_URL } from 'Editor/Util/ColorPicker/ColorPickerComponents/ColorPickerComponents';
 
 import './_colorpicker.scss';
-
-// Check if mouseclick started on popover
-/*const oldComponentDidMount = Popover.prototype.componentDidMount;
-Popover.prototype.componentDidMount = function () {
-  this.downPopover = false;
-  this.handleDocumentMouseDown = (e) => {
-    this.downPopover = this._popover && this._popover.contains(e.target);
-    this.downTarget = e.target;
-  }
-
-  oldComponentDidMount.call(this);
-}
-Popover.prototype.addTargetEvents = function () {
-  ['click', 'touchstart'].forEach(event =>
-    document.addEventListener(event, this.handleDocumentClick, true)
-  );
-  document.addEventListener('mousedown', this.handleDocumentMouseDown)
-}
-
-Popover.prototype.removeTargetEvents = function () {
-  ['click', 'touchstart'].forEach(event =>
-    document.removeEventListener(event, this.handleDocumentClick, true)
-  );
-  document.removeEventListener('mousedown', this.handleDocumentMouseDown)
-}
-Popover.prototype.handleDocumentClick = function (e) {
-  if (this._target) {
-    if (e.target !== this._target && !this._target.contains(e.target) && e.target !== this._popover && !(this._popover && this._popover.contains(e.target))) {
-      if (this._hideTimeout) {
-        this.clearHideTimeout();
-      }
-
-      if (this.props.isOpen) {
-        this.toggle(e, { clickedPopover: this.downPopover, downTarget: this.downTarget });
-      }
-    }
-  }
-  this.downPopover = false;
-}
-Popover.prototype.toggle = function (e, data) {
-  if (this.props.disabled) {
-    return e && e.preventDefault();
-  }
-
-  return this.props.toggle(e, data);
-}*/
 
 function arraysEqual(arr1, arr2) {
   if (arr1 === arr2) return true;
@@ -92,35 +46,24 @@ export default function ColorPicker (props) {
     setLastObjects(selectedObjects);
 
     // Close pop-up if selection changed
-    if (open)
-      toggle();
+    if (open) setOpen(false);
   }
-  let itemID = props.id;
-  let popoverID = itemID+'-popover';
-
-  function toggle (e, data) {
-    if (!open) {
-      setTimeout(selectPopover, 200);
+  // Check if mouseclick started on canvas
+  const mouseDownElement = useRef(null);
+  useEffect(() => {
+    const handleDocumentMouseDown = (e) => {
+      mouseDownElement.current = e.target;
     }
-    if (!e || !data || !open) {
-      // Either `toggle()` was used, or no mouse-down data was needed
-      setOpen(!open);
-      return;
+    const handleDocumentClick = () => {
+      mouseDownElement.current = null;
     }
-
-    // Don't close if click started on popover
-    // Don't close if clicked on selected objects
-    let clickedCanvas = (e.touches ? e.target : data.downTarget) === props.targetCanvas;
-    let selectionUnchanged = arraysEqual(selectedObjects, lastObjects);
-    if (!data.clickedPopover && !(clickedCanvas && selectionUnchanged))
-      setOpen(false);
-  }
-
-  function selectPopover () {
-    let ele = document.getElementById(popoverID);
-    if (ele)
-      ele.focus();
-  }
+    document.addEventListener('mousedown', handleDocumentMouseDown);
+    document.addEventListener('click', handleDocumentClick);
+    return () => {
+      document.removeEventListener('mousedown', handleDocumentMouseDown);
+      document.removeEventListener('click', handleDocumentClick);
+    };
+  }, []);
 
   let color = props.color ? props.color : new window.Wick.Color("#FFFFFF")
   let colorCSS = color;
@@ -180,28 +123,38 @@ export default function ColorPicker (props) {
   };
   let selectedObjectsBounds = selectionGiven && props.getSelection().view._getSelectedObjectsBounds();
 
+  function handleOnOpenChange () {
+    if (!open) {
+      setOpen(true);
+      return;
+    }
+    // Don't close if clicked on selected objects
+    let clickedCanvas = mouseDownElement.current === props.targetCanvas;
+    let selectionUnchanged = arraysEqual(selectedObjects, lastObjects);
+    if (!(clickedCanvas && selectionUnchanged))
+      setOpen(false);
+  }
   return (
-      <button
+    <Popover.Root
+      open={open}
+      onOpenChange={handleOnOpenChange}>
+      <Popover.Trigger
         className={"btn-color-picker" + (props.stroke ? " btn-color-picker-stroke" : "")}
+        id={props.id}
         aria-label="color picker button"
-        id={itemID}
-        onClick={toggle}
         style={{
           backgroundImage: `${colorCSS}, ${CHECKERBOARD_URL}`,
           backgroundColor: 'white'
         }}>
-          <div className="btn-color-picker-background-opaque"
-            style={{ backgroundImage: colorCSSOpaque }} />
-          {/*<Popover
-            tabIndex={-1}
-            id={popoverID}
-            placement={props.placement}
-            isOpen={open}
-            toggle={toggle}
-            target={itemID}
-            boundariesElement={'viewport'}>
+        <div className="btn-color-picker-background-opaque"
+          style={{ backgroundImage: colorCSSOpaque }} />
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner sideOffset={8} side={props.placement}>
+          <Popover.Popup>
+            <Popover.Arrow className="color-picker-popover-arrow" />
             <WickColorPicker
-              toggle={toggle}
+              toggle={() => setOpen(!open)}
               colorPickerType={props.colorPickerType}
               changeColorPickerType={props.changeColorPickerType}
               disableAlpha={props.disableAlpha}
@@ -222,7 +175,9 @@ export default function ColorPicker (props) {
               lastColorsUsed={props.lastColorsUsed}
               updateLastColors={props.updateLastColors}
             />
-          </Popover>*/}
-      </button>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   )
 }
