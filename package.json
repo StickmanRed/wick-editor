@@ -9,6 +9,7 @@
     "url": "https://github.com/StickmanRed/wick-editor.git"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@ffmpeg/ffmpeg": "^0.7.0",
     "ace-builds": "^1.45.2",
     "audiobuffer-to-wav": "^1.0.0",
