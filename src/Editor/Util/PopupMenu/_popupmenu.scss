@@ -23,6 +23,7 @@
   background-color: $editor-primary;
   border: 2px solid $editor-primary-outline;
   max-width: 375px;
+  border-radius: 0.3rem;
 }
 
 .actions-container {
@@ -31,3 +32,40 @@
   flex-direction: row;
   align-items: center;
 }
+
+.popup-menu-popover-arrow {
+  &[data-side='top'] {
+    bottom: -8px;
+    rotate: 180deg;
+  }
+  &[data-side='bottom'] {
+    top: -8px;
+    rotate: 0deg;
+  }
+  &[data-side='left'] {
+    right: -11px;
+    rotate: 90deg;
+  }
+  &[data-side='right'] {
+    left: -11px;
+    rotate: -90deg;
+  }
+}
+.popup-menu-popover-arrow::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid white;
+}
+
+/*.popover.mobile .arrow {
+  display: none;
+  height: 0;
+}
+.mobile.bs-popover-bottom {
+  margin-top: 2px;
+  margin-left: 2px;
+}*/
