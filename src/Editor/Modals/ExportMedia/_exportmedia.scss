@@ -50,3 +50,23 @@
   font-size: 14px;
   color: $editor-modal-text-gray;
 }
+.media-export-modal-progress-container {
+  height: 1rem;
+  border-radius: .25rem;
+  background-color: #e9ecef;
+  overflow: clip;
+}
+.media-export-modal-progress-bar {
+  background-image: linear-gradient(45deg,hsla(0,0%,100%,.15) 25%,transparent 0,transparent 50%,hsla(0,0%,100%,.15) 0,hsla(0,0%,100%,.15) 75%,transparent 0,transparent);
+  background-size: 1rem 1rem;
+  background-color: #28a745;
+  transition: width .6s ease;
+}
+.media-export-modal-progress-bar.media-export-modal-active {
+  @keyframes media-export-modal-progress {
+    from {background-position: 0;}
+    to {background-position: -1rem 0;}
+  }
+  animation: 1s linear infinite media-export-modal-progress;
+  background-color: #ffc107;
+}

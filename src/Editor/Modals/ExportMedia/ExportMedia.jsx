@@ -17,48 +17,40 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
 import WickModal from 'Editor/Modals/WickModal/WickModal';
-//import { Progress } from 'reactstrap';
+import { Progress } from '@base-ui/react';
 
 import './_exportmedia.scss';
 
-class ExportMedia extends Component {
-  render() {
-    let renderName = this.props.project.name;
+export default function ExportMedia (props) {
+  let renderName = props.project.name;
 
-    if (this.props.renderType === "video") {
-      renderName += ".mp4";
-    } else if (this.props.renderType === "gif") {
-      renderName += ".gif";
-    } else if (this.props.renderType === "image sequence") {
-      renderName += " as sequence"
-    }
-
-    return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        className="media-export-modal-body"
-        overlayClassName="media-export-modal-overlay">
-        <div id="media-export-modal-title">Exporting {this.props.renderType}</div>
-        <div className="media-export-modal-content">
-          <div id="media-export-modal-subtitle">Creating "{renderName}"</div>
-          {/*<Progress
-            striped
-            animated={!this.renderDone}
-            color={this.renderDone ? 'success' : 'warning'}
-            value={this.props.renderProgress}
-          />*/}
-          <div id="media-export-modal-status-message">{this.props.renderStatusMessage}</div>
-        </div>
-      </WickModal>
-    );
+  if (props.renderType === "video") {
+    renderName += ".mp4";
+  } else if (props.renderType === "gif") {
+    renderName += ".gif";
+  } else if (props.renderType === "image sequence") {
+    renderName += " as sequence"
   }
 
-  get renderDone () {
-    return this.props.renderProgress === 100;
-  }
+  const renderDone = props.renderProgress === 100;
+
+  return (
+    <WickModal
+      open={props.open}
+      toggle={props.toggle}
+      className="media-export-modal-body"
+      overlayClassName="media-export-modal-overlay">
+      <div id="media-export-modal-title">Exporting {props.renderType}</div>
+      <div className="media-export-modal-content">
+        <Progress.Root value={props.renderProgress}>
+          <Progress.Label id="media-export-modal-subtitle">Creating "{renderName}"</Progress.Label>
+          <Progress.Track className="media-export-modal-progress-container">
+            <Progress.Indicator className={"media-export-modal-progress-bar" + (renderDone ? "" : " media-export-modal-active")} />
+          </Progress.Track>
+        </Progress.Root>
+        <div id="media-export-modal-status-message">{props.renderStatusMessage}</div>
+      </div>
+    </WickModal>
+  );
 }
-
-export default ExportMedia
