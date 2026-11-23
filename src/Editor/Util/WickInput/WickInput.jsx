@@ -26,7 +26,7 @@ import ColorPicker from 'Editor/Util/ColorPicker/ColorPicker';
 import ReactTooltip from 'react-tooltip';
 import WickButton from './WickButton/WickButton';
 
-//import { Input } from 'reactstrap';
+import { Radio } from '@base-ui/react';
 import WickTextInput from './WickTextInput/WickTextInput';
 import { isMobile } from 'react-device-detect';
 
@@ -253,11 +253,9 @@ class WickInput extends Component {
   renderRadio = () => {
     if(!this.props.name) throw new Error("WickInput radio buttons require a name.");
     return (
-      {/*<Input
-        type="radio"
-        {...this.props}
-        className={classNames("wick-radio", this.props.className)}
-      />*/}
+      <Radio.Root className={classNames("wick-radio", this.props.className)} {...this.props}>
+        <Radio.Indicator />
+      </Radio.Root>
     );
   }
 
