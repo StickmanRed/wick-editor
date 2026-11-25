@@ -45,10 +45,8 @@ function getIcon(classname) {
 
 export default function Asset (props) {
   const [, drag] = useDrag({
-    item: {
-      type: DragDropTypes.GET_ASSET_TYPE(props),
-      uuid: props.asset.uuid
-    }
+    type: DragDropTypes.GET_ASSET_TYPE(props),
+    item: () => ({ uuid: props.asset.uuid })
   });
 
   const addToCanvas = () => {
