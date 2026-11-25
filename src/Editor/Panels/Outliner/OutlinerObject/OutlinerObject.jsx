@@ -43,15 +43,13 @@ export const OutlinerObject = ({clearSelection, selectObjects,
   const ref = useRef(null);
 
   const [, drag, preview] = useDrag({
-    item: {
-      type: DragDropTypes.GET_OUTLINER_SOURCE({data}),
-      uuid: data.uuid,
-    },
-    begin: () => {
+    type: DragDropTypes.GET_OUTLINER_SOURCE({data}),
+    item: () => {
+      const dragItem = { type: DragDropTypes.GET_OUTLINER_SOURCE({data}), uuid: data.uuid };
       setDragging(true);
 
       if (data.isSelected) {
-        return;
+        return dragItem;
       }
       
       clearSelection();
@@ -63,7 +61,7 @@ export const OutlinerObject = ({clearSelection, selectObjects,
       else {
         setActiveLayerIndex(data.parentLayer.index);
       }
-
+      return dragItem;
     },
     end: () => {
       setDragging(false);
