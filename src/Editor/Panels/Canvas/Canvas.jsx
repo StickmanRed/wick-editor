@@ -18,7 +18,7 @@
  */
 
 import React, { Component } from 'react';
-import { DropTarget } from 'react-dnd';
+import { useDrop } from 'react-dnd';
 import DragDropTypes from 'Editor/DragDropTypes.js';
 
 import './_canvas.scss';
@@ -64,44 +64,41 @@ class Canvas extends Component {
   }
 
   render() {
-    const { connectDropTarget, isOver } = this.props;
-
-    return connectDropTarget (
-      <div id="canvas-container-wrapper" style={{width:"100%", height:"100%"}} aria-label="Canvas">
-        { isOver && <div className="drag-drop-overlay" /> }
-        <div id="wick-canvas-container" ref={this.canvasContainer}></div>
-      </div>
+    return (
+      <div id="wick-canvas-container" ref={this.canvasContainer}></div>
     )
   }
 }
 
-// react-dnd drag and drop target params
-const canvasTarget = {
-  drop(props, monitor, component) {
-    const dropLocation = monitor.getClientOffset();
-    let draggedItem = monitor.getItem();
-    if(draggedItem.files && draggedItem.files.length > 0) {
-      // Dropped a file from native filesystem
-      if(draggedItem.files[0].name.endsWith('.wick')) {
-        // Wick Project (.wick file)
-        var file = draggedItem.files[0];
-        props.importProjectAsWickFile(file);
+export default function CanvasDropWrapper (props) {
+  const [{ isOver }, drop] = useDrop({
+    accept: DragDropTypes.CANVAS,
+    collect: (monitor) => ({
+      isOver: monitor.isOver()
+    }),
+    drop(draggedItem, monitor) {
+      const dropLocation = monitor.getClientOffset();
+      if(draggedItem.files && draggedItem.files.length > 0) {
+        // Dropped a file from native filesystem
+        if(draggedItem.files[0].name.endsWith('.wick')) {
+          // Wick Project (.wick file)
+          var file = draggedItem.files[0];
+          props.importProjectAsWickFile(file);
+        } else {
+          // Assets (images, sounds, etc)
+          props.createAssets(draggedItem.files, [], {create: true, location: dropLocation});
+        }
       } else {
-        // Assets (images, sounds, etc)
-        props.createAssets(draggedItem.files, [], {create: true, location: dropLocation});
+        // Dropped an asset from the asset library
+        props.createImageFromAsset(draggedItem.uuid, dropLocation.x, dropLocation.y);
       }
-    } else {
-      // Dropped an asset from the asset library
-      props.createImageFromAsset(draggedItem.uuid, dropLocation.x, dropLocation.y);
     }
-  }
+  });
+  
+  return (
+    <div id="canvas-container-wrapper" ref={drop} style={{width:"100%", height:"100%"}} aria-label="Canvas">
+      { isOver && <div className="drag-drop-overlay" /> }
+      <Canvas {...props} />
+    </div>
+  );
 }
-
-function collect(connect, monitor) {
-  return {
-    connectDropTarget: connect.dropTarget(),
-    isOver: monitor.isOver(),
-  };
-}
-
-export default DropTarget(DragDropTypes.CANVAS, canvasTarget, collect)(Canvas);
