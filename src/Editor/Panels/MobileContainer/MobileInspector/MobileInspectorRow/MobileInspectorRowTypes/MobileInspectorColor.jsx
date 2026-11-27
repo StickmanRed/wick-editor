@@ -17,28 +17,30 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import MobileInspectorInput from '../MobileInspectorInput/MobileInspectorInput';
+import MobileInspectorInput from "../MobileInspectorInput/MobileInspectorInput";
 
-import '../_mobileinspectorrow.scss';
+import "../_mobileinspectorrow.scss";
 
 class MobileInspectorColor extends Component {
   render() {
-    let idLabel = this.props.tooltip.replace(/\s+/g, '-').toLowerCase();
-    return(
+    let idLabel = this.props.tooltip.replace(/\s+/g, "-").toLowerCase();
+    return (
       <div className="mobile-inspector-row">
-      {/* Identifier */} 
-      <label htmlFor={idLabel + "-input-mobile"} className="mobile-inspector-row-identifier mobile-inspector-row-identifier-color">
-        {this.props.tooltip}
-      </label>
+        {/* Identifier */}
+        <label
+          htmlFor={idLabel + "-input-mobile"}
+          className="mobile-inspector-row-identifier mobile-inspector-row-identifier-color"
+        >
+          {this.props.tooltip}
+        </label>
 
-      {/* Input */}
-      <div className="mobile-inspector-small-input-container">
-        <MobileInspectorInput 
-          inputProps={{id: idLabel + "-input-mobile"}}
-          input={
-            {
+        {/* Input */}
+        <div className="mobile-inspector-small-input-container">
+          <MobileInspectorInput
+            inputProps={{ id: idLabel + "-input-mobile" }}
+            input={{
               type: "color",
               color: this.props.val,
               onChange: this.props.onChange,
@@ -49,16 +51,15 @@ class MobileInspectorColor extends Component {
               stroke: !this.props.stroke ? false : this.props.stroke,
               placement: "left",
               colorPickerType: this.props.colorPickerType,
-              changeColorPickerType:this.props.changeColorPickerType,
-              updateLastColors:this.props.updateLastColors,
-              lastColorsUsed:this.props.lastColorsUsed,
-            }
-          }
-        />
+              changeColorPickerType: this.props.changeColorPickerType,
+              updateLastColors: this.props.updateLastColors,
+              lastColorsUsed: this.props.lastColorsUsed
+            }}
+          />
+        </div>
       </div>
-    </div>
     );
   }
 }
 
-export default MobileInspectorColor
+export default MobileInspectorColor;

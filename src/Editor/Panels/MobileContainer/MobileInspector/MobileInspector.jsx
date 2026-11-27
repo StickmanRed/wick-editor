@@ -17,45 +17,45 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component, Fragment } from 'react';
-import './_mobileinspector.scss';
-import '../../Inspector/_inspectorselector.scss';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { Component, Fragment } from "react";
+import "./_mobileinspector.scss";
+import "../../Inspector/_inspectorselector.scss";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-import MobileInspectorNumericSlider from './MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorNumericSlider';
-import MobileInspectorTextInput from './MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorTextInput';
-import MobileInspectorNumericInput from './MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorNumericInput';
-import MobileInspectorDualNumericInput from './MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorDualNumericInput';
-import MobileInspectorSelector from './MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorSelector';
-import InspectorActionButton from '../../Inspector/InspectorActionButton/InspectorActionButton';
-import InspectorImagePreview from '../../Inspector/InspectorPreview/InspectorPreviewTypes/InspectorImagePreview';
-import InspectorSoundPreview from '../../Inspector/InspectorPreview/InspectorPreviewTypes/InspectorSoundPreview';
-import MobileInspectorCheckbox from './MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorCheckbox';
-import MobileInspectorColor from './MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorColor';
+import MobileInspectorNumericSlider from "./MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorNumericSlider";
+import MobileInspectorTextInput from "./MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorTextInput";
+import MobileInspectorNumericInput from "./MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorNumericInput";
+import MobileInspectorDualNumericInput from "./MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorDualNumericInput";
+import MobileInspectorSelector from "./MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorSelector";
+import InspectorActionButton from "../../Inspector/InspectorActionButton/InspectorActionButton";
+import InspectorImagePreview from "../../Inspector/InspectorPreview/InspectorPreviewTypes/InspectorImagePreview";
+import InspectorSoundPreview from "../../Inspector/InspectorPreview/InspectorPreviewTypes/InspectorSoundPreview";
+import MobileInspectorCheckbox from "./MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorCheckbox";
+import MobileInspectorColor from "./MobileInspectorRow/MobileInspectorRowTypes/MobileInspectorColor";
 
-import MobileInspectorTabbedInterface from './MobileInpsectorTabbedInterface/MobileInspectorTabbedInterface';
+import MobileInspectorTabbedInterface from "./MobileInpsectorTabbedInterface/MobileInspectorTabbedInterface";
 
-import transformIcon from 'resources/mobile-inspector-icons/transform-icon.svg';
-import transformIconActive from 'resources/mobile-inspector-icons/transform-icon-active.svg';
-import styleIcon from 'resources/mobile-inspector-icons/style-icon.svg';
-import styleIconActive from 'resources/mobile-inspector-icons/style-icon-active.svg';
-import fontIcon from 'resources/mobile-inspector-icons/font-icon.svg';
-import fontIconActive from 'resources/mobile-inspector-icons/font-icon-active.svg';
-import settingsIcon from 'resources/mobile-inspector-icons/settings-icon.svg';
-import settingsIconActive from 'resources/mobile-inspector-icons/settings-icon-active.svg';
-import actionIcon from 'resources/mobile-inspector-icons/action-icon.svg';
-import actionIconActive from 'resources/mobile-inspector-icons/action-icon-active.svg';
+import transformIcon from "resources/mobile-inspector-icons/transform-icon.svg";
+import transformIconActive from "resources/mobile-inspector-icons/transform-icon-active.svg";
+import styleIcon from "resources/mobile-inspector-icons/style-icon.svg";
+import styleIconActive from "resources/mobile-inspector-icons/style-icon-active.svg";
+import fontIcon from "resources/mobile-inspector-icons/font-icon.svg";
+import fontIconActive from "resources/mobile-inspector-icons/font-icon-active.svg";
+import settingsIcon from "resources/mobile-inspector-icons/settings-icon.svg";
+import settingsIconActive from "resources/mobile-inspector-icons/settings-icon-active.svg";
+import actionIcon from "resources/mobile-inspector-icons/action-icon.svg";
+import actionIconActive from "resources/mobile-inspector-icons/action-icon-active.svg";
 
-import xIcon from 'resources/mobile-inspector-icons/x-icon.svg';
-import yIcon from 'resources/mobile-inspector-icons/y-icon.svg';
-import wIcon from 'resources/mobile-inspector-icons/w-icon.svg';
-import hIcon from 'resources/mobile-inspector-icons/h-icon.svg';
-import scaleWIcon from 'resources/mobile-inspector-icons/scaleW-icon.svg';
-import scaleHIcon from 'resources/mobile-inspector-icons/scaleH-icon.svg';
-import rotateIcon from 'resources/mobile-inspector-icons/rotate-icon.svg';
-import strokeIcon from 'resources/mobile-inspector-icons/strokewidth-icon.svg';
-import opacityIcon from 'resources/mobile-inspector-icons/opacity-icon.svg';
-import fillOpacityIcon from 'resources/mobile-inspector-icons/fillopacity-icon.svg';
+import xIcon from "resources/mobile-inspector-icons/x-icon.svg";
+import yIcon from "resources/mobile-inspector-icons/y-icon.svg";
+import wIcon from "resources/mobile-inspector-icons/w-icon.svg";
+import hIcon from "resources/mobile-inspector-icons/h-icon.svg";
+import scaleWIcon from "resources/mobile-inspector-icons/scaleW-icon.svg";
+import scaleHIcon from "resources/mobile-inspector-icons/scaleH-icon.svg";
+import rotateIcon from "resources/mobile-inspector-icons/rotate-icon.svg";
+import strokeIcon from "resources/mobile-inspector-icons/strokewidth-icon.svg";
+import opacityIcon from "resources/mobile-inspector-icons/opacity-icon.svg";
+import fillOpacityIcon from "resources/mobile-inspector-icons/fillopacity-icon.svg";
 
 class MobileInspector extends Component {
   constructor(props) {
@@ -65,74 +65,116 @@ class MobileInspector extends Component {
      * Which actions should be shown for which selection types.
      */
     this.actionRules = {
-      'breakApart': ["clip", "button",],
-      'convertSelectionToButton': ["path", "text", "image", "multipath", "multiclip", "multicanvas"],
-      'convertSelectionToClip': ["path", "text", "image", "multipath", "multiclip", "multicanvas"],
-      'editTimeline': ["clip", "button"],
-      'addAssetToCanvas': ["imageasset"],
-    }
+      breakApart: ["clip", "button"],
+      convertSelectionToButton: ["path", "text", "image", "multipath", "multiclip", "multicanvas"],
+      convertSelectionToClip: ["path", "text", "image", "multipath", "multiclip", "multicanvas"],
+      editTimeline: ["clip", "button"],
+      addAssetToCanvas: ["imageasset"]
+    };
 
     /**
      * What titles should be displayed for each selection type?
      */
     this.inspectorTitles = {
-      "frame": "Frame",
-      "multiframe": "Multi-Frame",
-      "tween": "Tween",
-      "multitween": "Multi-Tween",
-      "clip": "Clip",
-      "button": "Button",
-      "path": "Path",
-      "text": "Text",
-      "image": "Image",
-      "multipath": "Multi-Path",
-      "multiclip": "Multi-Clip",
-      "multitimeline": "Multi-Timeline",
-      "multicanvas": "Multi-Canvas",
-      "imageasset": "Image Asset",
-      "soundasset": "Sound Asset",
-      "multiassetmixed": "Multi-Asset",
-      "multisoundasset": "Multi-Asset Sound",
-      "multiimageasset": "Multi-Asset Image",
-      "unknown": "",
-    }
+      frame: "Frame",
+      multiframe: "Multi-Frame",
+      tween: "Tween",
+      multitween: "Multi-Tween",
+      clip: "Clip",
+      button: "Button",
+      path: "Path",
+      text: "Text",
+      image: "Image",
+      multipath: "Multi-Path",
+      multiclip: "Multi-Clip",
+      multitimeline: "Multi-Timeline",
+      multicanvas: "Multi-Canvas",
+      imageasset: "Image Asset",
+      soundasset: "Sound Asset",
+      multiassetmixed: "Multi-Asset",
+      multisoundasset: "Multi-Asset Sound",
+      multiimageasset: "Multi-Asset Image",
+      unknown: ""
+    };
 
     this.tabsOptions = {
-      transform : { label: 'transform', icon: transformIcon, iconActive: transformIconActive, iconAlt: "transform icon" },
-      style: { label: 'style', icon: styleIcon, iconActive: styleIconActive, iconAlt: "style icon" },
-      font:  { label: 'font', icon: fontIcon, iconActive: fontIconActive, iconAlt: "font icon" },
-      frameSettings: { label: 'frameSettings', icon: settingsIcon, iconActive: settingsIconActive, iconAlt: "setting icon" },
-      layerSettings: { label: 'layerSettings', icon: settingsIcon, iconActive: settingsIconActive, iconAlt: "setting icon" },
-      tweenSettings: { label: 'tweenSsettings', icon: settingsIcon, iconActive: settingsIconActive, iconAlt: "setting icon" },
-      animationSettings: { label: 'animationSettings', icon: settingsIcon, iconActive: settingsIconActive, iconAlt: "setting icon" },
-      assetSettings: { label: 'assetSettings', icon: settingsIcon, iconActive: settingsIconActive, iconAlt: "setting icon" }, 
-      actions: {label: 'actions', icon: actionIcon, iconActive: actionIconActive, iconAlt: "action icon"}
-    }
-    
-    this.inspectorTabs = {
-      "frame": ['frameSettings', 'identifier'],
-      "layer": ['layerSettings', 'identifier'],
-      "multiframe": [], // just name
-      "tween": ['tweenSettings'],
-      "multitween": ['tweenSettings'],
-      "clip": ['transform', 'animationSettings', 'identifier'],
-      "button": ['transform', 'identifier'],
-      "path": ['transform', 'style'],
-      "text": ['transform', 'style', 'font', 'identifier'],
-      "image": ['transform'],
-      "multipath": (this.getSelectionAttribute('fontFamily') && 
-      typeof this.getSelectionAttribute('fontFamily') !== 'undefined') ? ['transform', 'style', 'font'] : ['transform', 'style'],
-      "multiclip": ['transform'],
-      "multitimeline": [],
-      "multicanvas": ['transform'],
-      "imageasset": ['assetSettings', 'name'],
-      "soundasset": ['assetSettings', 'name'],
-      "multiassetmixed": ['assetSettings'],
-      "multisoundasset": ['assetSettings'],
-      "multiimageasset": ['assetSettings'],
-      "unknown": [],
-    }
+      transform: {
+        label: "transform",
+        icon: transformIcon,
+        iconActive: transformIconActive,
+        iconAlt: "transform icon"
+      },
+      style: {
+        label: "style",
+        icon: styleIcon,
+        iconActive: styleIconActive,
+        iconAlt: "style icon"
+      },
+      font: { label: "font", icon: fontIcon, iconActive: fontIconActive, iconAlt: "font icon" },
+      frameSettings: {
+        label: "frameSettings",
+        icon: settingsIcon,
+        iconActive: settingsIconActive,
+        iconAlt: "setting icon"
+      },
+      layerSettings: {
+        label: "layerSettings",
+        icon: settingsIcon,
+        iconActive: settingsIconActive,
+        iconAlt: "setting icon"
+      },
+      tweenSettings: {
+        label: "tweenSsettings",
+        icon: settingsIcon,
+        iconActive: settingsIconActive,
+        iconAlt: "setting icon"
+      },
+      animationSettings: {
+        label: "animationSettings",
+        icon: settingsIcon,
+        iconActive: settingsIconActive,
+        iconAlt: "setting icon"
+      },
+      assetSettings: {
+        label: "assetSettings",
+        icon: settingsIcon,
+        iconActive: settingsIconActive,
+        iconAlt: "setting icon"
+      },
+      actions: {
+        label: "actions",
+        icon: actionIcon,
+        iconActive: actionIconActive,
+        iconAlt: "action icon"
+      }
+    };
 
+    this.inspectorTabs = {
+      frame: ["frameSettings", "identifier"],
+      layer: ["layerSettings", "identifier"],
+      multiframe: [], // just name
+      tween: ["tweenSettings"],
+      multitween: ["tweenSettings"],
+      clip: ["transform", "animationSettings", "identifier"],
+      button: ["transform", "identifier"],
+      path: ["transform", "style"],
+      text: ["transform", "style", "font", "identifier"],
+      image: ["transform"],
+      multipath:
+        this.getSelectionAttribute("fontFamily") &&
+        typeof this.getSelectionAttribute("fontFamily") !== "undefined"
+          ? ["transform", "style", "font"]
+          : ["transform", "style"],
+      multiclip: ["transform"],
+      multitimeline: [],
+      multicanvas: ["transform"],
+      imageasset: ["assetSettings", "name"],
+      soundasset: ["assetSettings", "name"],
+      multiassetmixed: ["assetSettings"],
+      multisoundasset: ["assetSettings"],
+      multiimageasset: ["assetSettings"],
+      unknown: []
+    };
   }
 
   /**
@@ -141,52 +183,55 @@ class MobileInspector extends Component {
    * @return {string|number|undefined} Value of the selection attribute to retrieve. Returns undefined is attribute does not exist.
    */
   getSelectionAttribute = (attribute) => {
-    if (attribute === 'fillColorOpacity') {
+    if (attribute === "fillColorOpacity") {
       return this.getSelectionFillColorOpacity();
     }
 
     return this.props.getAllSelectionAttributes()[attribute];
-  }
+  };
 
   /**
    * Returns the selection fill color opacity.
    * @return {string} fill color opacity from 0 to 1.
    */
   getSelectionFillColorOpacity = () => {
-    let color = this.getSelectionAttribute('fillColor');
+    let color = this.getSelectionAttribute("fillColor");
     if (color instanceof window.paper.Color && color.gradient) {
-      let maxOpacity = color.gradient.stops.reduce((total, stop) => stop.color.alpha > total ? stop.color.alpha : total, 0);
+      let maxOpacity = color.gradient.stops.reduce(
+        (total, stop) => (stop.color.alpha > total ? stop.color.alpha : total),
+        0
+      );
       return maxOpacity;
     }
     return color.alpha;
-  }
+  };
 
   /**
    * Sets the value of the selection fillColor opacity.
    * @param  {string} attribute Selection attribute to retrieve.
    */
   setSelectionFillColorOpacity = (value) => {
-    var color = this.getSelectionAttribute('fillColor');
+    var color = this.getSelectionAttribute("fillColor");
     if (color instanceof window.paper.Color && color.gradient) {
-      let maxOpacity = color.gradient.stops.reduce((total, stop) => stop.color.alpha > total ? stop.color.alpha : total, 0);
+      let maxOpacity = color.gradient.stops.reduce(
+        (total, stop) => (stop.color.alpha > total ? stop.color.alpha : total),
+        0
+      );
       if (maxOpacity === 0) {
-        color.gradient.stops.forEach(stop => {
+        color.gradient.stops.forEach((stop) => {
           stop.color.alpha = value;
         });
-      }
-      else {
+      } else {
         let changeFactor = value / maxOpacity;
-        color.gradient.stops.forEach(stop => {
+        color.gradient.stops.forEach((stop) => {
           stop.color.alpha *= changeFactor;
         });
       }
-
-    }
-    else {
+    } else {
       color.alpha = value;
-      this.setSelectionAttribute('fillColor', color);
+      this.setSelectionAttribute("fillColor", color);
     }
-  }
+  };
 
   /**
    * Updates the value of a selection attribute for the selected item in the editor.
@@ -194,11 +239,11 @@ class MobileInspector extends Component {
    * @param {string|number} newValue  New value of the attribute to update.
    */
   setSelectionAttribute = (attribute, newValue) => {
-    if (attribute === 'fillColorOpacity') {
+    if (attribute === "fillColorOpacity") {
       return this.setSelectionFillColorOpacity(newValue);
     }
     this.props.setSelectionAttribute(attribute, newValue);
-  }
+  };
 
   /**
    * Updates the value of a selection attribute without adding to the undo stack.
@@ -206,13 +251,13 @@ class MobileInspector extends Component {
    * @param {string|number} newValue  New value of the attribute to update.
    */
   setSelectionAttributeIntermediate = (attribute, newValue) => {
-    if (attribute === 'fillColorOpacity') {
+    if (attribute === "fillColorOpacity") {
       return this.setSelectionFillColorOpacity(newValue);
     }
     this.props.project.selection[attribute] = newValue;
     this.props.project.view.render();
     this.props.project.guiElement.draw();
-  }
+  };
 
   // Inspector Row Types
 
@@ -225,9 +270,11 @@ class MobileInspector extends Component {
         <div className="mobile-inspector-col-left">
           <MobileInspectorColor
             tooltip="Stroke"
-            val={this.getSelectionAttribute('strokeColor')}
-            onChange={(col) => this.setSelectionAttribute('strokeColor', col)}
-            onChangeIntermediate={(col) => this.setSelectionAttributeIntermediate('strokeColor', col)}
+            val={this.getSelectionAttribute("strokeColor")}
+            onChange={(col) => this.setSelectionAttribute("strokeColor", col)}
+            onChangeIntermediate={(col) =>
+              this.setSelectionAttributeIntermediate("strokeColor", col)
+            }
             enableGradient={true}
             selectionProps={{
               getSelection: () => this.props.project.selection,
@@ -245,9 +292,9 @@ class MobileInspector extends Component {
 
           <MobileInspectorColor
             tooltip="Fill"
-            val={this.getSelectionAttribute('fillColor')}
-            onChange={(col) => this.setSelectionAttribute('fillColor', col)}
-            onChangeIntermediate={(col) => this.setSelectionAttributeIntermediate('fillColor', col)}
+            val={this.getSelectionAttribute("fillColor")}
+            onChange={(col) => this.setSelectionAttribute("fillColor", col)}
+            onChangeIntermediate={(col) => this.setSelectionAttributeIntermediate("fillColor", col)}
             enableGradient={true}
             selectionProps={{
               getSelection: () => this.props.project.selection,
@@ -268,8 +315,8 @@ class MobileInspector extends Component {
             tooltip="Stroke Weight"
             icon={strokeIcon}
             iconAlt="Strokeweight Icon"
-            val={this.getSelectionAttribute('strokeWidth')}
-            onChange={(val) => this.setSelectionAttribute('strokeWidth', val)}
+            val={this.getSelectionAttribute("strokeWidth")}
+            onChange={(val) => this.setSelectionAttribute("strokeWidth", val)}
             divider={false}
           />
 
@@ -278,15 +325,15 @@ class MobileInspector extends Component {
           <MobileInspectorNumericSlider
             tooltip="Fill Opacity"
             icon={fillOpacityIcon}
-            val={this.getSelectionAttribute('fillColorOpacity')}
-            onChange={(val) => this.setSelectionAttribute('fillColorOpacity', val)}
+            val={this.getSelectionAttribute("fillColorOpacity")}
+            onChange={(val) => this.setSelectionAttribute("fillColorOpacity", val)}
             divider={false}
             inputProps={{ min: 0, max: 1, step: 0.01 }}
           />
         </div>
       </div>
     );
-  }
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selected object's font.
@@ -295,23 +342,23 @@ class MobileInspector extends Component {
     let opts = this.props.fontInfoInterface.allFontNames;
 
     let getFontClass = (font) => {
-      let fontClass = 'font-selector-' + font.split(" ").join("-");
-      let existingClass = this.props.fontInfoInterface.isExistingFont(font) ? ' existing-font' : '';
+      let fontClass = "font-selector-" + font.split(" ").join("-");
+      let existingClass = this.props.fontInfoInterface.isExistingFont(font) ? " existing-font" : "";
       return fontClass + existingClass;
     };
 
-    opts = opts.map(opt => {
+    opts = opts.map((opt) => {
       return {
         value: opt,
         label: opt,
-        className: getFontClass(opt),
-      }
+        className: getFontClass(opt)
+      };
     });
 
     return (
       <MobileInspectorSelector
         className="font-family"
-        value={this.getSelectionAttribute('fontFamily')}
+        value={this.getSelectionAttribute("fontFamily")}
         tooltip="Font Family"
         type="select"
         isSearchable={true}
@@ -321,58 +368,61 @@ class MobileInspector extends Component {
 
           // Don't fetch the file if we already have it.
           if (this.props.fontInfoInterface.hasFont(val.value)) {
-            this.setSelectionAttribute('fontFamily', font);
+            this.setSelectionAttribute("fontFamily", font);
             return;
           }
 
           // Fetch the file if it's missing.
           this.props.fontInfoInterface.getFontFile({
             font: font,
-            callback: blob => {
-              var file = new File([blob], font + '.ttf', { type: 'font/ttf' });
+            callback: (blob) => {
+              var file = new File([blob], font + ".ttf", { type: "font/ttf" });
               this.props.importFileAsAsset(file, () => {
-                this.setSelectionAttribute('fontFamily', font)
+                this.setSelectionAttribute("fontFamily", font);
               });
             },
-            error: error => {
-              console.error(error)
+            error: (error) => {
+              console.error(error);
             }
           });
-
-        }}>
-      </MobileInspectorSelector>
-    )
-  }
+        }}
+      ></MobileInspectorSelector>
+    );
+  };
 
   renderFontStyle = () => {
-    let options = [{ value: 'normal', label: 'normal' }, { value: 'italic', label: 'italic' }]
+    let options = [
+      { value: "normal", label: "normal" },
+      { value: "italic", label: "italic" }
+    ];
     return (
       <MobileInspectorSelector
         tooltip="Style"
         type="select"
         isSearchable={true}
-        value={this.getSelectionAttribute('fontStyle')}
+        value={this.getSelectionAttribute("fontStyle")}
         options={options}
         onChange={(val) => {
-          this.setSelectionAttribute('fontStyle', val.value);
-        }} />
-    )
-  }
+          this.setSelectionAttribute("fontStyle", val.value);
+        }}
+      />
+    );
+  };
 
   renderFontWeight = () => {
     let fontWeights = [
-      { label: 'thin', value: 100 },
-      { label: 'extra light', value: 200 },
-      { label: 'light', value: 300 },
-      { label: 'normal', value: 400 },
-      { label: 'medium', value: 500 },
-      { label: 'semi bold', value: 600 },
-      { label: 'bold', value: 700 },
-      { label: 'extra bold', value: 800 },
-      { label: 'black', value: 900 },
+      { label: "thin", value: 100 },
+      { label: "extra light", value: 200 },
+      { label: "light", value: 300 },
+      { label: "normal", value: 400 },
+      { label: "medium", value: 500 },
+      { label: "semi bold", value: 600 },
+      { label: "bold", value: 700 },
+      { label: "extra bold", value: 800 },
+      { label: "black", value: 900 }
     ];
 
-    let weight = Math.min(Math.max(this.getSelectionAttribute('fontWeight'), 100), 900);
+    let weight = Math.min(Math.max(this.getSelectionAttribute("fontWeight"), 100), 900);
 
     return (
       <MobileInspectorSelector
@@ -383,10 +433,11 @@ class MobileInspector extends Component {
         options={fontWeights}
         onChange={(val) => {
           let newWeight = val.value || 400;
-          this.setSelectionAttribute('fontWeight', newWeight);
-        }} />
-    )
-  }
+          this.setSelectionAttribute("fontWeight", newWeight);
+        }}
+      />
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection font size.
@@ -395,10 +446,11 @@ class MobileInspector extends Component {
     return (
       <MobileInspectorNumericInput
         tooltip="Font Size"
-        val={this.getSelectionAttribute('fontSize')}
-        onChange={(val) => this.setSelectionAttribute('fontSize', val)} />
-    )
-  }
+        val={this.getSelectionAttribute("fontSize")}
+        onChange={(val) => this.setSelectionAttribute("fontSize", val)}
+      />
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection's name.
@@ -408,14 +460,17 @@ class MobileInspector extends Component {
       <div className="mobile-inspector-item mobile-inspector-name">
         <MobileInspectorTextInput
           tooltip="Name"
-          val={this.getSelectionAttribute('name')}
-          onChange={(val) => { this.setSelectionAttribute('name', val); }}
+          val={this.getSelectionAttribute("name")}
+          onChange={(val) => {
+            this.setSelectionAttribute("name", val);
+          }}
           placeholder="no_name"
           id="inspector-name"
-          divider={false} />
+          divider={false}
+        />
       </div>
     );
-  }
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of a selection's identifier
@@ -425,14 +480,17 @@ class MobileInspector extends Component {
       <div className="mobile-inspector-item mobile-inspector-name">
         <MobileInspectorTextInput
           tooltip="Name"
-          val={this.getSelectionAttribute('identifier')}
-          onChange={(val) => { this.setSelectionAttribute('identifier', val); }}
+          val={this.getSelectionAttribute("identifier")}
+          onChange={(val) => {
+            this.setSelectionAttribute("identifier", val);
+          }}
           placeholder="no_name"
           id="mobile-inspector-identifier"
-          divider={false} />
+          divider={false}
+        />
       </div>
     );
-  }
+  };
 
   /**
    * Renders an inspector row allowing viewing of the selection's file name.
@@ -442,32 +500,35 @@ class MobileInspector extends Component {
       <div className="mobile-inspector-item">
         <MobileInspectorTextInput
           tooltip="File"
-          val={this.getSelectionAttribute('filename')}
+          val={this.getSelectionAttribute("filename")}
           readOnly={true}
-          id="inspector-file-name" />
+          id="inspector-file-name"
+        />
       </div>
     );
-  }
+  };
 
   /**
    * Renders an inspector row allowing viewing of the selection's src image.
    */
   renderAssetPreview = () => {
     let selectionType = this.props.getSelectionType();
-    if (selectionType === 'imageasset') {
+    if (selectionType === "imageasset") {
       return (
         <InspectorImagePreview
-          src={this.getSelectionAttribute('src')}
-          id="inspector-image-preview" />
+          src={this.getSelectionAttribute("src")}
+          id="inspector-image-preview"
+        />
       );
-    } else if (selectionType === 'soundasset') {
+    } else if (selectionType === "soundasset") {
       return (
         <InspectorSoundPreview
-          src={this.getSelectionAttribute('src')}
-          id="inspector-sound-preview" />
+          src={this.getSelectionAttribute("src")}
+          id="inspector-sound-preview"
+        />
       );
     }
-  }
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection's frame length.
@@ -477,12 +538,13 @@ class MobileInspector extends Component {
       <div className="mobile-inspector-item">
         <MobileInspectorNumericInput
           tooltip="Length"
-          val={this.getSelectionAttribute('frameLength')}
-          onChange={(val) => this.setSelectionAttribute('frameLength', val)}
-          id="inspector-frame-length" />
+          val={this.getSelectionAttribute("frameLength")}
+          onChange={(val) => this.setSelectionAttribute("frameLength", val)}
+          id="inspector-frame-length"
+        />
       </div>
-    )
-  }
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection's x y position.
@@ -496,13 +558,14 @@ class MobileInspector extends Component {
         iconAlt1="x Icon"
         icon2={yIcon}
         iconAlt2="Y Icon"
-        val1={this.getSelectionAttribute('originX')}
-        val2={this.getSelectionAttribute('originY')}
-        onChange1={(val) => this.setSelectionAttribute('originX', val)}
-        onChange2={(val) => this.setSelectionAttribute('originY', val)}
-        id="inspector-origin" />
-    )
-  }
+        val1={this.getSelectionAttribute("originX")}
+        val2={this.getSelectionAttribute("originY")}
+        onChange1={(val) => this.setSelectionAttribute("originX", val)}
+        onChange2={(val) => this.setSelectionAttribute("originY", val)}
+        id="inspector-origin"
+      />
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection's width and height.
@@ -516,13 +579,14 @@ class MobileInspector extends Component {
         iconAlt1="Width Icon"
         icon2={hIcon}
         iconAlt2="Height Icon"
-        val1={this.getSelectionAttribute('width')}
-        val2={this.getSelectionAttribute('height')}
-        onChange1={(val) => this.setSelectionAttribute('width', val)}
-        onChange2={(val) => this.setSelectionAttribute('height', val)}
-        id="inspector-size" />
-    )
-  }
+        val1={this.getSelectionAttribute("width")}
+        val2={this.getSelectionAttribute("height")}
+        onChange1={(val) => this.setSelectionAttribute("width", val)}
+        onChange2={(val) => this.setSelectionAttribute("height", val)}
+        id="inspector-size"
+      />
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection's scaleX and scaleY.
@@ -536,13 +600,14 @@ class MobileInspector extends Component {
         iconAlt1="Scale Width Icon"
         icon2={scaleHIcon}
         iconAlt2="Scale Height Icon"
-        val1={this.getSelectionAttribute('scaleX')}
-        val2={this.getSelectionAttribute('scaleY')}
-        onChange1={(val) => this.setSelectionAttribute('scaleX', val)}
-        onChange2={(val) => this.setSelectionAttribute('scaleY', val)}
-        id="inspector-scale" />
-    )
-  }
+        val1={this.getSelectionAttribute("scaleX")}
+        val2={this.getSelectionAttribute("scaleY")}
+        onChange1={(val) => this.setSelectionAttribute("scaleX", val)}
+        onChange2={(val) => this.setSelectionAttribute("scaleY", val)}
+        id="inspector-scale"
+      />
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection's rotation.
@@ -553,11 +618,12 @@ class MobileInspector extends Component {
         tooltip="Rotation"
         icon={rotateIcon}
         iconAlt="Rotation Icon"
-        val={this.getSelectionAttribute('rotation')}
-        onChange={(val) => this.setSelectionAttribute('rotation', val)}
-        id="inspector-rotation" />
-    )
-  }
+        val={this.getSelectionAttribute("rotation")}
+        onChange={(val) => this.setSelectionAttribute("rotation", val)}
+        id="inspector-rotation"
+      />
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of the selection's opacity.
@@ -567,13 +633,14 @@ class MobileInspector extends Component {
       <MobileInspectorNumericSlider
         tooltip="Opacity"
         icon={opacityIcon}
-        val={this.getSelectionAttribute('opacity')}
-        onChange={(val) => this.setSelectionAttribute('opacity', val)}
+        val={this.getSelectionAttribute("opacity")}
+        onChange={(val) => this.setSelectionAttribute("opacity", val)}
         divider={false}
         inputProps={{ min: 0, max: 1, step: 0.01 }}
-        id="inspector-opacity" />
-    )
-  }
+        id="inspector-opacity"
+      />
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of all transformation properties
@@ -587,35 +654,37 @@ class MobileInspector extends Component {
         {this.renderScale()}
         {this.renderRotation()}
       </div>
-    )
-  }
+    );
+  };
 
   /**
    * Renders an inspector row allowing viewing and editing of sound assets attached to the
    * current object.
    */
   renderSelectionSoundAsset = () => {
-    let options = [{
-      value: null,
-      label: "No Sound"
-    }]
+    let options = [
+      {
+        value: null,
+        label: "No Sound"
+      }
+    ];
 
-    let mapAsset = asset => {
+    let mapAsset = (asset) => {
       if (!asset) {
         return {
           value: "novalue",
-          label: "No Sound",
-        }
+          label: "No Sound"
+        };
       }
       return {
         value: asset,
-        label: asset.name,
-      }
-    }
+        label: asset.name
+      };
+    };
 
     options = options.concat(this.props.getAllSoundAssets().map(mapAsset));
 
-    let value = this.getSelectionAttribute('sound');
+    let value = this.getSelectionAttribute("sound");
     return (
       <MobileInspectorSelector
         tooltip="Sound"
@@ -623,39 +692,48 @@ class MobileInspector extends Component {
         options={options}
         value={value}
         isSearchable={true}
-        onChange={(val) => { this.setSelectionAttribute('sound', val.value) }} />
+        onChange={(val) => {
+          this.setSelectionAttribute("sound", val.value);
+        }}
+      />
     );
-  }
+  };
 
   renderSelectionSoundVolume = () => {
     return (
       <MobileInspectorNumericInput
         tooltip="Volume"
-        val={this.getSelectionAttribute('soundVolume')}
-        onChange={(val) => { this.setSelectionAttribute('soundVolume', val) }}
-        id="inspector-sound-volume" />
-    )
-  }
+        val={this.getSelectionAttribute("soundVolume")}
+        onChange={(val) => {
+          this.setSelectionAttribute("soundVolume", val);
+        }}
+        id="inspector-sound-volume"
+      />
+    );
+  };
 
   renderSelectionSoundStart = () => {
     return (
       <MobileInspectorNumericInput
         tooltip="Start (ms)"
         type="numeric"
-        val={this.getSelectionAttribute('soundStart')}
-        onChange={(val) => { this.setSelectionAttribute('soundStart', val) }} />
-    )
-  }
+        val={this.getSelectionAttribute("soundStart")}
+        onChange={(val) => {
+          this.setSelectionAttribute("soundStart", val);
+        }}
+      />
+    );
+  };
 
   renderSoundContent = () => {
     return (
       <div className="mobile-inspector-item">
         {this.renderSelectionSoundAsset()}
-        {this.getSelectionAttribute('sound') && this.renderSelectionSoundVolume()}
-        {this.getSelectionAttribute('sound') && this.renderSelectionSoundStart()}
+        {this.getSelectionAttribute("sound") && this.renderSelectionSoundVolume()}
+        {this.getSelectionAttribute("sound") && this.renderSelectionSoundStart()}
       </div>
-    )
-  }
+    );
+  };
 
   renderAnimationType = () => {
     return (
@@ -664,24 +742,31 @@ class MobileInspector extends Component {
           tooltip="Animation"
           type="select"
           options={this.props.getClipAnimationTypes()}
-          value={this.getSelectionAttribute('animationType')}
+          value={this.getSelectionAttribute("animationType")}
           isSearchable={true}
-          onChange={(val) => { this.setSelectionAttribute('animationType', val.value) }} />
-        {
-          this.getSelectionAttribute('singleFrameNumber') &&
+          onChange={(val) => {
+            this.setSelectionAttribute("animationType", val.value);
+          }}
+        />
+        {this.getSelectionAttribute("singleFrameNumber") && (
           <MobileInspectorNumericInput
             tooltip="Frame"
-            val={this.getSelectionAttribute('singleFrameNumber')}
-            onChange={(val) => this.setSelectionAttribute('singleFrameNumber', val)} />
-        }
-        {this.getSelectionAttribute('animationType') !== "single" &&
+            val={this.getSelectionAttribute("singleFrameNumber")}
+            onChange={(val) => this.setSelectionAttribute("singleFrameNumber", val)}
+          />
+        )}
+        {this.getSelectionAttribute("animationType") !== "single" && (
           <MobileInspectorCheckbox
             tooltip="Synced"
-            checked={this.getSelectionAttribute('isSynced')}
-            onChange={(val) => this.setSelectionAttribute('isSynced', !this.getSelectionAttribute('isSynced'))} />}
+            checked={this.getSelectionAttribute("isSynced")}
+            onChange={(val) =>
+              this.setSelectionAttribute("isSynced", !this.getSelectionAttribute("isSynced"))
+            }
+          />
+        )}
       </div>
-    )
-  }
+    );
+  };
 
   /**
    * Renders the inspector view for all properties of a layer.
@@ -693,38 +778,42 @@ class MobileInspector extends Component {
         {this.renderOpacity()}
       </div>
     );
-  }
+  };
 
   renderTweenEasingType = () => {
     let options = window.Wick.Tween.VALID_EASING_TYPES;
     let optionLabels = [];
     options.forEach((option) => {
       optionLabels.push({ label: option, value: option });
-    })
+    });
     return (
       <div className="mobile-inspector-item">
         <MobileInspectorSelector
           tooltip="Easing Type"
           type="select"
           options={optionLabels}
-          value={this.getSelectionAttribute('easingType')}
+          value={this.getSelectionAttribute("easingType")}
           isSearchable={true}
-          onChange={(val) => { this.setSelectionAttribute('easingType', val.value) }} />
+          onChange={(val) => {
+            this.setSelectionAttribute("easingType", val.value);
+          }}
+        />
       </div>
     );
-  }
+  };
 
   renderTweenFullRotations = () => {
     return (
       <div className="mobile-inspector-item">
         <MobileInspectorNumericInput
           tooltip="Full Rotations"
-          val={this.getSelectionAttribute('fullRotations')}
-          onChange={(val) => this.setSelectionAttribute('fullRotations', val)}
-          id="inspector-full-rotation" />
+          val={this.getSelectionAttribute("fullRotations")}
+          onChange={(val) => this.setSelectionAttribute("fullRotations", val)}
+          id="inspector-full-rotation"
+        />
       </div>
     );
-  }
+  };
 
   // Selection contents and properties
 
@@ -739,7 +828,7 @@ class MobileInspector extends Component {
         {this.renderSoundContent()}
       </div>
     );
-  }
+  };
 
   /**
    * Renders the inspector view for all properties of a tween selection.
@@ -751,7 +840,7 @@ class MobileInspector extends Component {
         {this.renderTweenFullRotations()}
       </div>
     );
-  }
+  };
 
   renderFontContent = () => {
     return (
@@ -761,20 +850,15 @@ class MobileInspector extends Component {
         {this.renderFontWeight()}
         {this.renderFontSize()}
       </div>
-    )
-  }
-
+    );
+  };
 
   /**
    * Renders the inspector view for clip animation type.
    */
   renderAnimationSetting = () => {
-    return (
-      <div className="inspector-content">
-        {this.renderAnimationType()}
-      </div>
-    );
-  }
+    return <div className="inspector-content">{this.renderAnimationType()}</div>;
+  };
 
   /**
    * Renders the inspector view for all properties of an asset selection.
@@ -786,8 +870,8 @@ class MobileInspector extends Component {
         {this.renderFilename()}
         {this.renderAssetPreview()}
       </div>
-    )
-  }
+    );
+  };
 
   /**
    * Renders a default selection view with no properties.
@@ -795,11 +879,10 @@ class MobileInspector extends Component {
   renderUnknown = () => {
     return (
       <div>
-        <div className="inspector-content">
-        </div>
+        <div className="inspector-content"></div>
       </div>
-    )
-  }
+    );
+  };
 
   /**
    * Renders the proper view for the given selection type.
@@ -815,10 +898,8 @@ class MobileInspector extends Component {
       renderFunction = this.renderUnknown;
     }
 
-    return (
-      renderFunction()
-    );
-  }
+    return renderFunction();
+  };
 
   /**
    * Renders a single action button for a given editor action.
@@ -829,22 +910,21 @@ class MobileInspector extends Component {
   renderActionButton = (action, i) => {
     return (
       <div key={i} className="mobile-inspector-item">
-        <InspectorActionButton
-          action={action} />
+        <InspectorActionButton action={action} />
       </div>
     );
-  }
+  };
 
   getAllActions = () => {
     let actions = [];
     let selectionType = this.props.getSelectionType();
 
-    Object.keys(this.actionRules).forEach(action => {
+    Object.keys(this.actionRules).forEach((action) => {
       let actionList = this.actionRules[action];
       if (actionList.includes(selectionType)) actions.push(action);
     });
     return actions;
-  }
+  };
 
   /**
    * Renders all actions for the current selection.
@@ -859,49 +939,61 @@ class MobileInspector extends Component {
           return this.renderActionButton(this.props.editorActions[action], i);
         })}
       </div>
-    )
-  }
+    );
+  };
 
   render() {
     let selectionType = this.props.getSelectionType();
     if (!Object.keys(this.inspectorTabs).includes(selectionType)) selectionType = "unknown";
 
     let tabNames = this.inspectorTabs[selectionType].concat([]);
-    let tabs = tabNames.filter(ele => ele !== 'name' && ele !== 'identifier').map(name => this.tabsOptions[name]);
+    let tabs = tabNames
+      .filter((ele) => ele !== "name" && ele !== "identifier")
+      .map((name) => this.tabsOptions[name]);
 
     let actions = this.getAllActions();
 
     if (actions.length > 0) {
-      tabNames.push('actions');
+      tabNames.push("actions");
       tabs.push(this.tabsOptions.actions);
     }
 
     return (
       <div className="mobile-inspector" aria-label="Inspector Panel">
         <div className="mobile-inspector-title">
-          <span className="mobile-inspector-title-prefix">Inspect:</span> 
+          <span className="mobile-inspector-title-prefix">Inspect:</span>
           {this.inspectorTitles[selectionType]}
 
-          {tabNames.includes('identifier') ? this.renderIdentifier() : tabNames.includes('name') ? this.renderName() : undefined}
+          {tabNames.includes("identifier")
+            ? this.renderIdentifier()
+            : tabNames.includes("name")
+              ? this.renderName()
+              : undefined}
         </div>
-        {selectionType === "unknown" && <div className='mobile-inspector-unknown-selection'>Unknown Selection</div>}
-        
-        {tabs.length > 0 &&
-          <MobileInspectorTabbedInterface 
-            tabs={tabs}>
-            {tabNames.includes('transform') && <Fragment>{this.renderSelectionTransformProperties()}</Fragment>}
-            {tabNames.includes('style') && <Fragment>{this.renderSelectionColor()}</Fragment>}
-            {tabNames.includes('font') && <Fragment>{this.renderFontContent()}</Fragment>}
-            {tabNames.includes('frameSettings') && <Fragment>{this.renderFrame()}</Fragment>}
-            {tabNames.includes('layerSettings') && <Fragment>{this.renderLayer()}</Fragment>}
-            {tabNames.includes('tweenSettings') && <Fragment>{this.renderTween()}</Fragment>}
-            {tabNames.includes('animationSettings') && <Fragment>{this.renderAnimationSetting()}</Fragment>}
-            {tabNames.includes('assetSettings') && <Fragment>{this.renderAsset()}</Fragment>}
-            {tabNames.includes('actions') && <Fragment>{this.renderActions()}</Fragment>}
-          </MobileInspectorTabbedInterface>}
+        {selectionType === "unknown" && (
+          <div className="mobile-inspector-unknown-selection">Unknown Selection</div>
+        )}
+
+        {tabs.length > 0 && (
+          <MobileInspectorTabbedInterface tabs={tabs}>
+            {tabNames.includes("transform") && (
+              <Fragment>{this.renderSelectionTransformProperties()}</Fragment>
+            )}
+            {tabNames.includes("style") && <Fragment>{this.renderSelectionColor()}</Fragment>}
+            {tabNames.includes("font") && <Fragment>{this.renderFontContent()}</Fragment>}
+            {tabNames.includes("frameSettings") && <Fragment>{this.renderFrame()}</Fragment>}
+            {tabNames.includes("layerSettings") && <Fragment>{this.renderLayer()}</Fragment>}
+            {tabNames.includes("tweenSettings") && <Fragment>{this.renderTween()}</Fragment>}
+            {tabNames.includes("animationSettings") && (
+              <Fragment>{this.renderAnimationSetting()}</Fragment>
+            )}
+            {tabNames.includes("assetSettings") && <Fragment>{this.renderAsset()}</Fragment>}
+            {tabNames.includes("actions") && <Fragment>{this.renderActions()}</Fragment>}
+          </MobileInspectorTabbedInterface>
+        )}
       </div>
-    )
+    );
   }
 }
 
-export default MobileInspector
+export default MobileInspector;

@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 .popup-menu-popover {
   background-color: $editor-primary;
@@ -34,25 +34,25 @@
 }
 
 .popup-menu-popover-arrow {
-  &[data-side='top'] {
+  &[data-side="top"] {
     bottom: -8px;
     rotate: 180deg;
   }
-  &[data-side='bottom'] {
+  &[data-side="bottom"] {
     top: -8px;
     rotate: 0deg;
   }
-  &[data-side='left'] {
+  &[data-side="left"] {
     right: -11px;
     rotate: 90deg;
   }
-  &[data-side='right'] {
+  &[data-side="right"] {
     left: -11px;
     rotate: -90deg;
   }
 }
 .popup-menu-popover-arrow::before {
-  content: '';
+  content: "";
   display: block;
   width: 0;
   height: 0;

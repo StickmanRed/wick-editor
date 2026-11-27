@@ -17,12 +17,12 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { useEffect, useRef, useState } from 'react';
-import { Popover } from '@base-ui/react';
-import WickColorPicker from 'Editor/Util/ColorPicker/WickColorPicker';
-import { CHECKERBOARD_URL } from 'Editor/Util/ColorPicker/ColorPickerComponents/ColorPickerComponents';
+import React, { useEffect, useRef, useState } from "react";
+import { Popover } from "@base-ui/react";
+import WickColorPicker from "Editor/Util/ColorPicker/WickColorPicker";
+import { CHECKERBOARD_URL } from "Editor/Util/ColorPicker/ColorPickerComponents/ColorPickerComponents";
 
-import './_colorpicker.scss';
+import "./_colorpicker.scss";
 
 function arraysEqual(arr1, arr2) {
   if (arr1 === arr2) return true;
@@ -34,10 +34,11 @@ function arraysEqual(arr1, arr2) {
   return true;
 }
 
-export default function ColorPicker (props) {
+export default function ColorPicker(props) {
   let selectedObjects =
-    (typeof props.getSelection === 'function') ?
-    [...props.getSelection()._selectedObjectsUUIDs] : null;
+    typeof props.getSelection === "function"
+      ? [...props.getSelection()._selectedObjectsUUIDs]
+      : null;
   if (selectedObjects) selectedObjects.sort();
 
   const [open, setOpen] = useState(false);
@@ -53,58 +54,60 @@ export default function ColorPicker (props) {
   useEffect(() => {
     const handleDocumentMouseDown = (e) => {
       mouseDownElement.current = e.target;
-    }
+    };
     const handleDocumentClick = () => {
       mouseDownElement.current = null;
-    }
-    document.addEventListener('mousedown', handleDocumentMouseDown);
-    document.addEventListener('click', handleDocumentClick);
+    };
+    document.addEventListener("mousedown", handleDocumentMouseDown);
+    document.addEventListener("click", handleDocumentClick);
     return () => {
-      document.removeEventListener('mousedown', handleDocumentMouseDown);
-      document.removeEventListener('click', handleDocumentClick);
+      document.removeEventListener("mousedown", handleDocumentMouseDown);
+      document.removeEventListener("click", handleDocumentClick);
     };
   }, []);
 
-  let color = props.color ? props.color : new window.Wick.Color("#FFFFFF")
+  let color = props.color ? props.color : new window.Wick.Color("#FFFFFF");
   let colorCSS = color;
   let colorCSSOpaque = color;
   if (color instanceof window.paper.Color) {
     if (color.gradient) {
-      colorCSS = colorCSSOpaque = 'linear-gradient(to right';
+      colorCSS = colorCSSOpaque = "linear-gradient(to right";
 
       const sortedControlStops = [...color.gradient.stops];
       sortedControlStops.sort((objectA, objectB) => objectA.offset - objectB.offset);
-      sortedControlStops.forEach(paperControlStop => {
-          colorCSS += `, ${paperControlStop.color.toCSS()} ${paperControlStop.offset * 100}%`;
-          let { red, green, blue } = paperControlStop.color;
-          colorCSSOpaque += `, rgb(${red*255},${green*255},${blue*255}) ${paperControlStop.offset * 100}%`;
+      sortedControlStops.forEach((paperControlStop) => {
+        colorCSS += `, ${paperControlStop.color.toCSS()} ${paperControlStop.offset * 100}%`;
+        let { red, green, blue } = paperControlStop.color;
+        colorCSSOpaque += `, rgb(${red * 255},${green * 255},${blue * 255}) ${paperControlStop.offset * 100}%`;
       });
-      colorCSS += ')';
-      colorCSSOpaque += ')';
-    }
-    else {
-      colorCSS = color.toCSS(); colorCSSOpaque = `rgb(${color.red*255},${color.green*255},${color.blue*255})`;
+      colorCSS += ")";
+      colorCSSOpaque += ")";
+    } else {
+      colorCSS = color.toCSS();
+      colorCSSOpaque = `rgb(${color.red * 255},${color.green * 255},${color.blue * 255})`;
       colorCSS = `linear-gradient(${colorCSS}, ${colorCSS})`;
       colorCSSOpaque = `linear-gradient(${colorCSSOpaque}, ${colorCSSOpaque})`;
     }
-  }
-  else if (typeof color === 'string') {
+  } else if (typeof color === "string") {
     // Used as a background-image
     colorCSS = colorCSSOpaque = `linear-gradient(${color}, ${color})`;
     // regex to remove alpha from color string
-    colorCSSOpaque = colorCSSOpaque.replaceAll(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*[\d.]+)?\)/g, 'rgb($1, $2, $3)');
+    colorCSSOpaque = colorCSSOpaque.replaceAll(
+      /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*[\d.]+)?\)/g,
+      "rgb($1, $2, $3)"
+    );
   }
   // Bring desynced color state up, so if the solid-gradient state updates, the pop-up position updates
   const [desyncedColor, setDesyncedColor] = useState(color);
 
   // Bring functions involving selection down to avoid repeating code
-  let selectionGiven = (typeof props.getSelection === 'function');
+  let selectionGiven = typeof props.getSelection === "function";
   let setGradientActive = (stopIndex) => {
     if (!selectionGiven) return;
     let selection = props.getSelection();
 
     if (stopIndex !== undefined && selection.useGradientGUI) return;
-    selection.useGradientGUI = props.stroke ? 'stroke' : 'fill';
+    selection.useGradientGUI = props.stroke ? "stroke" : "fill";
     selection.selectedStopIndex = stopIndex || 0;
     props.renderSelection();
   };
@@ -121,9 +124,10 @@ export default function ColorPicker (props) {
     if (!selectionGiven) return;
     props.getSelection().selectedStopIndex = index;
   };
-  let selectedObjectsBounds = selectionGiven && props.getSelection().view._getSelectedObjectsBounds();
+  let selectedObjectsBounds =
+    selectionGiven && props.getSelection().view._getSelectedObjectsBounds();
 
-  function handleOnOpenChange () {
+  function handleOnOpenChange() {
     if (!open) {
       setOpen(true);
       return;
@@ -131,23 +135,23 @@ export default function ColorPicker (props) {
     // Don't close if clicked on selected objects
     let clickedCanvas = mouseDownElement.current === props.targetCanvas;
     let selectionUnchanged = arraysEqual(selectedObjects, lastObjects);
-    if (!(clickedCanvas && selectionUnchanged))
-      setOpen(false);
+    if (!(clickedCanvas && selectionUnchanged)) setOpen(false);
   }
   return (
-    <Popover.Root
-      open={open}
-      onOpenChange={handleOnOpenChange}>
+    <Popover.Root open={open} onOpenChange={handleOnOpenChange}>
       <Popover.Trigger
         className={"btn-color-picker" + (props.stroke ? " btn-color-picker-stroke" : "")}
         id={props.id}
         aria-label="color picker button"
         style={{
           backgroundImage: `${colorCSS}, ${CHECKERBOARD_URL}`,
-          backgroundColor: 'white'
-        }}>
-        <div className="btn-color-picker-background-opaque"
-          style={{ backgroundImage: colorCSSOpaque }} />
+          backgroundColor: "white"
+        }}
+      >
+        <div
+          className="btn-color-picker-background-opaque"
+          style={{ backgroundImage: colorCSSOpaque }}
+        />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8} side={props.placement}>
@@ -179,5 +183,5 @@ export default function ColorPicker (props) {
         </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
-  )
+  );
 }

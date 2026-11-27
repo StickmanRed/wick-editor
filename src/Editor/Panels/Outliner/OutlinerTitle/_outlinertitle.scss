@@ -17,41 +17,40 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
- @use 'Editor/_wickbrand.scss' as *;
- @use '../_outliner.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
+@use "../_outliner.scss" as *;
 
- $outliner-title-height: 36px;
- $outliner-padding: 10px;
- 
- .outliner-title {
-   height: $outliner-title-height;
-   padding-left: $outliner-padding;
-   padding-right: $outliner-padding;
-   white-space: nowrap;
-   display: flex;
-   align-items: center;
- }
- 
- .outliner-title-container {
-   box-shadow: 0px 2px 4px black;
-   position: relative;
-   z-index: 0;
- }
- 
- .outliner-title-name {
-   font-size: 22px;
-   color: $editor-primary-text;
-   font-family: 'Nunito Sans';
-   display: inline-block;
- }
- 
- .outliner-title-selection-type {
-   height: 80%;
-   display: inline-flex;
-   align-items: center;
-   font-size: 20px;
-   font-weight: bold;
-   color: $editor-primary-property-text;
-   margin-left: 8px;
- }
- 
+$outliner-title-height: 36px;
+$outliner-padding: 10px;
+
+.outliner-title {
+  height: $outliner-title-height;
+  padding-left: $outliner-padding;
+  padding-right: $outliner-padding;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.outliner-title-container {
+  box-shadow: 0px 2px 4px black;
+  position: relative;
+  z-index: 0;
+}
+
+.outliner-title-name {
+  font-size: 22px;
+  color: $editor-primary-text;
+  font-family: "Nunito Sans";
+  display: inline-block;
+}
+
+.outliner-title-selection-type {
+  height: 80%;
+  display: inline-flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: $editor-primary-property-text;
+  margin-left: 8px;
+}

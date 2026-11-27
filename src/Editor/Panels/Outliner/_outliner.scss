@@ -1,4 +1,4 @@
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $outliner-title-height: 36px;
 
@@ -20,7 +20,7 @@ $tab-font-size: 20px;
 
 $indentation: 25px;
 
-$outliner-break-size: calc(#{$editor-outline-padding} * .5);
+$outliner-break-size: calc(#{$editor-outline-padding} * 0.5);
 
 .outliner {
   background-color: $editor-primary;
@@ -29,7 +29,7 @@ $outliner-break-size: calc(#{$editor-outline-padding} * .5);
   overflow: auto;
   box-sizing: border-box;
   border-right: $editor-outline-padding solid $editor-primary-outline;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   overflow: hidden;
 }
 .popout-outliner {
@@ -111,7 +111,7 @@ $outliner-break-size: calc(#{$editor-outline-padding} * .5);
 .highlighted {
   background-color: $editor-tertiary;
 }
-  
+
 .outliner-name {
   position: relative;
   z-index: -1;
@@ -129,8 +129,12 @@ $outliner-break-size: calc(#{$editor-outline-padding} * .5);
 }
 
 @keyframes expand {
-  0% {transform: scaleY(0);}
-  100% {transform: scaleY(1);}
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
 }
 .indentation {
   animation-timing-function: ease-in;
@@ -155,12 +159,12 @@ $outliner-break-size: calc(#{$editor-outline-padding} * .5);
 }
 
 .hover-middle {
-  background-color: $wick-active-blue; 
+  background-color: $wick-active-blue;
 }
 
 .hover-bottom {
   border-bottom: calc(#{$outliner-row-spacing} * 2) $wick-active-blue solid;
-} 
+}
 
 .widget {
   vertical-align: top;

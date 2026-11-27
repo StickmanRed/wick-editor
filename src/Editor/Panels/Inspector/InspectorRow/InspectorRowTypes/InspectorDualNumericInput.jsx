@@ -17,53 +17,47 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
 //import InspectorRow from '../InspectorRow';
-import InspectorInput from '../InspectorInput/InspectorInput';
+import InspectorInput from "../InspectorInput/InspectorInput";
 
-import '../_inspectorrow.scss';
+import "../_inspectorrow.scss";
 
 class InspectorDualNumericInput extends Component {
   render() {
-    let idLabel1 = this.props.tooltip1.replace(/\s+/g, '-').toLowerCase();
-    let idLabel2 = this.props.tooltip2.replace(/\s+/g, '-').toLowerCase();
-    return(
+    let idLabel1 = this.props.tooltip1.replace(/\s+/g, "-").toLowerCase();
+    let idLabel2 = this.props.tooltip2.replace(/\s+/g, "-").toLowerCase();
+    return (
       <div className="inspector-row">
-        {/* Identifier1 */} 
+        {/* Identifier1 */}
         <label htmlFor={idLabel1 + "-input"} className="inspector-row-identifier">
           {this.props.tooltip1}
         </label>
 
         {/* Input1 */}
         <div className="inspector-small-input-container">
-          <InspectorInput 
-            inputProps={{id: idLabel1 + "-input"}}
-            input={
-              {type: "numeric",
-              value: this.props.val1,
-              onChange: this.props.onChange1}
-            } />
+          <InspectorInput
+            inputProps={{ id: idLabel1 + "-input" }}
+            input={{ type: "numeric", value: this.props.val1, onChange: this.props.onChange1 }}
+          />
         </div>
 
         {/* Identifier2 */}
         <label htmlFor={idLabel2 + "-input"} className="inspector-row-identifier">
           {this.props.tooltip2}
         </label>
-        
+
         {/* Input2 */}
         <div className="inspector-small-input-container">
-          <InspectorInput 
-            inputProps={{id: idLabel2 + "-input"}}
-            input={
-              {type: "numeric",
-              value: this.props.val2,
-              onChange: this.props.onChange2}
-            } />
+          <InspectorInput
+            inputProps={{ id: idLabel2 + "-input" }}
+            input={{ type: "numeric", value: this.props.val2, onChange: this.props.onChange2 }}
+          />
         </div>
       </div>
     );
   }
 }
 
-export default InspectorDualNumericInput
+export default InspectorDualNumericInput;

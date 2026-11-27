@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 #wick-canvas-container {
   width: 100%;
@@ -31,8 +31,8 @@
 }
 
 canvas[resize] {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 .drag-drop-overlay {
@@ -43,5 +43,5 @@ canvas[resize] {
   width: 100%;
   opacity: 0.2;
   z-index: 1;
-  background-color: #EAEAEA;
+  background-color: #eaeaea;
 }

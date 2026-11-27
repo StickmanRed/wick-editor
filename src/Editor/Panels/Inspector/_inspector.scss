@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $inspector-padding: 10px;
 $inspector-title-height: 36px;
@@ -26,7 +26,7 @@ $inspector-row-height: 26px;
 $inspector-button-height: 40px;
 $inspector-button-min-width: 40px;
 $inspector-image-preview-size: 100px;
-$inspector-break-size: calc(#{$editor-outline-padding} * .5);
+$inspector-break-size: calc(#{$editor-outline-padding} * 0.5);
 
 $inspector-transition-duration: 0.2s;
 
@@ -37,7 +37,7 @@ $inspector-transition-duration: 0.2s;
   overflow: auto;
   box-sizing: border-box;
   border-right: $editor-outline-padding solid $editor-primary-outline;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   overflow: hidden;
 }
 
@@ -52,10 +52,10 @@ $inspector-transition-duration: 0.2s;
 }
 
 .input-divider {
-  color: #FFFFFF; //$editor-primary-outline;
+  color: #ffffff; //$editor-primary-outline;
   font-weight: bold;
   font-size: 20px;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   display: flex;
   align-items: center;
   justify-content: center;

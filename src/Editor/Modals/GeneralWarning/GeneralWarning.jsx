@@ -17,64 +17,63 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
-import WickModal from 'Editor/Modals/WickModal/WickModal';
+import React, { Component } from "react";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
+import WickModal from "Editor/Modals/WickModal/WickModal";
 
-import './_generalwarning.scss';
+import "./_generalwarning.scss";
 
 class GeneralWarning extends Component {
   acceptAndToggle = () => {
     this.props.toggle();
     this.props.info.acceptAction();
     this.props.info.finalAction();
-  }
+  };
 
   cancelAndToggle = () => {
     this.props.info.cancelAction();
     this.props.info.finalAction();
     this.props.toggle();
-  }
+  };
 
   render() {
     return (
       <WickModal
-      open={this.props.open}
-      toggle={this.props.toggle}
-      icon="warningdelete"
-      className="general-warning-modal-body"
-      overlayClassName="general-warning-modal-overlay">
+        open={this.props.open}
+        toggle={this.props.toggle}
+        icon="warningdelete"
+        className="general-warning-modal-body"
+        overlayClassName="general-warning-modal-overlay"
+      >
         <div id="general-warning-modal-interior-content">
           <div id="general-warning-modal-title">{this.props.info.title}</div>
-          <div id="general-warning-modal-message">
-          {this.props.info.description}
-          </div>
+          <div id="general-warning-modal-message">{this.props.info.description}</div>
           <div id="general-warning-modal-footer">
             <div id="general-warning-modal-cancel">
-                <ActionButton
-                  className="general-warning-modal-button"
-                  color='gray'
-                  action={this.cancelAndToggle}
-                  text={this.props.info.cancelText}
-                  icon={this.props.info.cancelIcon}
-                  iconClassName="cancel-icon"
-                  />
-              </div>
-              <div id="general-warning-modal-accept">
-                <ActionButton
-                  className="general-warning-modal-button"
-                  color='green'
-                  action={this.acceptAndToggle}
-                  text={this.props.info.acceptText}
-                  icon={this.props.info.acceptIcon}
-                  iconClassName="create-icon"
-                  />
-              </div>
-           </div>
+              <ActionButton
+                className="general-warning-modal-button"
+                color="gray"
+                action={this.cancelAndToggle}
+                text={this.props.info.cancelText}
+                icon={this.props.info.cancelIcon}
+                iconClassName="cancel-icon"
+              />
+            </div>
+            <div id="general-warning-modal-accept">
+              <ActionButton
+                className="general-warning-modal-button"
+                color="green"
+                action={this.acceptAndToggle}
+                text={this.props.info.acceptText}
+                icon={this.props.info.acceptIcon}
+                iconClassName="create-icon"
+              />
+            </div>
+          </div>
         </div>
       </WickModal>
     );
   }
 }
 
-export default GeneralWarning
+export default GeneralWarning;

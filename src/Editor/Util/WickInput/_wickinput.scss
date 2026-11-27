@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $numeric-input-background: $editor-text-input-background;
 
@@ -39,7 +39,7 @@ $numeric-input-background: $editor-text-input-background;
 }
 
 .wick-input.invalid {
-   border-left: $editor-input-border-width solid $wick-red !important;
+  border-left: $editor-input-border-width solid $wick-red !important;
 }
 
 .wick-input-updating {
@@ -47,7 +47,7 @@ $numeric-input-background: $editor-text-input-background;
 }
 
 .wick-input.read-only {
-    background-color: gray;
+  background-color: gray;
 }
 
 .wick-slider {
@@ -67,7 +67,7 @@ $numeric-input-background: $editor-text-input-background;
 }
 
 .wick-checkbox-label {
-  margin: 0; 
+  margin: 0;
   margin-right: 4px;
   color: white;
 }
@@ -88,7 +88,7 @@ $numeric-input-background: $editor-text-input-background;
   width: 100%;
   height: 100%;
 
-  background-color: #4CAF50; /* Green */
+  background-color: #4caf50; /* Green */
   border: none;
   color: white;
   text-align: center;
@@ -104,7 +104,6 @@ $numeric-input-background: $editor-text-input-background;
   display: flex;
   align-items: center;
 }
-
 
 // SELECTOR
 
@@ -122,41 +121,41 @@ $numeric-input-background: $editor-text-input-background;
   font-size: 20px;
 }
 
-.wick-select-control{
-  padding: 0 !important; 
-  padding-left: 2px !important; 
-  display: flex; 
+.wick-select-control {
+  padding: 0 !important;
+  padding-left: 2px !important;
+  display: flex;
   align-items: center;
   min-height: 26px;
 }
 
 .wick-select-menu {
   font-size: 10px;
-  background-color: #EAEAEA; 
-  color: #1D1921;
+  background-color: #eaeaea;
+  color: #1d1921;
 }
 
 .Dropdown-option {
-  padding: 2px !important; 
-  white-space: nowrap; 
-  background-color: #EAEAEA;  
-  color: #1D1921;
+  padding: 2px !important;
+  white-space: nowrap;
+  background-color: #eaeaea;
+  color: #1d1921;
 }
 
 .Dropdown-option.is-selected {
-  background-color: #29F1A3!important;
-  color: #1D1921 !important; 
+  background-color: #29f1a3 !important;
+  color: #1d1921 !important;
 }
 
 .Dropdown-placeholder {
   white-space: nowrap;
-  max-width: 110px; 
+  max-width: 110px;
 }
 
 .wick-tooltip {
-  max-width: 220px !important; 
-  opacity: 1 !important; 
-  background-color: #265A87 !important;
+  max-width: 220px !important;
+  opacity: 1 !important;
+  background-color: #265a87 !important;
   font-size: 14px !important;
 }
 
@@ -176,7 +175,7 @@ $numeric-input-background: $editor-text-input-background;
   min-height: auto !important;
   display: flex;
   align-items: center;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 }
 
 .wick-input-select__menu {
