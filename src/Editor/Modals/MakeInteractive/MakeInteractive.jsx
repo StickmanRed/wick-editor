@@ -17,61 +17,61 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton'; 
-import WickModal from 'Editor/Modals/WickModal/WickModal'; 
-import WickInput from 'Editor/Util/WickInput/WickInput';
-import ObjectInfo from '../Util/ObjectInfo/ObjectInfo'; 
+import React, { Component } from "react";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
+import WickModal from "Editor/Modals/WickModal/WickModal";
+import WickInput from "Editor/Util/WickInput/WickInput";
+import ObjectInfo from "../Util/ObjectInfo/ObjectInfo";
 
-import './_makeinteractive.scss';
+import "./_makeinteractive.scss";
 
 class MakeInteractive extends Component {
-  constructor (props) {
+  constructor(props) {
     super(props);
-    this.placeholderName = "Item_Name"
+    this.placeholderName = "Item_Name";
     this.state = {
       name: "",
-      makeAsset: true,
-    }
+      makeAsset: true
+    };
   }
-
 
   /**
    * Creates an item of type and toggles the modal.
    * @param {string} type Either 'Button' or 'Clip'
    */
   createAndToggle = (type) => {
-    let name = this.state.name !== "" ? this.state.name : (type); 
-    if (type === 'Clip') {
-      this.props.createClipFromSelection(name)
-    } else if (type === 'Button') {
+    let name = this.state.name !== "" ? this.state.name : type;
+    if (type === "Clip") {
+      this.props.createClipFromSelection(name);
+    } else if (type === "Button") {
       this.props.createButtonFromSelection(name);
     }
 
-    this.props.toggle()
-  }
+    this.props.toggle();
+  };
 
   // Updates the clip name in the state.
   updateClipName = (newName) => {
     this.setState({
-      name: newName,
-    }); 
-  }
+      name: newName
+    });
+  };
 
   // Updates state value responsible for creating asset.
   updateAssetCheckbox = (val) => {
     this.setState({
-      makeAsset: val,
-    }); 
-  }
+      makeAsset: val
+    });
+  };
 
   render() {
     return (
-      <WickModal 
-      open={this.props.open} 
-      toggle={this.props.toggle} 
-      className="make-interactive-modal-body"
-      overlayClassName="make-interactive-modal-overlay">
+      <WickModal
+        open={this.props.open}
+        toggle={this.props.toggle}
+        className="make-interactive-modal-body"
+        overlayClassName="make-interactive-modal-overlay"
+      >
         <div id="make-interactive-modal-interior-content">
           <div id="make-interactive-modal-title">Make Interactive</div>
           <div id="make-interactive-modal-name-input">
@@ -79,59 +79,66 @@ class MakeInteractive extends Component {
               type="text"
               value={this.state.name}
               onChange={this.updateClipName}
-              placeholder={this.placeholderName} />
+              placeholder={this.placeholderName}
+            />
           </div>
           <div className="make-interactive-object-info-container">
-            <ObjectInfo 
-              title="CLIP" 
+            <ObjectInfo
+              title="CLIP"
               rows={[
-              {
-                text: "Can add any code",
-                icon: "check"
-              },
-              {
-                text: "Has its own timeline",
-                icon: "check"
-              }, 
-              {
-                text: "Can control timeline with code",
-                icon: "check", 
-              }
-            ]}/>
-            <ObjectInfo 
-              title="BUTTON" 
+                {
+                  text: "Can add any code",
+                  icon: "check"
+                },
+                {
+                  text: "Has its own timeline",
+                  icon: "check"
+                },
+                {
+                  text: "Can control timeline with code",
+                  icon: "check"
+                }
+              ]}
+            />
+            <ObjectInfo
+              title="BUTTON"
               rows={[
-              {
-                text: "Can add any code",
-                icon: "check"
-              },
-              {
-                text: "Only has 3 frames",
-                icon: "check"
-              }, 
-              {
-                text: "Frames controlled by mouse interactions",
-                icon: "check", 
-              }
-            ]}/>
+                {
+                  text: "Can add any code",
+                  icon: "check"
+                },
+                {
+                  text: "Only has 3 frames",
+                  icon: "check"
+                },
+                {
+                  text: "Frames controlled by mouse interactions",
+                  icon: "check"
+                }
+              ]}
+            />
           </div>
         </div>
         <div id="make-interactive-modal-footer">
-          <ActionButton 
+          <ActionButton
             className="make-interactive-modal-button"
-            color='gray-green'
-            action={() => { this.createAndToggle("Clip") }}
+            color="gray-green"
+            action={() => {
+              this.createAndToggle("Clip");
+            }}
             text="Convert to Clip"
-            />
-          <ActionButton 
+          />
+          <ActionButton
             className="make-interactive-modal-button"
-            color='gray-green'
-            action={() => { this.createAndToggle("Button") }}
+            color="gray-green"
+            action={() => {
+              this.createAndToggle("Button");
+            }}
             text="Convert to Button"
-            />
+          />
         </div>
         <div id="make-interactive-asset-checkbox-container">
-            {/* <WickInput
+          {/* <WickInput
               type="checkbox"
               containerclassname="make-interactive-asset-checkbox-input-container"
               className="make-interactive-asset-checkbox-input"
@@ -141,10 +148,10 @@ class MakeInteractive extends Component {
             <div id="make-interactive-asset-checkbox-message">
               Add to asset library
             </div> */}
-          </div>
+        </div>
       </WickModal>
     );
   }
 }
 
-export default MakeInteractive
+export default MakeInteractive;

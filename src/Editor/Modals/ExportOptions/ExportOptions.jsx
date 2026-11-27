@@ -17,30 +17,30 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
-import WickModal from 'Editor/Modals/WickModal/WickModal';
-import WickInput from 'Editor/Util/WickInput/WickInput';
-import ObjectInfo from '../Util/ObjectInfo/ObjectInfo';
-import TabbedInterface from 'Editor/Util/TabbedInterface/TabbedInterface';
+import React, { Component } from "react";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
+import WickModal from "Editor/Modals/WickModal/WickModal";
+import WickInput from "Editor/Util/WickInput/WickInput";
+import ObjectInfo from "../Util/ObjectInfo/ObjectInfo";
+import TabbedInterface from "Editor/Util/TabbedInterface/TabbedInterface";
 
-import './_exportoptions.scss';
+import "./_exportoptions.scss";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
 class ExportOptions extends Component {
-  constructor (props) {
+  constructor(props) {
     super(props);
-    this.placeholderName = 'Filename';
+    this.placeholderName = "Filename";
     this.state = {
-      name: this.props.projectName || '',
-      subTab: 'Animation',
+      name: this.props.projectName || "",
+      subTab: "Animation",
       exportWidth: 1920,
       exportHeight: 1080,
       exportResolution: "1080p",
       blackBars: true,
-      useAdvanced: false,
-    }
+      useAdvanced: false
+    };
 
     this.customSizeTag = "custom";
 
@@ -48,94 +48,92 @@ class ExportOptions extends Component {
     this.advancedSizes = {
       "1080p": {
         width: 1920,
-        height: 1080,
+        height: 1080
       },
       "720p": {
         width: 1080,
-        height: 720,
+        height: 720
       },
       "480p": {
         width: 720,
         height: 480
       }
-    }
+    };
   }
 
   resetCustomSize = () => {
     this.setState({
       exportResolution: this.customSizeTag,
       exportWidth: 720,
-      exportHeight: 405,
+      exportHeight: 405
     });
-  }
+  };
 
   componentDidUpdate = (prevProps) => {
     if (prevProps.projectName !== this.props.projectName) {
       this.setState({
-          name: this.props.projectName,
-        });
+        name: this.props.projectName
+      });
     }
-  }
+  };
 
   /**
    * Creates an item of type and toggles the modal.
    * @param {string} type Either 'GIF', 'VIDEO', 'ZIP', or 'HTML'.
    */
   createAndToggle = (type) => {
-    let name = this.state.name !== "" ? this.state.name : (type);
+    let name = this.state.name !== "" ? this.state.name : type;
 
     let args = {
       name: name,
-      width:  this.state.useAdvanced ? this.state.exportWidth : undefined,
-      height: this.state.useAdvanced ? this.state.exportHeight : undefined,
-    }
+      width: this.state.useAdvanced ? this.state.exportWidth : undefined,
+      height: this.state.useAdvanced ? this.state.exportHeight : undefined
+    };
 
-    if (type === 'GIF') {
+    if (type === "GIF") {
       this.props.exportProjectAsGif(args);
-    } else if (type === 'VIDEO') {
+    } else if (type === "VIDEO") {
       this.props.exportProjectAsVideo(args);
-    } else if (type === 'ZIP') {
+    } else if (type === "ZIP") {
       this.props.exportProjectAsStandaloneZip(args);
       this.props.toggle();
-    } else if (type === 'HTML') {
+    } else if (type === "HTML") {
       this.props.exportProjectAsStandaloneHTML(args);
       this.props.toggle();
-    } else if (type === 'IMAGE_SEQUENCE') {
+    } else if (type === "IMAGE_SEQUENCE") {
       this.props.exportProjectAsImageSequence(args);
-    } else if (type === 'AUDIO_TRACK') {
+    } else if (type === "AUDIO_TRACK") {
       this.props.exportProjectAsAudioTrack(args);
       this.props.toggle();
-    } else if (type === 'IMAGE_SVG') {
+    } else if (type === "IMAGE_SVG") {
       this.props.exportProjectAsImageSVG(name);
       this.props.toggle();
-      
     }
-  }
+  };
 
   // Updates the clip name in the state.
   updateExportName = (newName) => {
     this.setState({
-      name: newName,
+      name: newName
     });
-  }
+  };
 
   setSubTab = (name) => {
     this.setState({
-      subTab: name,
+      subTab: name
     });
-  }
+  };
 
   toggleAdvancedOptionsCheckbox = () => {
     this.setState({
-      useAdvanced: !this.state.useAdvanced,
-    })
-  }
+      useAdvanced: !this.state.useAdvanced
+    });
+  };
 
   updateExportSize = (width, height) => {
-
     let res = this.customSizeTag;
 
-    Object.keys(this.advancedSizes).forEach(key => {
+    Object.keys(this.advancedSizes).forEach((key) => {
       let size = this.advancedSizes[key];
       if (size.width === width && size.height === height) {
         res = key;
@@ -145,9 +143,9 @@ class ExportOptions extends Component {
     this.setState({
       exportResolution: res,
       exportWidth: width,
-      exportHeight: height,
+      exportHeight: height
     });
-  }
+  };
 
   updateExportResolutionType = (val) => {
     let value = val.value;
@@ -159,14 +157,16 @@ class ExportOptions extends Component {
       this.setState({
         exportResolution: value,
         exportWidth: dimensions.width,
-        exportHeight: dimensions.height,
+        exportHeight: dimensions.height
       });
     }
-  }
+  };
 
   renderAdvancedOptions = () => {
     let optionsValues = Object.keys(this.advancedSizes).concat([this.customSizeTag]);
-    let options = optionsValues.map((val) => {return {label: val, value: val}});
+    let options = optionsValues.map((val) => {
+      return { label: val, value: val };
+    });
 
     return (
       <div className="export-modal-advanced-options">
@@ -175,79 +175,83 @@ class ExportOptions extends Component {
             type="checkbox"
             checked={this.state.useAdvanced}
             onChange={this.toggleAdvancedOptionsCheckbox}
-            label="Resolution Options"/>
+            label="Resolution Options"
+          />
         </div>
-        {this.state.useAdvanced &&
+        {this.state.useAdvanced && (
           <div className="export-modal-advanced-options-content">
+            {/* label is this because overwriting default library react-select */}
 
-          {/* label is this because overwriting default library react-select */}
+            <table>
+              <tbody className="advanced-resolution-table">
+                <tr>
+                  <td>
+                    <label
+                      htmlFor="advanced-resolution-dropdown"
+                      className="export-modal-advanced-option-title"
+                    >
+                      Export Resolution
+                    </label>
+                  </td>
+                  <td></td>
+                  <td></td>
+                </tr>
 
+                <tr>
+                  <td></td>
+                  <td>
+                    <label htmlFor="export-width" className="export-modal-resolution-label">
+                      Width (px)
+                    </label>
+                  </td>
+                  <td>
+                    <label htmlFor="export-height" className="export-modal-resolution-label">
+                      Height (px)
+                    </label>
+                  </td>
+                </tr>
 
-          <table>
-            <tbody className="advanced-resolution-table">
-              <tr>
-                <td>
-                  <label htmlFor="advanced-resolution-dropdown" className="export-modal-advanced-option-title">
-                    Export Resolution
-                  </label>
-                </td>
-                <td>
-
-                </td>
-                <td>
-
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                </td>
-                <td>
-                  <label htmlFor="export-width" className="export-modal-resolution-label">
-                    Width (px)
-                  </label>
-                </td>
-                <td>
-                  <label htmlFor="export-height" className="export-modal-resolution-label">
-                    Height (px)
-                  </label>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                <WickInput
-                  id="advanced-resolution-dropdown"
-                  inputProps={{id: "resolution"}}
-                  type="select"
-                  value={this.state.exportResolution}
-                  options={options}
-                  onChange={(val) => {this.updateExportResolutionType(val)}} />
-                </td>
-                <td>
-                  <WickInput
-                  id="export-width"
-                  type="numeric"
-                  value={this.state.exportWidth}
-                  onChange={(val) => {this.updateExportSize(val, this.state.exportHeight)}}
-                  />
-                </td>
-                <td>
-                <WickInput
-                  id="export-height"
-                  type="numeric"
-                  value={this.state.exportHeight}
-                  onChange={(val) => {this.updateExportSize(this.state.exportWidth, val)}}
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        }
+                <tr>
+                  <td>
+                    <WickInput
+                      id="advanced-resolution-dropdown"
+                      inputProps={{ id: "resolution" }}
+                      type="select"
+                      value={this.state.exportResolution}
+                      options={options}
+                      onChange={(val) => {
+                        this.updateExportResolutionType(val);
+                      }}
+                    />
+                  </td>
+                  <td>
+                    <WickInput
+                      id="export-width"
+                      type="numeric"
+                      value={this.state.exportWidth}
+                      onChange={(val) => {
+                        this.updateExportSize(val, this.state.exportHeight);
+                      }}
+                    />
+                  </td>
+                  <td>
+                    <WickInput
+                      id="export-height"
+                      type="numeric"
+                      value={this.state.exportHeight}
+                      onChange={(val) => {
+                        this.updateExportSize(this.state.exportWidth, val);
+                      }}
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
-    )
-  }
+    );
+  };
 
   renderGifObject = () => {
     return (
@@ -257,19 +261,22 @@ class ExportOptions extends Component {
           title="Animated GIF"
           rows={[
             { text: "Creates a .gif file", icon: "check" },
-            { text: "No Sound",            icon: "cancel" },
-            { text: "Not Interactive",      icon: "cancel" },
-          ]} />
+            { text: "No Sound", icon: "cancel" },
+            { text: "Not Interactive", icon: "cancel" }
+          ]}
+        />
         <div className="export-modal-button-container">
           <ActionButton
-            color='gray-green'
-            action={() => { this.createAndToggle("GIF") }}
+            color="gray-green"
+            action={() => {
+              this.createAndToggle("GIF");
+            }}
             text="Export GIF"
-            />
+          />
         </div>
       </div>
-    )
-  }
+    );
+  };
 
   renderVideoObject = () => {
     return (
@@ -279,19 +286,22 @@ class ExportOptions extends Component {
           title="Video (Beta)"
           rows={[
             { text: "Creates an .mp4 file", icon: "check" },
-            { text: "Has Sound",            icon: "check" },
-            { text: "Not Interactive",       icon: "cancel"},
-          ]}/>
+            { text: "Has Sound", icon: "check" },
+            { text: "Not Interactive", icon: "cancel" }
+          ]}
+        />
         <div className="export-modal-button-container">
           <ActionButton
-            color='gray-green'
-            action={() => { this.createAndToggle("VIDEO") }}
+            color="gray-green"
+            action={() => {
+              this.createAndToggle("VIDEO");
+            }}
             text="Export Video (Beta)"
-            />
+          />
         </div>
       </div>
-    )
-  }
+    );
+  };
 
   renderStandaloneVideoObject = (componentFn) => {
     return (
@@ -299,8 +309,8 @@ class ExportOptions extends Component {
         {componentFn()}
         {this.renderAdvancedOptions()}
       </div>
-    )
-  }
+    );
+  };
 
   // Renders the body of the "Animation" tab.
   renderAnimatedInfo = () => {
@@ -312,9 +322,8 @@ class ExportOptions extends Component {
         </div>
         {this.renderAdvancedOptions()}
       </div>
-
     );
-  }
+  };
 
   // Renders the body of the "Interactive" tab.
   renderInteractiveInfo = () => {
@@ -325,16 +334,18 @@ class ExportOptions extends Component {
             className="export-object-info"
             title="ZIP Archive"
             rows={[
-              { text: "Fully Interactive",    icon: "check" },
+              { text: "Fully Interactive", icon: "check" },
               { text: "Works on other sites", icon: "check" },
-              { text: "Exports a .zip file",  icon: "check" }
-            ]}>
-          </ObjectInfo>
+              { text: "Exports a .zip file", icon: "check" }
+            ]}
+          ></ObjectInfo>
           <div className="export-modal-button-container">
             <ActionButton
-            color='gray-green'
-            action={() => { this.createAndToggle("ZIP") }}
-            text="Export ZIP"
+              color="gray-green"
+              action={() => {
+                this.createAndToggle("ZIP");
+              }}
+              text="Export ZIP"
             />
           </div>
         </div>
@@ -343,87 +354,95 @@ class ExportOptions extends Component {
             className="export-object-info"
             title="HTML"
             rows={[
-              { text: "1-Click open",           icon: "check" },
-              { text: "Easily share projects",  icon: "check" },
-              { text: "Exports a .html file",   icon: "check" }
-            ]}>
-          </ObjectInfo>
+              { text: "1-Click open", icon: "check" },
+              { text: "Easily share projects", icon: "check" },
+              { text: "Exports a .html file", icon: "check" }
+            ]}
+          ></ObjectInfo>
           <div className="export-modal-button-container">
             <ActionButton
-              color='gray-green'
-              action={() => { this.createAndToggle("HTML") }}
+              color="gray-green"
+              action={() => {
+                this.createAndToggle("HTML");
+              }}
               text="Export HTML"
             />
           </div>
         </div>
       </div>
     );
-  }
+  };
 
-    // Renders the body of the "Animation" tab.
-    renderImageInfo = () => {
-      return (
-        <div>
-          <div className={classNames("export-info-container", this.props.isMobile && "mobile")}>
-            <div className={classNames("export-info-item", this.props.isMobile && "mobile")}>
-              <ObjectInfo
-                className="export-object-info"
-                title="Image Sequence"
-                rows={[
-                  {
-                    text: "Creates a .zip archive",
-                    icon: "check"
-                  },
-                  {
-                    text: "Exports .png files",
-                    icon: "check",
-                  },
-                  {
-                    text: "Not interactive",
-                    icon: "cancel"
-                  },
-                ]} />
-              <div className="export-modal-button-container">
+  // Renders the body of the "Animation" tab.
+  renderImageInfo = () => {
+    return (
+      <div>
+        <div className={classNames("export-info-container", this.props.isMobile && "mobile")}>
+          <div className={classNames("export-info-item", this.props.isMobile && "mobile")}>
+            <ObjectInfo
+              className="export-object-info"
+              title="Image Sequence"
+              rows={[
+                {
+                  text: "Creates a .zip archive",
+                  icon: "check"
+                },
+                {
+                  text: "Exports .png files",
+                  icon: "check"
+                },
+                {
+                  text: "Not interactive",
+                  icon: "cancel"
+                }
+              ]}
+            />
+            <div className="export-modal-button-container">
               <ActionButton
-                color='gray-green'
-                action={() => { this.createAndToggle('IMAGE_SEQUENCE') }}
+                color="gray-green"
+                action={() => {
+                  this.createAndToggle("IMAGE_SEQUENCE");
+                }}
                 text="Export Image Sequence"
-                />
-              </div>
-            </div>
-            <div className={classNames("export-info-item", this.props.isMobile && "mobile")}>
-              <ObjectInfo
-                className="export-object-info"
-                title="Image SVG"
-                rows={[
-                  {
-                    text: "Creates a .svg file",
-                    icon: "check"
-                  },
-                  {
-                    text: "Not Animated",
-                    icon: "cancel",
-                  },
-                  {
-                    text: "Not ineractive",
-                    icon: "cancel"
-                  },
-                ]} />
-              <div className="export-modal-button-container">
-              <ActionButton
-                color='gray-green'
-                action={() => { this.createAndToggle('IMAGE_SVG') }}
-                text="Export Image SVG"
-                />
-              </div>
+              />
             </div>
           </div>
-          {this.renderAdvancedOptions()}
+          <div className={classNames("export-info-item", this.props.isMobile && "mobile")}>
+            <ObjectInfo
+              className="export-object-info"
+              title="Image SVG"
+              rows={[
+                {
+                  text: "Creates a .svg file",
+                  icon: "check"
+                },
+                {
+                  text: "Not Animated",
+                  icon: "cancel"
+                },
+                {
+                  text: "Not ineractive",
+                  icon: "cancel"
+                }
+              ]}
+            />
+            <div className="export-modal-button-container">
+              <ActionButton
+                color="gray-green"
+                action={() => {
+                  this.createAndToggle("IMAGE_SVG");
+                }}
+                text="Export Image SVG"
+              />
+            </div>
+          </div>
         </div>
-      );
-    }
+        {this.renderAdvancedOptions()}
+      </div>
+    );
+  };
 
-  renderAudioInfo () {
+  renderAudioInfo() {
     return (
       <div className="export-info-container">
         <div className="wide-export-info-item">
@@ -438,13 +457,16 @@ class ExportOptions extends Component {
               {
                 text: "Not Interactive",
                 icon: "cancel"
-              },
-            ]} />
+              }
+            ]}
+          />
           <div className="export-modal-button-container">
-          <ActionButton
-            color='gray-green'
-            action={() => { this.createAndToggle('AUDIO_TRACK') }}
-            text="Export Audio"
+            <ActionButton
+              color="gray-green"
+              action={() => {
+                this.createAndToggle("AUDIO_TRACK");
+              }}
+              text="Export Audio"
             />
           </div>
         </div>
@@ -456,17 +478,18 @@ class ExportOptions extends Component {
     window.allowedExportTypes = window.allowedExportTypes.sort((a, b) => {
       let order = ["Animation", "Interactive", "Audio", "Images"];
 
-      return order.indexOf[a] - order.indexOf[b]; 
+      return order.indexOf[a] - order.indexOf[b];
     });
 
     let allowedExportTypes = window.allowedExportTypes.concat([]);
 
     return (
       <WickModal
-      open={this.props.open}
-      toggle={this.props.toggle}
-      className={classNames("export-modal-body")}
-      overlayClassName="export-modal-overlay">
+        open={this.props.open}
+        toggle={this.props.toggle}
+        className={classNames("export-modal-body")}
+        overlayClassName="export-modal-overlay"
+      >
         <div id="export-modal-interior-content">
           <div id="export-modal-title">Export</div>
           <div id="export-modal-name-input">
@@ -475,28 +498,36 @@ class ExportOptions extends Component {
               value={this.state.name}
               onChange={this.updateExportName}
               placeholder={this.placeholderName}
-              aria-label="project name" />
+              aria-label="project name"
+            />
           </div>
-          <TabbedInterface
-            tabNames={allowedExportTypes}
-            onTabSelect={this.setSubTab}>
-              { allowedExportTypes.indexOf('Animation') > -1 && this.renderAnimatedInfo()}
-              { allowedExportTypes.indexOf('Interactive') > -1 && this.renderInteractiveInfo()}
-              { allowedExportTypes.indexOf('Audio') > -1 && this.renderAudioInfo()}
-              { allowedExportTypes.indexOf('Images') > -1 && this.renderImageInfo()}
+          <TabbedInterface tabNames={allowedExportTypes} onTabSelect={this.setSubTab}>
+            {allowedExportTypes.indexOf("Animation") > -1 && this.renderAnimatedInfo()}
+            {allowedExportTypes.indexOf("Interactive") > -1 && this.renderInteractiveInfo()}
+            {allowedExportTypes.indexOf("Audio") > -1 && this.renderAudioInfo()}
+            {allowedExportTypes.indexOf("Images") > -1 && this.renderImageInfo()}
           </TabbedInterface>
         </div>
       </WickModal>
     );
-  }
+  };
 
   renderMobile = () => {
     return (
       <WickModal
-      open={this.props.open}
-      toggle={this.props.toggle}
-      className={classNames("export-modal-body", {"advanced-options": (this.state.useAdvanced && (this.state.subTab === "Animation" || this.state.subTab === "Images"))}, "mobile")}
-      overlayClassName={classNames("export-modal-overlay", "mobile")}>
+        open={this.props.open}
+        toggle={this.props.toggle}
+        className={classNames(
+          "export-modal-body",
+          {
+            "advanced-options":
+              this.state.useAdvanced &&
+              (this.state.subTab === "Animation" || this.state.subTab === "Images")
+          },
+          "mobile"
+        )}
+        overlayClassName={classNames("export-modal-overlay", "mobile")}
+      >
         <div id="export-modal-interior-content">
           <div id="export-modal-title">Export</div>
           <div id="export-modal-name-input">
@@ -505,27 +536,25 @@ class ExportOptions extends Component {
               value={this.state.name}
               onChange={this.updateExportName}
               placeholder={this.placeholderName}
-              aria-label="project name" />
+              aria-label="project name"
+            />
           </div>
-          <TabbedInterface
-            tabNames={["GIF", "Video"]}
-            onTabSelect={this.setSubTab}>
+          <TabbedInterface tabNames={["GIF", "Video"]} onTabSelect={this.setSubTab}>
             {this.renderStandaloneVideoObject(this.renderGifObject)}
             {this.renderStandaloneVideoObject(this.renderVideoObject)}
           </TabbedInterface>
         </div>
       </WickModal>
     );
-  }
+  };
 
   render() {
     if (this.props.isMobile) {
       return this.renderMobile();
-    }
-    else {
+    } else {
       return this.renderDesktop();
     }
   }
 }
 
-export default ExportOptions
+export default ExportOptions;

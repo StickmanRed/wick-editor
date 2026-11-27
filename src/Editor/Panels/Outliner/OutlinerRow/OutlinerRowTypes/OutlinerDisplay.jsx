@@ -17,49 +17,55 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import '../_outlinerrow.scss'
+import "../_outlinerrow.scss";
 
-import OutlinerWidget from '../../OutlinerWidget/OutlinerWidget';
+import OutlinerWidget from "../../OutlinerWidget/OutlinerWidget";
 
 class OutlinerDisplay extends Component {
   render() {
-    const items = {path: "path-object",
+    const items = {
+      path: "path-object",
       button: "button-object",
       clip: "clip-object",
       text: "text-object",
-      image: "image-object"}; 
-    
-    return(
+      image: "image-object"
+    };
+
+    return (
       <div className="outliner-row">
         {/* Identifier */}
-        <span className="outliner-row-identifier">
-          {this.props.tooltip}
-        </span>
+        <span className="outliner-row-identifier">{this.props.tooltip}</span>
         {/* Input */}
         <span className="outliner-input-container">
           {Object.keys(items).map((item) => {
             return (
-            <OutlinerWidget
-              tooltip={(this.props.display[item] ? "Hide " : "Show ") + item.charAt(0).toUpperCase() + item.slice(1) + " Objects"}
-              key={item}
-              onClick={() => {
-                var newDisplay = {...this.props.display};
-                newDisplay[item] = !newDisplay[item];
-                this.props.onChange(newDisplay);
-              }} 
-              icon={items[item]}
-              on={this.props.display[item]}
-            />);
+              <OutlinerWidget
+                tooltip={
+                  (this.props.display[item] ? "Hide " : "Show ") +
+                  item.charAt(0).toUpperCase() +
+                  item.slice(1) +
+                  " Objects"
+                }
+                key={item}
+                onClick={() => {
+                  var newDisplay = { ...this.props.display };
+                  newDisplay[item] = !newDisplay[item];
+                  this.props.onChange(newDisplay);
+                }}
+                icon={items[item]}
+                on={this.props.display[item]}
+              />
+            );
           })}
         </span>
       </div>
-    )
+    );
   }
 }
 
-export default OutlinerDisplay
+export default OutlinerDisplay;
 /*
 renderDisplay = () => {
   

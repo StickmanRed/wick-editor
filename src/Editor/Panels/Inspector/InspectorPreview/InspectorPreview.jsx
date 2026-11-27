@@ -17,33 +17,30 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_inspectorpreview.scss';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { Component } from "react";
+import "./_inspectorpreview.scss";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-import AudioPlayer from 'Editor/Util/AudioPlayer/AudioPlayer';
+import AudioPlayer from "Editor/Util/AudioPlayer/AudioPlayer";
 
 class InspectorPreview extends Component {
-
   render() {
     if (this.props.info.type === "image") {
       return (
         <div className="inspector-image-preview-container">
-          <img alt='' className="inspector-image-preview" src={this.props.info.src} />
+          <img alt="" className="inspector-image-preview" src={this.props.info.src} />
         </div>
-      )
-    } else if (this.props.info.type === 'sound') {
+      );
+    } else if (this.props.info.type === "sound") {
       return (
         <div className="inspector-sound-preview-container">
-          <AudioPlayer key={Math.random()} src={this.props.info.src}/>
+          <AudioPlayer key={Math.random()} src={this.props.info.src} />
         </div>
       );
     } else {
-      return (
-        <div />
-      )
+      return <div />;
     }
   }
 }
 
-export default InspectorPreview
+export default InspectorPreview;

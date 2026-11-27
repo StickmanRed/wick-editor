@@ -17,23 +17,23 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import MakeInteractive from '../MakeInteractive/MakeInteractive';
-import AutosaveWarning from '../AutosaveWarning/AutosaveWarning';
-import WelcomeMessage from '../WelcomeMessage/WelcomeMessage';
-import MakeAnimated from '../MakeAnimated/MakeAnimated';
-import ExportOptions from '../ExportOptions/ExportOptions';
-import GeneralWarning from '../GeneralWarning/GeneralWarning';
-import ExportMedia from '../ExportMedia/ExportMedia';
-import SettingsModal from '../SettingsModal/SettingsModal';
-import BuiltinLibrary from '../BuiltinLibrary/BuiltinLibrary';
-import EditorInfo from '../EditorInfo/EditorInfo';
-import OpenSourceNotices from '../OpenSourceNotices/OpenSourceNotices';
-import MobileMenu from '../MobileMenu/MobileMenu';
-import SavedProjects from '../SavedProjects/SavedProjects';
-import SimpleProjectSettings from '../SimpleProjectSettings/SimpleProjectSettings';
-import SupportUs from '../SupportUs/SupportUs';
+import MakeInteractive from "../MakeInteractive/MakeInteractive";
+import AutosaveWarning from "../AutosaveWarning/AutosaveWarning";
+import WelcomeMessage from "../WelcomeMessage/WelcomeMessage";
+import MakeAnimated from "../MakeAnimated/MakeAnimated";
+import ExportOptions from "../ExportOptions/ExportOptions";
+import GeneralWarning from "../GeneralWarning/GeneralWarning";
+import ExportMedia from "../ExportMedia/ExportMedia";
+import SettingsModal from "../SettingsModal/SettingsModal";
+import BuiltinLibrary from "../BuiltinLibrary/BuiltinLibrary";
+import EditorInfo from "../EditorInfo/EditorInfo";
+import OpenSourceNotices from "../OpenSourceNotices/OpenSourceNotices";
+import MobileMenu from "../MobileMenu/MobileMenu";
+import SavedProjects from "../SavedProjects/SavedProjects";
+import SimpleProjectSettings from "../SimpleProjectSettings/SimpleProjectSettings";
+import SupportUs from "../SupportUs/SupportUs";
 
 class ModalHandler extends Component {
   render() {
@@ -41,30 +41,30 @@ class ModalHandler extends Component {
     return (
       <div>
         <MakeAnimated
-            openModal={this.props.openModal}
-            toggle={this.props.closeActiveModal}
-            open={this.props.activeModalName === 'MakeAnimated'}
-            createClipFromSelection={this.props.createClipFromSelection}
-          />
+          openModal={this.props.openModal}
+          toggle={this.props.closeActiveModal}
+          open={this.props.activeModalName === "MakeAnimated"}
+          createClipFromSelection={this.props.createClipFromSelection}
+        />
         <MakeInteractive
-            openModal={this.props.openModal}
-            toggle={this.props.closeActiveModal}
-            open={this.props.activeModalName === 'MakeInteractive'}
-            createClipFromSelection={this.props.createClipFromSelection}
-            createButtonFromSelection={this.props.createButtonFromSelection}
-          />
+          openModal={this.props.openModal}
+          toggle={this.props.closeActiveModal}
+          open={this.props.activeModalName === "MakeInteractive"}
+          createClipFromSelection={this.props.createClipFromSelection}
+          createButtonFromSelection={this.props.createButtonFromSelection}
+        />
         <AutosaveWarning
-            openModal={this.props.openModal}
-            toggle={this.props.closeActiveModal}
-            open={this.props.activeModalName === 'AutosaveWarning'}
-            loadAutosavedProject={this.props.loadAutosavedProject}
-            clearAutoSavedProject={this.props.clearAutoSavedProject}
+          openModal={this.props.openModal}
+          toggle={this.props.closeActiveModal}
+          open={this.props.activeModalName === "AutosaveWarning"}
+          loadAutosavedProject={this.props.loadAutosavedProject}
+          clearAutoSavedProject={this.props.clearAutoSavedProject}
         />
         <WelcomeMessage
           isMobile={isMobile}
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'WelcomeMessage'}
+          open={this.props.activeModalName === "WelcomeMessage"}
           editorVersion={this.props.editorVersion}
         />
         <ExportOptions
@@ -80,21 +80,21 @@ class ModalHandler extends Component {
           exportProjectAsImageSequence={this.props.exportProjectAsImageSequence}
           exportProjectAsAudioTrack={this.props.exportProjectAsAudioTrack}
           exportProjectAsImageSVG={this.props.exportProjectAsImageSVG}
-          open={this.props.activeModalName === 'ExportOptions'}
+          open={this.props.activeModalName === "ExportOptions"}
           projectName={this.props.project.name}
           project={this.props.project}
-          />
+        />
         <GeneralWarning
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'GeneralWarning'}
+          open={this.props.activeModalName === "GeneralWarning"}
           info={this.props.warningModalInfo}
         />
         <ExportMedia
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
           exportProjectAsVideo={this.props.exportProjectAsVideo}
-          open={this.props.activeModalName === 'ExportMedia'}
+          open={this.props.activeModalName === "ExportMedia"}
           renderProgress={this.props.renderProgress}
           renderType={this.props.renderType}
           renderStatusMessage={this.props.renderStatusMessage}
@@ -104,7 +104,7 @@ class ModalHandler extends Component {
           isMobile={isMobile}
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'SettingsModal'}
+          open={this.props.activeModalName === "SettingsModal"}
           project={this.props.project}
           updateProjectSettings={this.props.updateProjectSettings}
           addCustomHotKeys={this.props.addCustomHotKeys}
@@ -125,7 +125,7 @@ class ModalHandler extends Component {
         <BuiltinLibrary
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'BuiltinLibrary'}
+          open={this.props.activeModalName === "BuiltinLibrary"}
           project={this.props.project}
           importFileAsAsset={this.props.importFileAsAsset}
           builtinPreviews={this.props.builtinPreviews}
@@ -135,47 +135,48 @@ class ModalHandler extends Component {
         <EditorInfo
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'EditorInfo'}
+          open={this.props.activeModalName === "EditorInfo"}
           editorVersion={this.props.editorVersion}
         />
         <OpenSourceNotices
           isMobile={isMobile}
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'OpenSourceNotices'}
-          />
+          open={this.props.activeModalName === "OpenSourceNotices"}
+        />
         <MobileMenu
           openProjectFileDialog={this.props.openProjectFileDialog}
           openNewProjectConfirmation={this.props.openNewProjectConfirmation}
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'MobileMenuModal'}
+          open={this.props.activeModalName === "MobileMenuModal"}
         />
         <SavedProjects
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'SavedProjects'}
+          open={this.props.activeModalName === "SavedProjects"}
           localSavedFiles={this.props.localSavedFiles}
           loadLocalWickFile={this.props.loadLocalWickFile}
           deleteLocalWickFile={this.props.deleteLocalWickFile}
           reloadSavedWickFiles={this.props.reloadSavedWickFiles}
           openWarningModal={this.props.openWarningModal}
-          />
-        <SimpleProjectSettings 
+        />
+        <SimpleProjectSettings
           updateProjectSettings={this.props.updateProjectSettings}
           project={this.props.project}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'SimpleProjectSettings'}/>
+          open={this.props.activeModalName === "SimpleProjectSettings"}
+        />
 
         <SupportUs
           isMobile={isMobile}
           openModal={this.props.openModal}
           toggle={this.props.closeActiveModal}
-          open={this.props.activeModalName === 'SupportUs'}
-          />
+          open={this.props.activeModalName === "SupportUs"}
+        />
       </div>
     );
   }
 }
 
-export default ModalHandler
+export default ModalHandler;

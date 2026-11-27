@@ -17,8 +17,8 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-@use '../_inspectorrow.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
+@use "../_inspectorrow.scss" as *;
 
 .inspector-input-container {
   display: flex;
@@ -41,7 +41,7 @@
 }
 
 .input-divider {
-  color: #FFFFFF; //$interface-primary-text;
+  color: #ffffff; //$interface-primary-text;
   width: $double-input-divider-width;
   text-align: center;
 }

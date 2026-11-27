@@ -1,4 +1,4 @@
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $canvas-transforms-size: 40px;
 
@@ -32,11 +32,11 @@ $canvas-transforms-size: 40px;
 }
 
 .canvas-transform-wick-button {
-  border-radius: 0px; 
+  border-radius: 0px;
 }
 
 .zoom-tool {
-  padding-left: 0px !important; 
+  padding-left: 0px !important;
   padding-right: 0px !important;
 }
 
@@ -49,11 +49,11 @@ $canvas-transforms-size: 40px;
   height: $canvas-transforms-size;
   padding: 3px;
   padding-left: 1.5px;
-  padding-right: 1.5px; 
+  padding-right: 1.5px;
 }
 
 .thin-transform-button {
-  width: calc(#{$canvas-transforms-size} * .6); 
+  width: calc(#{$canvas-transforms-size} * 0.6);
 }
 
 .zoom-out-button {
@@ -65,13 +65,13 @@ $canvas-transforms-size: 40px;
 }
 
 .canvas-transform-icon {
-  width: 90%; 
+  width: 90%;
 }
 
 .play-button {
-  width: 100%; 
+  width: 100%;
   height: 100%;
-  padding: 3px; 
+  padding: 3px;
 }
 
 .play-button-container {
@@ -81,7 +81,7 @@ $canvas-transforms-size: 40px;
   align-items: center;
   justify-content: center;
   background-color: $editor-primary-outline;
-  border-radius: 30px; 
+  border-radius: 30px;
 }
 
 .transforms-container {
@@ -91,5 +91,5 @@ $canvas-transforms-size: 40px;
 }
 
 .transforms-container:first-child {
-  padding-left: 2px; 
+  padding-left: 2px;
 }

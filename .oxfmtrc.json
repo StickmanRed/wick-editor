@@ -1,7 +1,14 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["*.md", ".github/**", ".vscode/**", "engine/**", "public/**", "svg/**"],
+  "ignorePatterns": [
+    "*.md",
+    ".github/**",
+    ".vscode/**",
+    "engine/**",
+    "public/**",
+    "svg/**",
+    "fastgif.js"
+  ],
 
-  "tabWidth": 4,
-  "overrides": [{ "files": ["*.json"], "options": { "tabWidth": 2 } }]
+  "trailingComma": "none"
 }

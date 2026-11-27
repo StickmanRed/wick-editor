@@ -2,44 +2,44 @@
  * Copyright I don't know
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $color-picker-width: 250px;
 $color-picker-bar-height: 25px;
 $color-picker-block-margin: 5px;
 
 .wick-color-picker {
-    background-color: $editor-primary;
-    width: $color-picker-width;
-    height: fit-content;
-    display: flex;
-    flex-direction: column;
-    gap: $color-picker-block-margin;
-    padding: 10px;
-    border-radius: 4px;
-    font-family: 'Nunito Sans';
-    font-size: 0.875rem;
+  background-color: $editor-primary;
+  width: $color-picker-width;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: $color-picker-block-margin;
+  padding: 10px;
+  border-radius: 4px;
+  font-family: "Nunito Sans";
+  font-size: 0.875rem;
 }
 
 .wick-color-picker-action-button {
-    width: 30px;
-    margin-right: 4px;
+  width: 30px;
+  margin-right: 4px;
 }
 
 .wick-color-picker-action-button.spacer {
-    margin-right: auto;
+  margin-right: auto;
 }
 .color-picker-control-div {
-    margin-left: auto;
+  margin-left: auto;
 }
 
 .wick-color-picker-header {
-    height: $color-picker-bar-height;
-    display: flex;
-    align-items: stretch;
+  height: $color-picker-bar-height;
+  display: flex;
+  align-items: stretch;
 }
 
 // Style color picker inputs like the inspector.
 .wick-color-picker span {
-    color: $editor-primary-property-text;
+  color: $editor-primary-property-text;
 }

@@ -17,8 +17,8 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-@use 'Editor/Panels/Inspector/_inspector.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
+@use "Editor/Panels/Inspector/_inspector.scss" as *;
 
 .inspector-image-preview {
   height: 100px;
@@ -36,7 +36,6 @@
 }
 
 .inspector-sound-preview {
-
 }
 
 .inspector-sound-preview-container {

@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 .menu-bar {
   height: 100%;
@@ -31,9 +31,9 @@
 }
 
 .menu-bar-project-name {
-  transition: .4s;
+  transition: 0.4s;
   font-size: 18px;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   color: $editor-menubar-project-text;
   cursor: pointer;
   margin: 0 auto;
@@ -46,9 +46,9 @@
 }
 
 .menu-bar-project-name-mobile {
-  transition: .4s;
+  transition: 0.4s;
   font-size: 18px;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   color: $editor-menubar-project-text;
   text-align: center;
   margin: 0 auto;
@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   font-size: 16px; //14px;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   float: right;
   height: 100%;
 }

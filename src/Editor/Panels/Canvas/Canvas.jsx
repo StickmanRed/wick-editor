@@ -17,14 +17,14 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import { useDrop } from 'react-dnd';
-import DragDropTypes from 'Editor/DragDropTypes.js';
+import React, { Component } from "react";
+import { useDrop } from "react-dnd";
+import DragDropTypes from "Editor/DragDropTypes.js";
 
-import './_canvas.scss';
+import "./_canvas.scss";
 
 class Canvas extends Component {
-  constructor (props) {
+  constructor(props) {
     super(props);
 
     this.canvasContainer = React.createRef();
@@ -38,39 +38,37 @@ class Canvas extends Component {
     this.props.onRef(this);
   }
 
-  componentDidUpdate () {
+  componentDidUpdate() {
     this.updateCanvas(this.props.project);
   }
 
   attachProjectToComponent = (project) => {
-    if(this.currentAttachedProject === project) return;
+    if (this.currentAttachedProject === project) return;
     this.currentAttachedProject = project;
 
-    project.view.canvasBGColor = '#6A6A6A'; //styles.editorCanvasBorder
+    project.view.canvasBGColor = "#6A6A6A"; //styles.editorCanvasBorder
     project.view.canvasContainer = this.canvasContainer.current;
     project.view.resize();
 
-    project.view.on('canvasModified', (e, actionName) => {
+    project.view.on("canvasModified", (e, actionName) => {
       this.props.projectDidChange({ actionName: `Canvas Modified ${actionName}` });
     });
 
-    project.view.on('eyedropperPickedColor', (e) => {
+    project.view.on("eyedropperPickedColor", (e) => {
       this.props.onEyedropperPickedColor(e);
     });
-  }
+  };
 
   updateCanvas = (project) => {
     this.attachProjectToComponent(project);
-  }
+  };
 
   render() {
-    return (
-      <div id="wick-canvas-container" ref={this.canvasContainer}></div>
-    )
+    return <div id="wick-canvas-container" ref={this.canvasContainer}></div>;
   }
 }
 
-export default function CanvasDropWrapper (props) {
+export default function CanvasDropWrapper(props) {
   const [{ isOver }, drop] = useDrop({
     accept: DragDropTypes.CANVAS,
     collect: (monitor) => ({
@@ -78,15 +76,15 @@ export default function CanvasDropWrapper (props) {
     }),
     drop(draggedItem, monitor) {
       const dropLocation = monitor.getClientOffset();
-      if(draggedItem.files && draggedItem.files.length > 0) {
+      if (draggedItem.files && draggedItem.files.length > 0) {
         // Dropped a file from native filesystem
-        if(draggedItem.files[0].name.endsWith('.wick')) {
+        if (draggedItem.files[0].name.endsWith(".wick")) {
           // Wick Project (.wick file)
           var file = draggedItem.files[0];
           props.importProjectAsWickFile(file);
         } else {
           // Assets (images, sounds, etc)
-          props.createAssets(draggedItem.files, [], {create: true, location: dropLocation});
+          props.createAssets(draggedItem.files, [], { create: true, location: dropLocation });
         }
       } else {
         // Dropped an asset from the asset library
@@ -94,10 +92,15 @@ export default function CanvasDropWrapper (props) {
       }
     }
   });
-  
+
   return (
-    <div id="canvas-container-wrapper" ref={drop} style={{width:"100%", height:"100%"}} aria-label="Canvas">
-      { isOver && <div className="drag-drop-overlay" /> }
+    <div
+      id="canvas-container-wrapper"
+      ref={drop}
+      style={{ width: "100%", height: "100%" }}
+      aria-label="Canvas"
+    >
+      {isOver && <div className="drag-drop-overlay" />}
       <Canvas {...props} />
     </div>
   );

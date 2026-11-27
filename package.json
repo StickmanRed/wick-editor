@@ -1,12 +1,24 @@
 {
   "name": "wick-editor",
   "version": "1.19.3",
-  "author": "Wicklets LLC",
   "private": true,
   "homepage": "https://stickmanred.github.io/wick-editor",
+  "author": "Wicklets LLC",
   "repository": {
     "type": "git",
     "url": "https://github.com/StickmanRed/wick-editor.git"
+  },
+  "scripts": {
+    "start": "vite",
+    "build": "vite build && cp CNAME_editor ./build/CNAME;",
+    "build-engine": "cd engine; mkdir dist/; gulp; cp -a dist/. ../public/corelibs/wick-engine/",
+    "build-engine-windows": "cd engine & mkdir dist  2>nul &    gulp & xcopy /EY dist\\. ..\\public\\corelibs\\wick-engine\\",
+    "test": "",
+    "engine-tests": "cd engine; python -m SimpleHTTPServer 9999",
+    "format": "oxfmt",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build -a",
+    "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%/&vite build&gh-pages -d build --dest %npm_config_pagename%"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -35,18 +47,6 @@
     "react-toastify": "^9.1.3",
     "react-tooltip": "^4.5.1",
     "tinycolor2": "^1.4.1"
-  },
-  "scripts": {
-    "start": "vite",
-    "build": "vite build && cp CNAME_editor ./build/CNAME;",
-    "build-engine": "cd engine; mkdir dist/; gulp; cp -a dist/. ../public/corelibs/wick-engine/",
-    "build-engine-windows": "cd engine & mkdir dist  2>nul &    gulp & xcopy /EY dist\\. ..\\public\\corelibs\\wick-engine\\",
-    "test": "",
-    "engine-tests": "cd engine; python -m SimpleHTTPServer 9999",
-    "format": "oxfmt --init",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build -a",
-    "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%/&vite build&gh-pages -d build --dest %npm_config_pagename%"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",

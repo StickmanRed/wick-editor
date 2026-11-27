@@ -17,25 +17,23 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import InspectorPreview from 'Editor/Panels/Inspector/InspectorPreview/InspectorPreview';
+import InspectorPreview from "Editor/Panels/Inspector/InspectorPreview/InspectorPreview";
 
 class InspectorSoundPreview extends Component {
   render() {
-    return(
-        <InspectorPreview
-          icon={this.props.icon}
-          preview={true}
-          info={
-            {
-              type: "sound",
-              src: this.props.src
-            }
-          }
-        />
-    )
+    return (
+      <InspectorPreview
+        icon={this.props.icon}
+        preview={true}
+        info={{
+          type: "sound",
+          src: this.props.src
+        }}
+      />
+    );
   }
 }
 
-export default InspectorSoundPreview
+export default InspectorSoundPreview;

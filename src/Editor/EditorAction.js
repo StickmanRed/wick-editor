@@ -5,16 +5,16 @@
 class EditorAction extends Object {
   constructor(args) {
     super();
-    let requiredParams = ['action', 'id'];
-    let optionalParams = ['icon', 'tooltip', 'color'];
+    let requiredParams = ["action", "id"];
+    let optionalParams = ["icon", "tooltip", "color"];
 
     let defaults = {
-      'icon': 'action',
-      'tooltip': undefined,
-      'color': 'gray',
-    }
+      icon: "action",
+      tooltip: undefined,
+      color: "gray"
+    };
 
-    requiredParams.forEach(param => {
+    requiredParams.forEach((param) => {
       if (param in args) {
         this[param] = args[param];
       } else {
@@ -22,12 +22,12 @@ class EditorAction extends Object {
       }
     });
 
-    optionalParams.forEach(param => {
+    optionalParams.forEach((param) => {
       if (param in args) {
         this[param] = args[param];
       } else {
         this[param] = defaults[param];
       }
-    })
+    });
   }
 }
