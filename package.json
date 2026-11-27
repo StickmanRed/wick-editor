@@ -16,6 +16,7 @@
     "test": "",
     "engine-tests": "cd engine; python -m SimpleHTTPServer 9999",
     "format": "oxfmt",
+    "lint": "oxlint",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build -a",
     "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%/&vite build&gh-pages -d build --dest %npm_config_pagename%"
@@ -59,6 +60,7 @@
     "gulp-uglify": "^3.0.2",
     "merge-stream": "^2.0.0",
     "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "sass": "^1.108.2",
     "vite": "^8.4.0"
   }
