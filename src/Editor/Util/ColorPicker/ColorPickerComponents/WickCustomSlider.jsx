@@ -130,7 +130,7 @@ class WickCustomSlider extends Component {
     if (e.target !== e.currentTarget || e.buttons !== 0) this.setState({ hoverOffset: null });
     else this.setState({ hoverOffset: this.calculateOffset(e) });
   };
-  handleContainerExit = (e) => this.setState({ hoverOffset: null });
+  handleContainerExit = () => this.setState({ hoverOffset: null });
   renderHoverPointer() {
     if (!this.state.hoverOffset) return <></>;
     let offset = this.state.hoverOffset,

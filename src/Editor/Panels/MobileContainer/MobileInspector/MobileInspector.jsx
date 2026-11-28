@@ -759,7 +759,7 @@ class MobileInspector extends Component {
           <MobileInspectorCheckbox
             tooltip="Synced"
             checked={this.getSelectionAttribute("isSynced")}
-            onChange={(val) =>
+            onChange={() =>
               this.setSelectionAttribute("isSynced", !this.getSelectionAttribute("isSynced"))
             }
           />

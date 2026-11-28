@@ -79,7 +79,7 @@ class EditorSettings extends Component {
                 id="editor-settings-outside-clip-border-checkbox"
                 label="Show Main Borders"
                 checked={this.props.getToolSetting("outsideClipShowBorder")}
-                onChange={(val) => {
+                onChange={() => {
                   this.props.setToolSetting(
                     "outsideClipShowBorder",
                     !this.props.getToolSetting("outsideClipShowBorder")

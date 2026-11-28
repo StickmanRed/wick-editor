@@ -63,6 +63,7 @@ export default function SavedProjects(props) {
             onClick={() => setSelectedProject(project)}
             selected={selectedProject && selectedProject.name === project.name}
             item={project}
+            key={project.name}
           />
         ))}
 

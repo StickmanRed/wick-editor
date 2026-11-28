@@ -2,7 +2,7 @@
  * An object which describes properties of actions throughout the editor.
  * @extends Object
  */
-class EditorAction extends Object {
+export default class EditorAction extends Object {
   constructor(args) {
     super();
     let requiredParams = ["action", "id"];

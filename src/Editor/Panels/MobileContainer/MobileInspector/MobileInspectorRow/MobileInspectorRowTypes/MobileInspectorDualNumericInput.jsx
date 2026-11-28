@@ -47,11 +47,9 @@ class MobileInspectorDualNumericInput extends Component {
         className="mobile-inspector-row-icon"
       ></img>
     ) : (
-      [
-        <label htmlFor={idLabel2 + "-input-mobile"} className="mobile-inspector-row-identifier">
-          {this.props.tooltip2}
-        </label>
-      ]
+      <label htmlFor={idLabel2 + "-input-mobile"} className="mobile-inspector-row-identifier">
+        {this.props.tooltip2}
+      </label>
     );
 
     return (

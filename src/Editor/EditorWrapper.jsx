@@ -47,7 +47,7 @@ export default function EditorWrapper(props) {
   return (
     <ErrorBoundary
       fallback={ErrorPage}
-      processError={(error, errorInfo) => {
+      processError={(_error, _errorInfo) => {
         props.editor.autoSaveProject(() => {
           "Project Autosaved";
         });

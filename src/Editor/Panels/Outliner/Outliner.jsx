@@ -269,10 +269,8 @@ class Outliner extends Component {
                   clearSelection={this.props.clearSelection}
                   selectObjects={this.props.selectObjects}
                   editScript={this.props.editScript}
-                  playhead={this.props.project.activeTimeline.playheadPosition}
                   depth={1}
                   maxDepth={this.maxDepth}
-                  display={this.state.display}
                   highlighted={this.state.highlighted}
                   toggle={(e, indices, property) => {
                     indices.unshift(i);

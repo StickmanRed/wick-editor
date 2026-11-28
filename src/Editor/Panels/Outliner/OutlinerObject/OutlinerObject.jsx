@@ -53,10 +53,8 @@ export const OutlinerObject = ({
   clearSelection,
   selectObjects,
   editScript,
-  playhead,
   depth,
   maxDepth,
-  display,
   highlighted,
   toggle,
   data,
@@ -68,7 +66,7 @@ export const OutlinerObject = ({
   setActiveLayerIndex,
   moveSelection
 }) => {
-  const ref = useRef(null);
+  const dropDiv = useRef(null);
 
   const [, drag, preview] = useDrag({
     type: DragDropTypes.GET_OUTLINER_SOURCE({ data }),
@@ -106,7 +104,7 @@ export const OutlinerObject = ({
       if (item.type === type) {
         // Drop above or below
         // Determine rectangle on screen
-        const hoverBoundingRect = ref.current ? ref.current.getBoundingClientRect() : null;
+        const hoverBoundingRect = dropDiv.current ? dropDiv.current.getBoundingClientRect() : null;
 
         // Get vertical half
         const hoverMiddle =
@@ -144,8 +142,8 @@ export const OutlinerObject = ({
       if (types.indexOf(item.type) === types.indexOf(DragDropTypes.GET_OUTLINER_SOURCE({ data }))) {
         // Drop above or below
         // Determine rectangle on screen
-        if (!ref.current) return;
-        const hoverBoundingRect = ref.current.getBoundingClientRect();
+        if (!dropDiv.current) return;
+        const hoverBoundingRect = dropDiv.current.getBoundingClientRect();
 
         // Get vertical half
         const hoverMiddle =
@@ -189,13 +187,14 @@ export const OutlinerObject = ({
   const typeDragImage =
     data.classname === "Path" ? images[data.pathType] : images[data.classname.toLowerCase()];
 
-  drop(ref);
-
   return (
     <>
       <DragPreviewImage connect={preview} src={typeDragImage} />
       <div
-        ref={ref}
+        ref={(elementOrNode) => {
+          dropDiv.current = elementOrNode;
+          drop(elementOrNode);
+        }}
         className={classNames(
           "outliner-object-container",
           hoverLocation !== "hover-middle" && isOverCurrent && hoverLocation
@@ -263,9 +262,8 @@ export const OutlinerObject = ({
             )}
             {(data.classname === "Button" || data.classname === "Clip") && (
               <OutlinerWidget
-                key={Math.random()}
+                key="edit-timeline"
                 onClick={() => {
-                  console.log("yangus");
                   setFocusObject(data);
                 }}
                 icon="edit-timeline"
@@ -311,10 +309,8 @@ export const OutlinerObject = ({
                     clearSelection={clearSelection}
                     selectObjects={selectObjects}
                     editScript={editScript}
-                    playhead={playhead}
                     depth={depth + 1}
                     maxDepth={maxDepth}
-                    display={display}
                     highlighted={highlighted}
                     toggle={(e, indices, property) => {
                       indices.unshift(i);

@@ -43,7 +43,7 @@ export default function initializeDefaultFileHandlers() {
      * @param {function} successCallback Callback to be called if save is successful.
      * @param {function} failureCallback Callback to be called if save is unsuccessful.
      */
-    window.saveFileFromWick = (file, name, extension, successCallback, failureCallback) => {
+    window.saveFileFromWick = (file, name, extension, successCallback, _failureCallback) => {
       const filename = name + timeStamp() + extension;
       saveAs(file, filename);
       successCallback && successCallback(); // Unfortunately, we can't check for success or failure from  browser...
@@ -134,7 +134,7 @@ export default function initializeDefaultFileHandlers() {
    * @param {function} - callback to call on failed deletion.
    */
   if (!window.deleteLocalWickFile) {
-    window.deleteLocalWickFile = (fileEntry, successCallback, failureCallback) => {
+    window.deleteLocalWickFile = (_fileEntry, _successCallback, _failureCallback) => {
       console.error("Delete Local Files Not Implemented");
     };
   }

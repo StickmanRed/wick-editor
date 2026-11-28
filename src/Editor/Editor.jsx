@@ -219,7 +219,7 @@ class Editor extends EditorCore {
 
     // Set up color picker
     this.maxLastColors = 8;
-    this._onEyedropperPickedColor = (color) => {};
+    this._onEyedropperPickedColor = (_color) => {};
 
     // Resizable panels
     this.RESIZE_THROTTLE_AMOUNT_MS = 100;
@@ -479,12 +479,12 @@ class Editor extends EditorCore {
     this.setState({ outlinerPoppedOut: !this.state.outlinerPoppedOut });
   };
 
-  onResize = (e) => {
+  onResize = (_e) => {
     this.project.view.resize();
     this.project.guiElement.draw();
   };
 
-  onStopResize = ({ domElement, component }) => {};
+  onStopResize = ({ _domElement, _component }) => {};
 
   getSizeHorizontal = (domElement) => {
     return domElement.offsetWidth;
@@ -523,7 +523,7 @@ class Editor extends EditorCore {
    * @param  {DomElement} domElement DOM element containing the outliner
    * @param  {React.Component} component  React component of the outliner.
    */
-  onStopPopoutOutlinerResize = ({ domElement, component }) => {
+  onStopPopoutOutlinerResize = ({ domElement, _component }) => {
     if (!domElement) return;
 
     this.setState({
@@ -536,7 +536,7 @@ class Editor extends EditorCore {
    * @param  {DomElement} domElement DOM element containing the inspector
    * @param  {React.Component} component  React component of the inspector.
    */
-  onStopInspectorResize = ({ domElement, component }) => {
+  onStopInspectorResize = ({ domElement, _component }) => {
     if (!domElement) return;
     this.setState({
       inspectorSize: this.getSizeHorizontal(domElement)
@@ -548,7 +548,7 @@ class Editor extends EditorCore {
    * @param  {DomElement} domElement DOM element containing the asset library
    * @param  {React.Component} component  React component of the asset library
    */
-  onStopAssetLibraryResize = ({ domElement, component }) => {
+  onStopAssetLibraryResize = ({ domElement, _component }) => {
     if (!domElement) return;
     this.setState({
       assetLibrarySize: this.getSizeVertical(domElement)
@@ -560,7 +560,7 @@ class Editor extends EditorCore {
    * @param  {DomElement} domElement DOM element containing the timeline
    * @param  {React.Component} component  React component of the timeline.
    */
-  onStopTimelineResize = ({ domElement, component }) => {
+  onStopTimelineResize = ({ domElement, _colorcomponent }) => {
     if (!domElement) return;
     var size = this.getSizeVertical(domElement);
 

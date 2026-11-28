@@ -105,7 +105,7 @@ export const AudioPlayer = ({ src, loadSrc }) => {
         )}
       </span>
       <span className="controls">
-        <div className="info-text">{get_time_string()}</div>
+        <div className="info-text">{get_time_string() /* oxlint-disable-line react/refs */}</div>
         <div className="control">
           <WickInput
             type="slider"
