@@ -18,7 +18,6 @@
  */
 
 import React, { Component } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
 import Modal from "react-modal";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
 
