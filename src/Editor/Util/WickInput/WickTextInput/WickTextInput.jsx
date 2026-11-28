@@ -25,8 +25,8 @@ export default function WickTextInput(props) {
       val = internalCleanup(val);
     }
 
-    setDisplayValue(val);
-  }, [props.value]); // eslint-disable-line react-hooks/exhaustive-deps
+    setDisplayValue(val); // oxlint-disable-line react/set-state-in-effect
+  }, [props.value]); // oxlint-disable-line react-hooks/exhaustive-deps
 
   function wrappedOnChange(val) {
     props.onChange && props.onChange(val);

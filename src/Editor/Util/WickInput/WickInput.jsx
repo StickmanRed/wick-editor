@@ -239,7 +239,7 @@ class WickInput extends Component {
             }
             return style;
           },
-          control: (provided, state) => {
+          control: (_provided, _state) => {
             return {};
           }
         }}

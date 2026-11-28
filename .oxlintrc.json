@@ -1,10 +1,21 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "ignorePatterns": [
+    "*.md",
+    ".github/**",
+    ".vscode/**",
+    "engine/**",
+    "public/**",
+    "svg/**",
+    "fastgif.js"
+  ],
   "categories": {
     "correctness": "error"
   },
-  "rules": {},
+  "rules": {
+    "no-unused-expressions": ["error", { "allowTernary": true, "allowShortCircuit": true }]
+  },
   "env": {
     "builtin": true
   }

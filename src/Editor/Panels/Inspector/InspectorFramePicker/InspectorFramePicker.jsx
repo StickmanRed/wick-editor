@@ -56,7 +56,10 @@ class InspectorFramePicker extends Component {
       clipFrameImages.push([`data:image/svg+xml;base64,${encodedFrame}`, index]);
     });
 
-    return clipFrameImages.map((item) => [<img src={item[0]} alt="" />, item[1]]);
+    return clipFrameImages.map((item) => [
+      <img key={`frameImage-${item[1]}`} src={item[0]} alt="" />,
+      item[1]
+    ]);
   }
 
   render() {

@@ -92,7 +92,7 @@ export default function WickCodeEditor(props) {
   /**
    * To be called when the code editor popout is resized.
    */
-  function onResizeHandler(e, dir, ref, delta, position) {
+  function onResizeHandler(_e, _dir, ref, _delta, _position) {
     props.updateCodeEditorWindowProperties({
       width: ref.style.width,
       height: ref.style.height
@@ -232,7 +232,7 @@ export default function WickCodeEditor(props) {
                 <select
                   selected={props.codeEditorWindowProperties.theme}
                   ref={editorThemeSelectRef}
-                  onChange={(e) => {
+                  onChange={(_e) => {
                     props.updateCodeEditorWindowProperties({
                       theme: editorThemeSelectRef.current.value
                     });
@@ -520,7 +520,7 @@ function CodeReference(props) {
     });
   }
 
-  function renderCodeOptions(referenceKey) {
+  function renderCodeOptions(_referenceKey) {
     return (
       <div className="we-code-options">
         <div className="we-code-options-body">

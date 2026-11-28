@@ -713,7 +713,7 @@ class Inspector extends Component {
           <InspectorCheckbox
             tooltip="Synced"
             checked={this.getSelectionAttribute("isSynced")}
-            onChange={(val) =>
+            onChange={() =>
               this.setSelectionAttribute("isSynced", !this.getSelectionAttribute("isSynced"))
             }
           />

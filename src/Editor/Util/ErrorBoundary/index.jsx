@@ -28,7 +28,7 @@ class ErrorBoundary extends React.Component {
     fallback: () => null
   };
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError(_error) {
     return { hasError: true };
   }
 

@@ -831,7 +831,7 @@ class EditorCore extends Component {
         window.Wick.ObjectCache.getObjectByUUID(uuid),
         dropPoint.x,
         dropPoint.y,
-        (path) => {
+        (_path) => {
           this.projectDidChange({ actionName: "Create Image Path From Asset" });
         }
       );
@@ -840,7 +840,7 @@ class EditorCore extends Component {
         window.Wick.ObjectCache.getObjectByUUID(uuid),
         dropPoint.x,
         dropPoint.y,
-        (clip) => {
+        (_clip) => {
           this.projectDidChange({ actionName: "Create Clip Instance From Asset" });
         }
       );
@@ -849,7 +849,7 @@ class EditorCore extends Component {
         window.Wick.ObjectCache.getObjectByUUID(uuid),
         dropPoint.x,
         dropPoint.y,
-        (svg) => {
+        (_svg) => {
           this.projectDidChange({ actionName: "Create SVG Instance From Asset" });
         }
       );
@@ -1350,7 +1350,7 @@ class EditorCore extends Component {
   /**
    * Exports the audio of a Wick project's audio as a single track in an audio file.
    */
-  exportProjectAsAudioTrack = (args) => {
+  exportProjectAsAudioTrack = () => {
     AudioExport.generateAudioFile({
       project: this.project
     }).then((result) => {

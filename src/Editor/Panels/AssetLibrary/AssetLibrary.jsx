@@ -36,7 +36,7 @@ class AssetLibrary extends Component {
     };
   }
 
-  openFileDialog = (uuid) => {
+  openFileDialog = (_uuid) => {
     this.props.openImportAssetFileDialog();
   };
 
