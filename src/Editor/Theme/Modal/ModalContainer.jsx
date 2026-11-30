@@ -1,5 +1,6 @@
+import classNames from "classnames";
 import styles from "./_modal.module.scss";
 
-export default function ModalContainer({ children }) {
-  return <div className={styles.Container}>{children}</div>;
+export default function ModalContainer({ className, children }) {
+  return <div className={classNames(styles.Container, className)}>{children}</div>;
 }
