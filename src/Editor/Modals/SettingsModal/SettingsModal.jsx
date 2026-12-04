@@ -16,128 +16,91 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-
-import React, { Component } from "react";
-import WickModal from "Editor/Modals/WickModal/WickModal";
+import Modal from "Editor/Theme/Modal/Modal";
 import TabbedInterface from "Editor/Util/TabbedInterface/TabbedInterface";
 import ProjectSettings from "./ProjectSettings/ProjectSettings";
 import EditorSettings from "./EditorSettings/EditorSettings";
 import KeyboardShortcuts from "./KeyboardShortcuts/KeyboardShortcuts";
 
-import "./_settingsmodal.scss";
+import styles from "./_settingsmodal.module.scss";
 
-import classNames from "classnames";
-
-class SettingsModal extends Component {
-  renderProjectSettings = () => {
+export default function SettingsModal(props) {
+  const renderProjectSettings = () => {
     return (
       <ProjectSettings
-        project={this.props.project}
-        updateProjectSettings={this.props.updateProjectSettings}
+        project={props.project}
+        updateProjectSettings={props.updateProjectSettings}
+        colorPickerType={props.colorPickerType}
+        changeColorPickerType={props.changeColorPickerType}
+        updateLastColors={props.updateLastColors}
+        lastColorsUsed={props.lastColorsUsed}
+        toggle={!props.isMobile && props.toggle}
+        isMobile={props.isMobile}
       />
     );
   };
 
-  renderShortcuts = () => {
+  const renderShortcuts = () => {
     return (
       <KeyboardShortcuts
-        addCustomHotKeys={this.props.addCustomHotKeys}
-        resetCustomHotKeys={this.props.resetCustomHotKeys}
-        customHotKeys={this.props.customHotKeys}
-        keyMap={this.props.keyMap}
+        addCustomHotKeys={props.addCustomHotKeys}
+        resetCustomHotKeys={props.resetCustomHotKeys}
+        customHotKeys={props.customHotKeys}
+        keyMap={props.keyMap}
+        keyMapGroups={props.keyMapGroups}
+        toast={props.toast}
+        toggle={props.toggle}
+        createCombinedHotKeyMap={props.createCombinedHotKeyMap}
       />
     );
   };
 
-  renderDesktop = () => {
+  const renderEditorSettings = () => {
     return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        className="settings-modal-container"
-        overlayClassName="settings-modal-overlay"
-      >
-        <div className="settings-modal-title">Settings</div>
-        <div className="settings-modal-body">
-          <TabbedInterface tabNames={["Project", "Shortcuts", "Editor"]}>
-            <ProjectSettings
-              project={this.props.project}
-              updateProjectSettings={this.props.updateProjectSettings}
-              colorPickerType={this.props.colorPickerType}
-              changeColorPickerType={this.props.changeColorPickerType}
-              updateLastColors={this.props.updateLastColors}
-              toggle={this.props.toggle}
-              lastColorsUsed={this.props.lastColorsUsed}
-            />
-            <KeyboardShortcuts
-              addCustomHotKeys={this.props.addCustomHotKeys}
-              resetCustomHotKeys={this.props.resetCustomHotKeys}
-              customHotKeys={this.props.customHotKeys}
-              keyMap={this.props.keyMap}
-              keyMapGroups={this.props.keyMapGroups}
-              toast={this.props.toast}
-              toggle={this.props.toggle}
-              createCombinedHotKeyMap={this.props.createCombinedHotKeyMap}
-            />
-            <EditorSettings
-              colorPickerType={this.props.colorPickerType}
-              changeColorPickerType={this.props.changeColorPickerType}
-              updateLastColors={this.props.updateLastColors}
-              lastColorsUsed={this.props.lastColorsUsed}
-              getToolSetting={this.props.getToolSetting}
-              setToolSetting={this.props.setToolSetting}
-              toggle={this.props.toggle}
-              getToolSettingRestrictions={this.props.getToolSettingRestrictions}
-            />
-          </TabbedInterface>
-        </div>
-      </WickModal>
+      <EditorSettings
+        colorPickerType={props.colorPickerType}
+        changeColorPickerType={props.changeColorPickerType}
+        updateLastColors={props.updateLastColors}
+        lastColorsUsed={props.lastColorsUsed}
+        getToolSetting={props.getToolSetting}
+        setToolSetting={props.setToolSetting}
+        getToolSettingRestrictions={props.getToolSettingRestrictions}
+        toggle={!props.isMobile && props.toggle}
+        isMobile={props.isMobile}
+      />
     );
   };
 
-  renderMobile = () => {
+  const renderDesktop = () => {
     return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        className={classNames("settings-modal-container", this.props.isMobile && "mobile")}
-        overlayClassName="settings-modal-overlay"
-      >
-        <div className="settings-modal-title">Settings</div>
-        <div className="settings-modal-body">
-          <TabbedInterface tabNames={["Project", "Editor"]}>
-            <ProjectSettings
-              isMobile={true}
-              project={this.props.project}
-              updateProjectSettings={this.props.updateProjectSettings}
-              colorPickerType={this.props.colorPickerType}
-              changeColorPickerType={this.props.changeColorPickerType}
-              updateLastColors={this.props.updateLastColors}
-              lastColorsUsed={this.props.lastColorsUsed}
-            />
-            <EditorSettings
-              isMobile={true}
-              colorPickerType={this.props.colorPickerType}
-              changeColorPickerType={this.props.changeColorPickerType}
-              updateLastColors={this.props.updateLastColors}
-              lastColorsUsed={this.props.lastColorsUsed}
-              getToolSetting={this.props.getToolSetting}
-              setToolSetting={this.props.setToolSetting}
-              getToolSettingRestrictions={this.props.getToolSettingRestrictions}
-            />
-          </TabbedInterface>
-        </div>
-      </WickModal>
+      <TabbedInterface tabNames={["Project", "Shortcuts", "Editor"]}>
+        {renderProjectSettings()}
+        {renderShortcuts()}
+        {renderEditorSettings()}
+      </TabbedInterface>
     );
   };
 
-  render() {
-    if (this.props.isMobile) {
-      return this.renderMobile();
-    } else {
-      return this.renderDesktop();
-    }
-  }
+  const renderMobile = () => {
+    return (
+      <TabbedInterface tabNames={["Project", "Editor"]}>
+        {renderProjectSettings()}
+        {renderEditorSettings()}
+      </TabbedInterface>
+    );
+  };
+
+  return (
+    <Modal.Base
+      className={props.isMobile ? styles.ModalMobile : styles.Modal}
+      open={props.open}
+      toggle={props.toggle}
+    >
+      <Modal.CloseButton toggle={props.toggle} />
+      <Modal.Container>
+        <div className={styles.Title}>Settings</div>
+        <div className={styles.Body}>{props.isMobile ? renderMobile() : renderDesktop()}</div>
+      </Modal.Container>
+    </Modal.Base>
+  );
 }
-
-export default SettingsModal;
