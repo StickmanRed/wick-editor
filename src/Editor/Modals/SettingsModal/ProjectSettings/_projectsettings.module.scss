@@ -1,0 +1,124 @@
+@use "Editor/_wickbrand.scss";
+
+.Footer {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  width: calc(100% - 40px);
+  height: 28px;
+  margin-top: 25px;
+  display: flex;
+  gap: 8px;
+  flex-direction: row;
+  align-items: end;
+  justify-content: right;
+}
+.FooterButton {
+  width: 80px;
+  height: 100%;
+}
+.FooterButtonMobile {
+  composes: FooterButton;
+  width: calc(50% - 8px);
+}
+
+.Body {
+  display: flex;
+  flex-direction: column;
+}
+.InputGroupRow {
+  margin-top: 15px;
+  display: flex;
+  gap: 5%;
+  flex-direction: row;
+}
+.InputGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+}
+.InputGroupMobile {
+  composes: InputGroup;
+  gap: 4px;
+  flex-direction: column;
+}
+
+.Input {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.InputLabel {
+  color: wickbrand.$editor-modal-text-gray;
+  margin-bottom: 0;
+}
+.InputContainer {
+  height: 30px;
+  display: flex;
+  flex-direction: row;
+}
+
+.SizeSplitter {
+  padding-top: 150%;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: wickbrand.$editor-modal-text-gray;
+}
+.SizeLabelMobile {
+  composes: InputLabel;
+  width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.PresetBoxesContainer {
+  display: flex;
+  gap: 1.25%;
+  flex-direction: row;
+  justify-content: space-between;
+  // Fixes button alignment bug on hover
+  align-items: flex-start;
+}
+
+.PresetBox {
+  background-color: wickbrand.$editor-modal-gray-secondary;
+  color: wickbrand.$editor-modal-text-gray;
+  border-radius: 2px;
+  line-height: 50px;
+  text-align: center;
+  font-size: 20px;
+  cursor: pointer;
+  -webkit-transition-duration: 0.4s; /* Safari */
+  transition-duration: 0.4s;
+  // Fixes button alignment bugs on hover
+  width: 24%;
+  height: auto;
+}
+.PresetBox:hover {
+  background-color: wickbrand.$wick-green-light;
+  color: wickbrand.$wick-green-text;
+}
+// Unused, maybe intended?
+/*.PresetBoxSelected {
+  composes: PresetBox;
+  background-color: wickbrand.$wick-green;
+  color: wickbrand.$wick-green-text;
+}*/
+
+.PresetBoxText {
+  color: white;
+}
+.PresetBoxText:global(.hover) {
+  color: wickbrand.$wick-green-text;
+}
+.PresetBoxTextSelected {
+  composes: PresetBoxText;
+  color: wickbrand.$wick-green-text;
+}
+
+:global #projectWidth {
+  width: 50%;
+}
+:global #projectHeight {
+  width: 50%;
+}
