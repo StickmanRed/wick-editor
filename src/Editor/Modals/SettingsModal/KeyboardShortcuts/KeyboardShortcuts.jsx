@@ -51,8 +51,8 @@ export default function KeyboardShortcuts(props) {
   const isEdited = (actionName, index) => {
     let actions = newActions.filter((obj) => obj.actionName === actionName);
 
-    // TODO: add .reverse() to fix editing the same hotkey multiple times
-    return actions.find((obj) => obj.index === index);
+    // Find the most recent edit
+    return actions.reverse().find((obj) => obj.index === index);
   };
 
   // Returns true if the action is currently being edited.
