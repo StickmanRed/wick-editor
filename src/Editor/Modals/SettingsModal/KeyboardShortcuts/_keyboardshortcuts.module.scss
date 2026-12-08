@@ -1,0 +1,150 @@
+@use "Editor/_wickbrand.scss";
+
+.Body {
+  width: 100%;
+  height: 85%;
+  overflow: hidden;
+}
+
+.Footer {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  height: 28px;
+  display: flex;
+  gap: 8px;
+  flex-direction: row;
+  justify-content: right;
+  margin-top: 4px;
+}
+.FooterButton {
+  width: 80px;
+}
+
+// Pulled from http://jsfiddle.net/venkateshwar/5KJka/1/
+.HotkeyTable {
+  display: table;
+  width: 100%;
+  height: 100%;
+
+  thead,
+  tbody {
+    float: left;
+    width: 100%;
+  }
+  tbody {
+    overflow: auto;
+    height: 220px;
+    border-bottom: 1px solid black;
+    border-right: 1px solid black;
+  }
+  tr {
+    width: 100%;
+    display: table;
+    text-align: left;
+    border-bottom: 1px solid black;
+  }
+  td {
+    border-left: 1px solid black;
+  }
+}
+
+$action-column-width: 45%;
+.ActionColumn {
+  width: $action-column-width;
+  padding-left: 1.5em;
+  color: wickbrand.$editor-modal-text-gray;
+}
+.ActionHeader {
+  text-align: left;
+  width: 100%;
+  border: none;
+  font-size: 20px;
+  padding-left: 0.5em;
+  background-color: wickbrand.$editor-popout-primary;
+  color: wickbrand.$editor-modal-text-gray;
+  font-weight: bold;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.ActionHeader:hover {
+  background-color: wickbrand.$editor-popout-secondary;
+  color: wickbrand.$editor-modal-text-highlight;
+}
+$keyboard-shortcuts-modal-height: 350px;
+
+.ActionHeaderArrow {
+  border: solid wickbrand.$wick-green;
+  border-width: 0 3px 3px 0;
+  border-radius: 2px;
+  display: inline-block;
+  padding: 3px;
+  margin: 4px;
+}
+.ActionHeaderArrowRight {
+  composes: ActionHeaderArrow;
+  transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+}
+.ActionHeaderArrowLeft {
+  composes: ActionHeaderArrow;
+  transform: rotate(135deg);
+  -webkit-transform: rotate(135deg);
+}
+.ActionHeaderArrowUp {
+  composes: ActionHeaderArrow;
+  transform: rotate(-135deg);
+  -webkit-transform: rotate(-135deg);
+}
+.ActionHeaderArrowDown {
+  composes: ActionHeaderArrow;
+  transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
+}
+
+.HotkeyColumnHeader {
+  width: calc(calc(100% - #{$action-column-width}) / 2);
+  color: white;
+}
+.Hotkey {
+  width: calc(calc(100% - #{$action-column-width}) / 2);
+}
+.Hotkey:hover {
+  cursor: pointer;
+}
+.HotkeyEditing {
+  composes: Hotkey;
+  background-color: wickbrand.$wick-yellow-light;
+  color: wickbrand.$wick-yellow-text;
+}
+.HotkeyEdited {
+  composes: Hotkey;
+  background-color: wickbrand.$magenta-light;
+  color: black;
+}
+
+.ShortcutKey {
+  background: none;
+  border: none;
+  margin: 1px;
+}
+.ShortcutKeyIcon {
+  color: wickbrand.$editor-modal-text-gray;
+}
+
+// Found on MDN at https://developer.mozilla.org/en-US/docs/Web/HTML/Element/kbd
+kbd {
+  background-color: #eee;
+  border-radius: 3px;
+  border: 1px solid #b4b4b4;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 2px 0 0 rgba(255, 255, 255, 0.7) inset;
+  color: #333;
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
