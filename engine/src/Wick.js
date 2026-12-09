@@ -51,6 +51,8 @@ import WickObjectCache from './ObjectCache';
 import Transformation from './Transformation';
 import ToolSettings from './ToolSettings';
 
+import BuiltinAssets from 'src/builtinassets/BuiltinAssets';
+
 jQueryMousewheel(jQuery);
 // Add libraries back to the window for engine tests
 Object.assign(window, {
@@ -62,6 +64,7 @@ Object.assign(window, {
  */
 const Wick = {
     Clipboard, Color, FileCache, History, ObjectCache: new WickObjectCache(), ToolSettings, Transformation,
+    BuiltinAssets: new BuiltinAssets(),
 
     version: window.WICK_ENGINE_BUILD_VERSION || "dev",
     resourcepath: '../dist/',
