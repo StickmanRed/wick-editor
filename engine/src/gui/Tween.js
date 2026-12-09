@@ -165,14 +165,14 @@ export default class Tween extends GUIElement {
     }
   }
 
-  onMouseDrag(e) {
+  onMouseDrag() {
     // Start dragging: Create the tween ghosts
     if (!this._ghost) {
       this._ghost = new Wick.GUIElement.TweenGhost(this.model);
     }
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     if (this._ghost) {
       this._ghost.finish();
       this._ghost = null;

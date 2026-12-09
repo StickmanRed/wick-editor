@@ -20,7 +20,7 @@
 import paper from "lib/paper.js";
 
 paper.View.inject({
-  enableGestures: function (args) {
+  enableGestures: function (_args) {
     // TODO
   }
 });

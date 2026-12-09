@@ -41,18 +41,18 @@ export default class Pan extends Tool {
     return "move";
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {}
+  onDeactivate() {}
 
-  onMouseDown(e) {}
+  onMouseDown() {}
 
   onMouseDrag(e) {
     var d = e.downPoint.subtract(e.point);
     this.paper.view.center = this.paper.view.center.add(d);
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     this.fireEvent({ eventName: "canvasViewTransformed" });
   }
 }

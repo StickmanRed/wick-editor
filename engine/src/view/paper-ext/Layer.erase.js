@@ -146,7 +146,7 @@ import paper from "lib/paper.js";
   }
 
   function eraseWithPath(eraserPath) {
-    var erasables = this.children.filter((path) => {
+    var _erasables = this.children.filter((path) => {
       return path instanceof paper.Path || path instanceof paper.CompoundPath;
     });
 

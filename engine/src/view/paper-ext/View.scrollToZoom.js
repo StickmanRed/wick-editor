@@ -20,7 +20,7 @@
 import paper from "lib/paper.js";
 
 paper.View.inject({
-  enableScrollToZoom: function (args) {
+  enableScrollToZoom: function (_args) {
     // TODO
   }
 });

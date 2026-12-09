@@ -37,7 +37,7 @@ export default class Icons {
   }
 
   static loadIcon(name, src) {
-    var forceLoadDummyIcon = Wick.GUIElement.Icons.dummyIcon;
+    var _forceLoadDummyIcon = Wick.GUIElement.Icons.dummyIcon;
 
     if (this.icons && this.icons[name]) {
       // Icon is already loaded.

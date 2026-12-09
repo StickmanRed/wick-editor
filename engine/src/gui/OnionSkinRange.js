@@ -54,7 +54,8 @@ export default class OnionSkinRange extends GUIElement {
     grd.addColorStop(0, "rgba(255,92,92,0.2)");
     grd.addColorStop(1, "rgba(255,92,92,1)");
     ctx.fillStyle = grd;
-    ((ctx.lineWidth = 1), ctx.save());
+    ctx.lineWidth = 1;
+    ctx.save();
     ctx.globalAlpha = this.mouseState === "over" ? 0.5 : 1.0;
     if (this.direction == "left") ctx.scale(-1, 1);
     ctx.beginPath();
@@ -69,7 +70,7 @@ export default class OnionSkinRange extends GUIElement {
     ctx.restore();
   }
 
-  onMouseDrag(e) {
+  onMouseDrag() {
     if (this.direction === "right") {
       this.model.project.onionSkinSeekForwards = Math.max(0, this.mousePlayheadPosition);
     } else if (this.direction === "left") {
@@ -99,6 +100,8 @@ export default class OnionSkinRange extends GUIElement {
         ),
         height: Wick.GUIElement.NUMBER_LINE_HEIGHT
       };
+    } else {
+      return null;
     }
   }
 }

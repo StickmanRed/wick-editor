@@ -77,7 +77,7 @@ export default class PopupMenu extends GUIElement {
     });
   }
 
-  draw(isActive) {
+  draw(_isActive) {
     super.draw();
 
     if (this.mode === "gapfill") {

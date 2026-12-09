@@ -47,7 +47,7 @@ export default class AudioTrack {
   toAudioBuffer(args) {
     if (!args) args = {};
     if (!args.callback) args.callback = () => {};
-    if (!args.onProgress) args.onProgress = (frame, maxFrames) => {};
+    if (!args.onProgress) args.onProgress = (_frame, _maxFrames) => {};
 
     let genBuffer = (audioInfo) => {
       if (!audioInfo) args.callback(null);
@@ -96,12 +96,12 @@ export default class AudioTrack {
         return a.duration - b.duration;
       });
 
-      let i = 0;
+      let _i = 0;
 
       let mergedAudioBuffer = audiobuffers.reduce((buffer1, buffer2) => {
         let buf = this.mergeBuffers([buffer1, buffer2], ctx, onProgress);
 
-        i += 1;
+        _i += 1;
 
         return buf;
       });

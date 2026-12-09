@@ -173,9 +173,9 @@ export default class Layer extends GUIElement {
     this.projectWasModified();
   }
 
-  onMouseDrag(e) {}
+  onMouseDrag() {}
 
-  onMouseUp(e) {
+  onMouseUp() {
     var moveIndex = this.mouseLayerIndex - 1 + this.model.index;
     if (moveIndex === this.model.index) return;
     if (moveIndex > this.model.index) moveIndex--;

@@ -20,7 +20,7 @@
 import View from "./View";
 
 export default class Timeline extends View {
-  constructor(wickTimeline) {
+  constructor() {
     super();
 
     this.frameLayers = [];

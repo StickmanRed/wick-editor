@@ -254,7 +254,7 @@ export default class WickFile {
   }
 
   /* Make any small backwards compatibility fixes needed */
-  static _prepareProject(project) {
+  static _prepareProject(_project) {
     // 1.16+ projects don't allow gaps between frames.
     Wick.ObjectCache.getAllObjects()
       .filter((object) => {

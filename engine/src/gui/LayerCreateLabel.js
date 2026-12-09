@@ -64,7 +64,7 @@ export default class LayerCreateLabel extends GUIElement {
     };
   }
 
-  onMouseDown(e) {
+  onMouseDown() {
     var newLayer = new Wick.Layer();
     this.model.project.activeTimeline.addLayer(newLayer);
     newLayer.activate();

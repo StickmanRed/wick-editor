@@ -50,18 +50,18 @@ export default class Eraser extends Tool {
     return true;
   }
 
-  onActivate(e) {
+  onActivate() {
     this.cursorSize = null;
   }
 
-  onDeactivate(e) {
+  onDeactivate() {
     if (this.path) {
       this.path.remove();
       this.path = null;
     }
   }
 
-  onMouseMove(e) {
+  onMouseMove() {
     // Don't render cursor after every mouse move, cache and only render when size changes
     var cursorNeedsRegen = this.getSetting("eraserSize") !== this.cursorSize;
 
@@ -93,7 +93,7 @@ export default class Eraser extends Tool {
     }
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     if (!this.path) return;
 
     var potraceResolution = 0.7;

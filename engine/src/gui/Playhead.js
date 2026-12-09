@@ -44,7 +44,8 @@ export default class Playhead extends GUIElement {
 
     ctx.fillStyle = Wick.GUIElement.PLAYHEAD_FILL_COLOR;
     ctx.strokeStyle = Wick.GUIElement.PLAYHEAD_FILL_COLOR;
-    ((ctx.lineWidth = 5), ctx.save());
+    ctx.lineWidth = 5;
+    ctx.save();
     ctx.translate((this.model.playheadPosition - 1) * this.gridCellWidth, 0);
     // Playhead body (the vertical line)
     var playheadX = this.gridCellWidth / 2 - Wick.GUIElement.PLAYHEAD_STROKE_WIDTH / 2 + 1.5;

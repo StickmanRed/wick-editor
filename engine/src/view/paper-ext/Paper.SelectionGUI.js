@@ -24,7 +24,7 @@
  *  - hotspots for rotating
  *  - ...and much more!
  */
-
+// oxlint-disable
 paper.SelectionGUI = class {
   static get BOX_STROKE_WIDTH() {
     return 1;

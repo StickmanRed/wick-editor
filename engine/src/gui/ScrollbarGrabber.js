@@ -83,6 +83,8 @@ export default class ScrollbarGrabber extends GUIElement {
         width: Wick.GUIElement.SCROLLBAR_SIZE,
         height: this.verticalLength
       };
+    } else {
+      return null;
     }
   }
 }

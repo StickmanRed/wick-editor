@@ -31,7 +31,7 @@ import paper from "lib/paper.js";
 import Wick from "src/Wick";
 
 (function () {
-  var VERBOSE = false;
+  //var VERBOSE = false;
   var PREVIEW_IMAGE = false;
 
   var N_RASTER_CLONE = 1;
@@ -181,7 +181,7 @@ import Wick from "src/Wick";
       resultHolePath.position.y += rasterPosition.y;
       resultHolePath.applyMatrix = true;
 
-      var holeIsLeaky = false;
+      //var holeIsLeaky = false;
       var w = floodFillProcessedImage.width;
       var h = floodFillProcessedImage.height;
       for (var x = 0; x < floodFillProcessedImage.width; x++) {
@@ -189,7 +189,7 @@ import Wick from "src/Wick";
           getPixelAt(x, 0, w, h, floodFillImageData.data).r === 0 &&
           getPixelAt(x, 0, w, h, floodFillImageData.data).a === 255
         ) {
-          holeIsLeaky = true;
+          //holeIsLeaky = true;
           onError("LEAKY_HOLE");
           return;
         }

@@ -31,8 +31,8 @@ export default class Line extends Tool {
 
     this.path = new this.paper.Path({ insert: false });
 
-    this.startPoint;
-    this.endPoint;
+    this.startPoint = null;
+    this.endPoint = null;
   }
 
   get doubleClickEnabled() {
@@ -51,11 +51,11 @@ export default class Line extends Tool {
     return true;
   }
 
-  onActivate(e) {
+  onActivate() {
     this.path.remove();
   }
 
-  onDeactivate(e) {
+  onDeactivate() {
     this.path.remove();
   }
 
@@ -72,7 +72,7 @@ export default class Line extends Tool {
     this.path.strokeWidth = this.getSetting("strokeWidth");
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     this.path.remove();
     this.addPathToProject(this.path);
     this.fireEvent({ eventName: "canvasModified", actionName: "line" });

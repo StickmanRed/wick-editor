@@ -62,11 +62,11 @@ export default class Cursor extends Tool {
     return 'url("' + this.currentCursorIcon + '") 32 32, auto';
   }
 
-  onActivate(e) {
+  onActivate() {
     this.selectedItems = [];
   }
 
-  onDeactivate(e) {}
+  onDeactivate() {}
 
   onMouseMove(e) {
     super.onMouseMove(e);
@@ -162,7 +162,7 @@ export default class Cursor extends Tool {
     }
   }
 
-  onDoubleClick(e) {
+  onDoubleClick() {
     var selectedObject = this._selection.getSelectedObject();
     if (selectedObject && selectedObject instanceof Wick.Clip) {
       // Double clicked a Clip, set the focus to that Clip.

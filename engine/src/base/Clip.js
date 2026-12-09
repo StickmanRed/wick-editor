@@ -117,6 +117,8 @@ export default class Clip extends Tickable {
       return true;
     } else if (this.parentFrame) {
       return this.parentFrame.onScreen;
+    } else {
+      return false;
     }
   }
 
@@ -282,7 +284,7 @@ export default class Clip extends Tickable {
   }
 
   set playedOnce(bool) {
-    return (this._playedOnce = bool);
+    this._playedOnce = bool;
   }
 
   /**

@@ -16,7 +16,7 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
-
+// oxlint-disable
 paper.Selection = class {
   /**
    * Create a new paper.js selection.

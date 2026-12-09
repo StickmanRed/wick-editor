@@ -37,11 +37,11 @@ export default class None extends Tool {
     return "not-allowed";
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {}
+  onDeactivate() {}
 
-  onMouseDown(e) {
+  onMouseDown() {
     var message = "";
 
     if (!this.project.activeFrame) {
@@ -57,7 +57,7 @@ export default class None extends Tool {
     this.project.errorOccured(message);
   }
 
-  onMouseDrag(e) {}
+  onMouseDrag() {}
 
-  onMouseUp(e) {}
+  onMouseUp() {}
 }

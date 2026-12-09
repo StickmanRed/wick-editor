@@ -188,9 +188,6 @@ export default class ToolSettings {
     if (!args.name) console.error("createSetting: args.name is required");
     if (args.default === undefined) console.error("createSetting: args.default is required");
 
-    let name = args.name;
-    let type = args.type;
-
     // Create a default setting to start.
     this._settings[args.name] = {
       type: args.type,
@@ -306,7 +303,7 @@ export default class ToolSettings {
    * Load settings from localstorage if they exist.
    */
   loadSettingsFromLocalstorage() {
-    ToolSettings.DEFAULT_SETTINGS.forEach((setting) => {
+    ToolSettings.DEFAULT_SETTINGS.forEach((_setting) => {
       // Get stored tool setting if it exists.
       localforage.getItem(this.getStorageKey(name)).then((value) => {
         if (value) {

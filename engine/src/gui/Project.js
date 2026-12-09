@@ -344,6 +344,8 @@ export default class Project extends GUIElement {
       return "normal";
     } else if (Wick.GUIElement.GRID_DEFAULT_CELL_WIDTH === Wick.GUIElement.GRID_LARGE_CELL_WIDTH) {
       return "large";
+    } else {
+      return null;
     }
   }
 

@@ -101,54 +101,55 @@ export default class Tool {
    */
   get cursor() {
     console.warn("Warning: Tool is missing a cursor!");
+    return null;
   }
 
   /**
    * Called when the tool is activated
    */
-  onActivate(e) {}
+  onActivate() {}
 
   /**
    * Called when the tool is deactivated (another tool is activated)
    */
-  onDeactivate(e) {}
+  onDeactivate() {}
 
   /**
    * Called when the mouse moves and the tool is active.
    */
-  onMouseMove(e) {
+  onMouseMove() {
     this.setCursor(this.cursor);
   }
 
   /**
    * Called when the mouse clicks the paper.js canvas and this is the active tool.
    */
-  onMouseDown(e) {}
+  onMouseDown() {}
 
   /**
    * Called when the mouse is dragged on the paper.js canvas and this is the active tool.
    */
-  onMouseDrag(e) {}
+  onMouseDrag() {}
 
   /**
    * Called when the mouse is clicked on the paper.js canvas and this is the active tool.
    */
-  onMouseUp(e) {}
+  onMouseUp() {}
 
   /**
    * Called when the mouse double clicks on the paper.js canvas and this is the active tool.
    */
-  onDoubleClick(e) {}
+  onDoubleClick() {}
 
   /**
    * Called when a key is pressed and this is the active tool.
    */
-  onKeyDown(e) {}
+  onKeyDown() {}
 
   /**
    * Called when a key is released and this is the active tool.
    */
-  onKeyUp(e) {}
+  onKeyUp() {}
 
   /**
    * Should reset the state of the tool.

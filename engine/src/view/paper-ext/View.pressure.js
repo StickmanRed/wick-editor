@@ -22,12 +22,12 @@ import paper from "lib/paper.js";
 
 paper.View.inject({
   pressure: 1,
-  enablePressure: function (args) {
+  enablePressure: function (_args) {
     let self = this;
 
     $(this.element.parentElement).pressure(
       {
-        change: function (force, event) {
+        change: function (force, _event) {
           self.pressure = force;
         },
         end: function () {

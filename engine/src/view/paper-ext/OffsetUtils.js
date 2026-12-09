@@ -19,7 +19,7 @@
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
  */
-
+// oxlint-disable
 var OffsetUtils = new (function () {
   var errorThreshold = 0.1,
     epsilon = 1e-12;

@@ -55,9 +55,9 @@ export default class Pencil extends Tool {
     return true;
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {}
+  onDeactivate() {}
 
   onMouseDown(e) {
     this._movement = new paper.Point();

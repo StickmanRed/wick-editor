@@ -3,12 +3,16 @@
   "plugins": ["typescript", "unicorn", "oxc", "react"],
   "ignorePatterns": [
     "*.md",
+    "*.min.js",
     ".github/**",
     ".vscode/**",
-    "engine/**",
     "public/**",
     "svg/**",
-    "fastgif.js"
+    "fastgif.js",
+    "engine/lib/**",
+    "engine/tests/**",
+    "engine/src/view/paper-ext/Offsets/**",
+    "engine/**/wickengine.js"
   ],
   "categories": {
     "correctness": "error"

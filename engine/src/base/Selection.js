@@ -392,9 +392,8 @@ export default class Selection extends Base {
       } else {
         return "multiassetmixed";
       }
-    } else {
-      return "unknown";
     }
+    return "unknown";
   }
 
   /**
@@ -696,7 +695,7 @@ export default class Selection extends Base {
   }
 
   set isSynced(syncBool) {
-    if (!typeof syncBool === "boolean") return;
+    if (!(typeof syncBool === "boolean")) return;
 
     if (this.selectionType === "clip") {
       this.getSelectedObject().isSynced = syncBool;
@@ -928,7 +927,7 @@ export default class Selection extends Base {
   }
 
   set easingType(easingType) {
-    return this._setSingleAttribute("easingType", easingType);
+    this._setSingleAttribute("easingType", easingType);
   }
 
   /**
@@ -940,7 +939,7 @@ export default class Selection extends Base {
   }
 
   set fullRotations(fullRotations) {
-    return this._setSingleAttribute("fullRotations", fullRotations);
+    this._setSingleAttribute("fullRotations", fullRotations);
   }
 
   /**
