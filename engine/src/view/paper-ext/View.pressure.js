@@ -17,21 +17,24 @@
  * along with Paper.js-drawing-tools.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import $ from 'jquery';
-import paper from 'lib/paper.js';
+import $ from "jquery";
+import paper from "lib/paper.js";
 
 paper.View.inject({
   pressure: 1,
-  enablePressure: function(args) {
+  enablePressure: function (args) {
     let self = this;
 
-    $(this.element.parentElement).pressure({
-      change: function(force, event) {
-        self.pressure = force;
+    $(this.element.parentElement).pressure(
+      {
+        change: function (force, event) {
+          self.pressure = force;
+        },
+        end: function () {
+          self.pressure = 0;
+        }
       },
-      end: function() {
-        self.pressure = 0;
-      }
-    }, {polyfill: false})
-  },
+      { polyfill: false }
+    );
+  }
 });

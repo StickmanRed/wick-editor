@@ -17,74 +17,73 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import GUIElement from './GUIElement';
+import Wick from "src/Wick";
+import GUIElement from "./GUIElement";
 
 export default class Playhead extends GUIElement {
-    constructor (model) {
-        super(model);
+  constructor(model) {
+    super(model);
+  }
+
+  draw() {
+    super.draw();
+
+    var ctx = this.ctx;
+
+    var margin = 0;
+    if (this.project.frameSizeMode === "small") {
+      margin = 2;
+    } else if (this.project.frameSizeMode === "normal") {
+      margin = 8;
+    } else if (this.project.frameSizeMode === "large") {
+      margin = 20;
     }
 
-    draw () {
-        super.draw();
+    var height = Wick.GUIElement.NUMBER_LINE_HEIGHT - 2;
+    var width = this.gridCellWidth - margin * 2;
 
-        var ctx = this.ctx;
+    ctx.fillStyle = Wick.GUIElement.PLAYHEAD_FILL_COLOR;
+    ctx.strokeStyle = Wick.GUIElement.PLAYHEAD_FILL_COLOR;
+    ((ctx.lineWidth = 5), ctx.save());
+    ctx.translate((this.model.playheadPosition - 1) * this.gridCellWidth, 0);
+    // Playhead body (the vertical line)
+    var playheadX = this.gridCellWidth / 2 - Wick.GUIElement.PLAYHEAD_STROKE_WIDTH / 2 + 1.5;
+    ctx.strokeStyle = "Wick.GUIElement.PLAYHEAD_FILL_COLOR";
+    ctx.lineWidth = Wick.GUIElement.PLAYHEAD_STROKE_WIDTH;
+    ctx.beginPath();
+    ctx.moveTo(playheadX, 0);
+    ctx.lineTo(playheadX, this.canvas.height);
+    ctx.stroke();
 
-        var margin = 0;
-        if(this.project.frameSizeMode === 'small') {
-            margin = 2;
-        } else if (this.project.frameSizeMode === 'normal') {
-            margin = 8;
-        } else if (this.project.frameSizeMode === 'large') {
-            margin = 20;
-        }
+    ctx.save();
+    ctx.translate(margin, 0);
+    // Playhead top (the triangle/rectangle thing on the number line)
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(width, 0);
+    ctx.lineTo(width, (height * 2) / 3);
+    ctx.lineTo(width / 2, height);
+    ctx.lineTo(0, (height * 2) / 3);
+    ctx.lineTo(0, 0);
+    ctx.fill();
+    ctx.stroke();
 
-        var height = Wick.GUIElement.NUMBER_LINE_HEIGHT - 2;
-        var width = this.gridCellWidth - margin * 2;
+    // Gnurl handles
+    var handleMargin = 3;
+    var handleSpacing = 4;
 
-        ctx.fillStyle = Wick.GUIElement.PLAYHEAD_FILL_COLOR;
-        ctx.strokeStyle = Wick.GUIElement.PLAYHEAD_FILL_COLOR;
-        ctx.lineWidth = 5,
-        ctx.save();
-        ctx.translate((this.model.playheadPosition - 1) * this.gridCellWidth, 0);
-            // Playhead body (the vertical line)
-            var playheadX = this.gridCellWidth / 2 - Wick.GUIElement.PLAYHEAD_STROKE_WIDTH / 2 + 1.5;
-            ctx.strokeStyle = 'Wick.GUIElement.PLAYHEAD_FILL_COLOR';
-            ctx.lineWidth = Wick.GUIElement.PLAYHEAD_STROKE_WIDTH;
-            ctx.beginPath();
-            ctx.moveTo(playheadX, 0);
-            ctx.lineTo(playheadX, this.canvas.height);
-            ctx.stroke();
+    var handleLeft = handleMargin;
+    var handleRight = handleLeft + width - handleMargin * 2;
 
-            ctx.save();
-            ctx.translate(margin, 0);
-                // Playhead top (the triangle/rectangle thing on the number line)
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(width, 0);
-                ctx.lineTo(width, height * 2/3);
-                ctx.lineTo(width / 2, height);
-                ctx.lineTo(0, height * 2/3);
-                ctx.lineTo(0, 0);
-                ctx.fill();
-                ctx.stroke();
-
-                // Gnurl handles
-                var handleMargin = 3;
-                var handleSpacing = 4;
-
-                var handleLeft = handleMargin;
-                var handleRight = handleLeft + width - handleMargin * 2;
-
-                ctx.strokeStyle = Wick.GUIElement.PLAYHEAD_STROKE_COLOR;
-                ctx.lineWidth = 2;
-                for (var i = 0; i < 3; i++) {
-                    ctx.beginPath();
-                    ctx.moveTo(handleLeft, handleSpacing * (i + 1));
-                    ctx.lineTo(handleRight, handleSpacing * (i + 1));
-                    ctx.stroke();
-                }
-            ctx.restore();
-        ctx.restore();
+    ctx.strokeStyle = Wick.GUIElement.PLAYHEAD_STROKE_COLOR;
+    ctx.lineWidth = 2;
+    for (var i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(handleLeft, handleSpacing * (i + 1));
+      ctx.lineTo(handleRight, handleSpacing * (i + 1));
+      ctx.stroke();
     }
+    ctx.restore();
+    ctx.restore();
+  }
 }

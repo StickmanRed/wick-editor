@@ -17,51 +17,51 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import Button from './Button';
+import Wick from "src/Wick";
+import Button from "./Button";
 
 export default class ActionButton extends Button {
-    constructor (model, args) {
-        super(model, args);
+  constructor(model, args) {
+    super(model, args);
 
-        this.icon = args.icon;
-        this.width = args.width || Wick.GUIElement.ACTION_BUTTON_RADIUS;
-        this.height = args.height || Wick.GUIElement.ACTION_BUTTON_RADIUS;
-        this.toggled = args.toggled || false;
-    };
+    this.icon = args.icon;
+    this.width = args.width || Wick.GUIElement.ACTION_BUTTON_RADIUS;
+    this.height = args.height || Wick.GUIElement.ACTION_BUTTON_RADIUS;
+    this.toggled = args.toggled || false;
+  }
 
-    draw (isActive) {
-        super.draw();
+  draw(isActive) {
+    super.draw();
 
-        var ctx = this.ctx;
+    var ctx = this.ctx;
 
-        // Disable pointer cursor if the button isn't active
-        if(isActive) {
-            this.cursor = 'pointer';
-        } else {
-            this.cursor = 'default';
-        }
-
-        // Button Circle
-        if ((isActive && this.mouseState == 'over') || this.toggled) {
-            ctx.fillStyle = Wick.GUIElement.FRAME_HOVERED_OVER;
-            ctx.beginPath();
-            ctx.roundRect(-this.width, -this.height, this.width*2, this.height*2, 3);
-            ctx.fill();
-        }
-
-        // Button Icon
-        var w = this.width * 0.8;
-        var h = this.height * 0.8;
-        ctx.drawImage(Wick.GUIElement.Icons.getIcon(this.icon), -w, -h, w*2, h*2);
-    };
-
-    get bounds () {
-        return {
-            x: -this.width,
-            y: -this.height,
-            width: this.width * 2,
-            height: this.height * 2,
-        }
+    // Disable pointer cursor if the button isn't active
+    if (isActive) {
+      this.cursor = "pointer";
+    } else {
+      this.cursor = "default";
     }
-};
+
+    // Button Circle
+    if ((isActive && this.mouseState == "over") || this.toggled) {
+      ctx.fillStyle = Wick.GUIElement.FRAME_HOVERED_OVER;
+      ctx.beginPath();
+      ctx.roundRect(-this.width, -this.height, this.width * 2, this.height * 2, 3);
+      ctx.fill();
+    }
+
+    // Button Icon
+    var w = this.width * 0.8;
+    var h = this.height * 0.8;
+    ctx.drawImage(Wick.GUIElement.Icons.getIcon(this.icon), -w, -h, w * 2, h * 2);
+  }
+
+  get bounds() {
+    return {
+      x: -this.width,
+      y: -this.height,
+      width: this.width * 2,
+      height: this.height * 2
+    };
+  }
+}

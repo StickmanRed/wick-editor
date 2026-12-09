@@ -17,144 +17,144 @@
  * along with Paper.js-drawing-tools.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
+import paper from "lib/paper.js";
 
 paper.SelectionBox = class {
-    /*
-     *
-     */
-    constructor (paperContext) {
-        this.paper = paperContext;
+  /*
+   *
+   */
+  constructor(paperContext) {
+    this.paper = paperContext;
 
-        this._start = new this.paper.Point();
-        this._end = new this.paper.Point();
-        this._items = [];
-        this._active = false;
-        this._box = new this.paper.Path.Rectangle({insert:false});
-        this._mode = 'intersects';
+    this._start = new this.paper.Point();
+    this._end = new this.paper.Point();
+    this._items = [];
+    this._active = false;
+    this._box = new this.paper.Path.Rectangle({ insert: false });
+    this._mode = "intersects";
+  }
+
+  /*
+   *
+   */
+  start(point) {
+    this._active = true;
+    this._start = point;
+    this._end = point;
+    this._rebuildBox();
+  }
+
+  /*
+   *
+   */
+  drag(point) {
+    this._end = point;
+    this._rebuildBox();
+  }
+
+  /*
+   *
+   */
+  end(point) {
+    this._end = point;
+    this._active = false;
+
+    this._rebuildBox();
+    this._box.remove();
+
+    this._items = this._itemsInBox(this._box);
+  }
+
+  /*
+   *
+   */
+  get items() {
+    return this._items;
+  }
+
+  /*
+   *
+   */
+  get active() {
+    return this._active;
+  }
+
+  /*
+   *
+   */
+  get mode() {
+    return this._mode;
+  }
+
+  set mode(mode) {
+    if (mode !== "contains" && mode !== "intersects") {
+      throw new Error("SelectionBox.mode: invalid mode");
     }
+    this._mode = mode;
+  }
 
-    /*
-     *
-     */
-    start (point) {
-        this._active = true;
-        this._start = point;
-        this._end = point;
-        this._rebuildBox();
-    }
+  _rebuildBox() {
+    this._box.remove();
+    this._box = new this.paper.Path.Rectangle({
+      from: this._start,
+      to: this._end,
+      strokeWidth: 1,
+      strokeColor: "black"
+    });
+  }
 
-    /*
-     *
-     */
-    drag (point) {
-        this._end = point;
-        this._rebuildBox();
-    }
+  _itemsInBox(box) {
+    var checkItems = [];
+    this._getSelectableLayers().forEach((layer) => {
+      layer.children.forEach((child) => {
+        checkItems.push(child);
+      });
+    });
 
-    /*
-     *
-     */
-    end (point) {
-        this._end = point;
-        this._active = false;
-
-        this._rebuildBox();
-        this._box.remove();
-
-        this._items = this._itemsInBox(this._box);
-    }
-
-    /*
-     *
-     */
-    get items () {
-        return this._items;
-    }
-
-    /*
-     *
-     */
-    get active () {
-        return this._active;
-    }
-
-    /*
-     *
-     */
-    get mode () {
-        return this._mode;
-    }
-
-    set mode (mode) {
-        if(mode !== 'contains' && mode !== 'intersects') {
-            throw new Error("SelectionBox.mode: invalid mode");
+    var items = [];
+    checkItems.forEach((item) => {
+      if (this.mode === "contains") {
+        if (this._box.bounds.contains(item.bounds)) {
+          items.push(item);
         }
-        this._mode = mode;
-    }
-
-    _rebuildBox () {
-        this._box.remove();
-        this._box = new this.paper.Path.Rectangle({
-            from: this._start,
-            to: this._end,
-            strokeWidth: 1,
-            strokeColor: 'black',
-        });
-    }
-
-    _itemsInBox (box) {
-        var checkItems = [];
-        this._getSelectableLayers().forEach(layer => {
-            layer.children.forEach(child => {
-                checkItems.push(child);
-            });
-        });
-
-        var items = [];
-        checkItems.forEach(item => {
-            if(this.mode === 'contains') {
-                if(this._box.bounds.contains(item.bounds)) {
-                    items.push(item);
-                }
-            } else if (this.mode === 'intersects') {
-                if(this._shapesIntersect(item, this._box)) {
-                    items.push(item);
-                }
-            }
-        });
-
-        return items;
-    }
-
-    _shapesIntersect (itemA, itemB) {
-        if(itemA instanceof this.paper.Group) {
-            var intersects = false;
-            var itemBClone = itemB.clone();
-            itemBClone.transform(itemA.matrix.inverted());
-            itemA.children.forEach(child => {
-                if(!intersects && this._shapesIntersect(child, itemBClone)) {
-                    intersects = true;
-                }
-            });
-            return intersects;
-        } else {
-            var shapesDoIntersect = itemB.intersects(itemA);
-            var boundsContain = itemB.bounds.contains(itemA.bounds);
-            if(shapesDoIntersect || boundsContain) {
-                return true;
-            }
+      } else if (this.mode === "intersects") {
+        if (this._shapesIntersect(item, this._box)) {
+          items.push(item);
         }
-    }
+      }
+    });
 
-    _getSelectableLayers () {
-        var self = this;
-        return this.paper.project.layers.filter(layer => {
-            return !layer.locked;
-        });
+    return items;
+  }
+
+  _shapesIntersect(itemA, itemB) {
+    if (itemA instanceof this.paper.Group) {
+      var intersects = false;
+      var itemBClone = itemB.clone();
+      itemBClone.transform(itemA.matrix.inverted());
+      itemA.children.forEach((child) => {
+        if (!intersects && this._shapesIntersect(child, itemBClone)) {
+          intersects = true;
+        }
+      });
+      return intersects;
+    } else {
+      var shapesDoIntersect = itemB.intersects(itemA);
+      var boundsContain = itemB.bounds.contains(itemA.bounds);
+      if (shapesDoIntersect || boundsContain) {
+        return true;
+      }
     }
+  }
+
+  _getSelectableLayers() {
+    var self = this;
+    return this.paper.project.layers.filter((layer) => {
+      return !layer.locked;
+    });
+  }
 };
 
 paper.PaperScope.inject({
-    SelectionBox: paper.SelectionBox,
+  SelectionBox: paper.SelectionBox
 });

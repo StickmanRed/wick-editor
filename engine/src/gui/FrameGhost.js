@@ -17,88 +17,88 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import Ghost from './Ghost';
+import Wick from "src/Wick";
+import Ghost from "./Ghost";
 
 export default class FrameGhost extends Ghost {
-    constructor (model) {
-        super(model);
+  constructor(model) {
+    super(model);
 
-        this._mainFrame = model;
-        this._frames = model.project.selection.getSelectedObjects('Frame');
-    }
+    this._mainFrame = model;
+    this._frames = model.project.selection.getSelectedObjects("Frame");
+  }
 
-    draw () {
-        super.draw();
+  draw() {
+    super.draw();
 
-        var ctx = this.ctx;
+    var ctx = this.ctx;
 
-        this._frames.forEach(frame => {
-            // Calculate position values...
-            var start = frame.start - this._mainFrame.start;
-            var length = frame.length;
-            var row = frame.parentLayer.index - this._mainFrame.parentLayer.index;
+    this._frames.forEach((frame) => {
+      // Calculate position values...
+      var start = frame.start - this._mainFrame.start;
+      var length = frame.length;
+      var row = frame.parentLayer.index - this._mainFrame.parentLayer.index;
 
-            var x = start * this.gridCellWidth;
-            var y = row * this.gridCellHeight;
-            var width = length * this.gridCellWidth;
-            var height = this.gridCellHeight;
+      var x = start * this.gridCellWidth;
+      var y = row * this.gridCellHeight;
+      var width = length * this.gridCellWidth;
+      var height = this.gridCellHeight;
 
-            // New position of frames based on mouse x,y
-            // (this makes things feel more responsive)
-            ctx.save();
-            ctx.translate(this._mouseDiff.x, this._mouseDiff.y);
-            ctx.globalAlpha = 0.4;
-            ctx.fillStyle = Wick.GUIElement.FRAME_GHOST_COLOR;
-                ctx.beginPath();
-                ctx.roundRect(x, y, width, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
-                ctx.fill();
-            ctx.restore();
+      // New position of frames based on mouse x,y
+      // (this makes things feel more responsive)
+      ctx.save();
+      ctx.translate(this._mouseDiff.x, this._mouseDiff.y);
+      ctx.globalAlpha = 0.4;
+      ctx.fillStyle = Wick.GUIElement.FRAME_GHOST_COLOR;
+      ctx.beginPath();
+      ctx.roundRect(x, y, width, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
+      ctx.fill();
+      ctx.restore();
 
-            // New position of frames based on grid cells moved
-            // (this makes it easy to tell where frames will land)
-            ctx.save();
-            ctx.translate(this.moveCols*this.gridCellWidth, this.moveRows*this.gridCellHeight);
-            if(frame.parentLayer.index + this.moveRows > frame.parentTimeline.layers.length - 1) {
-                ctx.fillStyle = Wick.GUIElement.FRAME_GHOST_NOT_ALLOWED_COLOR
-                ctx.strokeStyle = '#ff0000';
-            } else {
-                ctx.fillStyle = 'rgba(0,0,0,0)';
-                ctx.strokeStyle = '#00ff00';
-            }
-            ctx.setLineDash([5, 5]);
-            ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.roundRect(x, y, width, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
-                ctx.globalAlpha = 0.8;
-                ctx.fill();
-                ctx.stroke();
-            ctx.restore();
-        });
-    }
+      // New position of frames based on grid cells moved
+      // (this makes it easy to tell where frames will land)
+      ctx.save();
+      ctx.translate(this.moveCols * this.gridCellWidth, this.moveRows * this.gridCellHeight);
+      if (frame.parentLayer.index + this.moveRows > frame.parentTimeline.layers.length - 1) {
+        ctx.fillStyle = Wick.GUIElement.FRAME_GHOST_NOT_ALLOWED_COLOR;
+        ctx.strokeStyle = "#ff0000";
+      } else {
+        ctx.fillStyle = "rgba(0,0,0,0)";
+        ctx.strokeStyle = "#00ff00";
+      }
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(x, y, width, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
+      ctx.globalAlpha = 0.8;
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
 
-    finish () {
-        var timeline = this.model.parentTimeline;
-        timeline.playheadPosition += this.moveCols;
-        timeline.deferFrameGapResolve();
+  finish() {
+    var timeline = this.model.parentTimeline;
+    timeline.playheadPosition += this.moveCols;
+    timeline.deferFrameGapResolve();
 
-        // Remove all frames, then re-add them in their new places
-        this._frames.forEach(frame => {
-            frame._originalLayerIndex = frame.parentLayer.index;
-            frame.remove();
-        });
-        this._frames.forEach(frame => {
-            frame.start += this.moveCols;
-            frame.end += this.moveCols;
-        });
-        this._frames.forEach(frame => {
-            var layer = timeline.layers[frame._originalLayerIndex + this.moveRows];
-            delete frame._originalLayerIndex;
-            if(layer) {
-                layer.addFrame(frame);
-            }
-        });
+    // Remove all frames, then re-add them in their new places
+    this._frames.forEach((frame) => {
+      frame._originalLayerIndex = frame.parentLayer.index;
+      frame.remove();
+    });
+    this._frames.forEach((frame) => {
+      frame.start += this.moveCols;
+      frame.end += this.moveCols;
+    });
+    this._frames.forEach((frame) => {
+      var layer = timeline.layers[frame._originalLayerIndex + this.moveRows];
+      delete frame._originalLayerIndex;
+      if (layer) {
+        layer.addFrame(frame);
+      }
+    });
 
-        timeline.resolveFrameGaps(this._frames);
-    }
+    timeline.resolveFrameGaps(this._frames);
+  }
 }

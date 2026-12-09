@@ -17,28 +17,30 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import View from './View';
+import View from "./View";
 
 export default class Timeline extends View {
-    constructor (wickTimeline) {
-        super();
+  constructor(wickTimeline) {
+    super();
 
-        this.frameLayers = [];
+    this.frameLayers = [];
 
-        this.activeFrameContainers = [];
-    }
+    this.activeFrameContainers = [];
+  }
 
-    render () {
-        this.frameLayers = [];
+  render() {
+    this.frameLayers = [];
 
-        var layersInRenderOrder = this.model.layers.filter(layer => {
-            return layer.project.isPublished || !layer.hidden;
-        }).reverse();
+    var layersInRenderOrder = this.model.layers
+      .filter((layer) => {
+        return layer.project.isPublished || !layer.hidden;
+      })
+      .reverse();
 
-        layersInRenderOrder.forEach(layer => {
-            layer.view.render();
-            this.frameLayers = this.frameLayers.concat(layer.view.onionSkinnedFramesLayers);
-            this.frameLayers = this.frameLayers.concat(layer.view.activeFrameLayers);
-        });
-    }
+    layersInRenderOrder.forEach((layer) => {
+      layer.view.render();
+      this.frameLayers = this.frameLayers.concat(layer.view.onionSkinnedFramesLayers);
+      this.frameLayers = this.frameLayers.concat(layer.view.activeFrameLayers);
+    });
+  }
 }
