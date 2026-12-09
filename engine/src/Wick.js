@@ -43,6 +43,14 @@ import SCWF from 'lib/soundcloud-waveform.js';
 import TWEEN from 'lib/Tween.js';
 import uuidv4 from 'lib/uuid.js';
 
+import Clipboard from './Clipboard';
+import Color from './Color';
+import FileCache from './FileCache';
+import History from './History';
+import WickObjectCache from './ObjectCache';
+import Transformation from './Transformation';
+import ToolSettings from './ToolSettings';
+
 jQueryMousewheel(jQuery);
 // Add libraries back to the window for engine tests
 Object.assign(window, {
@@ -53,6 +61,8 @@ Object.assign(window, {
  * This object creates a Wick namespace for wick-engine functionality and utilities.
  */
 const Wick = {
+    Clipboard, Color, FileCache, History, ObjectCache: new WickObjectCache(), ToolSettings, Transformation,
+
     version: window.WICK_ENGINE_BUILD_VERSION || "dev",
     resourcepath: '../dist/',
     _originals: {}, // Eventually store a single instance of each type of Wick.Base object (see Wick.Base constructor).
