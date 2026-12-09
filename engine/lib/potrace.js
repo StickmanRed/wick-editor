@@ -1165,3 +1165,4 @@ var potrace;
     }
     potrace.fromFunction = fromFunction;
 })(potrace || (potrace = {}));
+export default potrace;

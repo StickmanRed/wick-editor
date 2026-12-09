@@ -17,6 +17,38 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import Base64ArrayBuffer from 'lib/base64-arraybuffer.js';
+import convertRange from 'lib/convert-range.js';
+import Croquis from 'lib/croquis.js';
+import 'lib/currentTransform.js';
+import esprima from 'lib/esprima.js';
+import 'lib/floodfill.min.js';
+import { Howl } from 'lib/howler.js';
+import hull from 'lib/hull.js';
+import invert from 'lib/invert.min.js';
+import isVarName from 'lib/is-var-name.js';
+import jQuery from 'lib/jquery-3.3.1.min.js';
+import jQueryMousewheel from 'lib/jquery.mousewheel.js';
+import 'lib/jquery.pressure.js';
+import JSZip from 'lib/jszip.js';
+import lerp from 'lib/lerp.js';
+import localforage from 'lib/localforage.min.js';
+import paper from 'lib/paper.js';
+import platform from 'lib/platform.js';
+import potrace from 'lib/potrace.js';
+import reserved from 'lib/reserved-words.js';
+import 'lib/roundRect.js';
+import Timestamp from 'lib/timestamp.js';
+import SCWF from 'lib/soundcloud-waveform.js';
+import TWEEN from 'lib/Tween.js';
+import uuidv4 from 'lib/uuid.js';
+
+jQueryMousewheel(jQuery);
+// Add libraries back to the window for engine tests
+Object.assign(window, {
+    Base64ArrayBuffer, convertRange, Croquis, esprima, Howl, hull, invert, isVarName, JSZip, lerp, localforage, paper, platform, potrace, reserved, Timestamp, SCWF, uuidv4, TWEEN
+});
+
 /**
  * This object creates a Wick namespace for wick-engine functionality and utilities.
  */
