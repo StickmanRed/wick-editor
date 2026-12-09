@@ -1,0 +1,65 @@
+@use "Editor/_wickbrand.scss";
+
+.Modal {
+  width: 670px;
+  height: 420px;
+  max-width: 670px;
+  max-height: 420px;
+  display: flex;
+  flex-direction: row;
+  background-color: wickbrand.$editor-modal-dark;
+}
+.ModalMobile {
+  width: 80%;
+  height: 380px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  background-color: wickbrand.$editor-modal-dark;
+}
+
+.ModalImageContainer {
+  width: 50%;
+  max-width: 320px;
+}
+.ModalImageContainerMobile {
+  max-height: 30%;
+  overflow: hidden;
+}
+.ModalImage {
+  width: 100%;
+}
+$welcome-modal-padding: 28px;
+.Container {
+  flex: 1;
+  padding: $welcome-modal-padding;
+  padding-top: 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.Title {
+  color: wickbrand.$editor-modal-text-white;
+  font-size: 22px;
+  font-weight: bold;
+  white-space: nowrap;
+  font-family: "Nunito";
+}
+
+.Version {
+  color: wickbrand.$editor-modal-text-gray;
+  font-size: 16px;
+  font-weight: 600; // Semi bold;
+}
+.Subtitle {
+  color: wickbrand.$editor-modal-text-white;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+.Message {
+  color: wickbrand.$editor-modal-text-gray;
+  font-size: 14px;
+}
