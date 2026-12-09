@@ -16,168 +16,128 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-
-import React, { Component } from "react";
-import Modal from "react-modal";
+// oxlint-disable
+import classNames from "classnames";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
-
-import "./_welcomemessage.scss";
+import Modal from "Editor/Theme/Modal/Modal";
+import Link from "Editor/Theme/Link/ExternalLink";
 
 // import nightImage from 'resources/interface-images/blue_night.svg';
 import nightImageShort from "resources/interface-images/blue_night_short.svg";
-
 import coolField from "resources/splash-screens/cool_field3.png";
 
-import classNames from "classnames";
+import "./_welcomemessage.scss";
+import styles from "./_welcomemessage.module.scss";
 
-class WelcomeModal extends Component {
-  constructor() {
-    super();
-    this.forumPost = "https://forum.wickeditor.com/t/scratch-like-cursor/18102";
-    this.updates = ["Frame Picker", "Outside-Clip Viewer", "Audio Scrubbing"]; // No More than 3
+export default function WelcomeModal(props) {
+  const forumPost = "https://forum.wickeditor.com/t/scratch-like-cursor/18102";
+  const updates = ["Frame Picker", "Outside-Clip Viewer", "Audio Scrubbing"]; // No More than 3
 
-    /*let t1 = ["Guy de Bree", "Dimp", "Hyun's Dojo"]
+  /*let t1 = ["Guy de Bree", "Dimp", "Hyun's Dojo"]
     let t2 = ["Constance Ye", "Dan Doggett", "Anonymous"]
     let t3 = ["Gautaum Bose", "Trevor", "Jovanny Rodriguez", "André Bray", "Colin Fitz-Gerald"]
     let t4 = ["Golan Levin", "Daniel Sun", "Benjamin Briand", "Joseph Hocking", "Charisse Hampton", "Jessie Young", "Bluecake", "O.K. Keyes", "Sarksus", "Laurens Bonnema", "Anonymous"]
     let t5 = ["Joe", "Karlin Fox", "StepSwitcher", "Kandy Kat", "Ann Griffin", "Happyships", "Dixie Dorward", "Albin Rodriguex"]
-    this.patreonSupporters = t1.concat(t2, t3, t4, t5)*/
-  }
+    patreonSupporters = t1.concat(t2, t3, t4, t5)*/
 
   // Render updates as a list.
-  renderUpdates = (className) => {
+  function renderUpdates(className) {
     return (
       <ul className={classNames("updates-list", className)}>
-        {this.updates.map((update, i) => {
+        {updates.map((update, i) => {
           return <li key={"update-" + i}>{update}</li>;
         })}
       </ul>
     );
-  };
+  }
 
   // Render a list of all Patreon supporters.
-  /*renderPatreonSupporters = (className) => {
-    return  (
+  /*function renderPatreonSupporters (className) {
+    return (
       <div className={classNames("supporter-list-container", className)}>
-        <a className="welcome-modal-highlight" target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/WickEditor">Become a Patreon Supporter!</a>
+        <Link href="https://www.patreon.com/WickEditor">Become a Patreon Supporter!</Link>
         <div className="supporter-list">
-          {this.patreonSupporters.join(", ")}
+          {patreonSupporters.join(", ")}
         </div>
       </div>
     );
   }*/
 
-  renderMobileModal = (modalProps) => {
+  function renderMobileModal() {
     return (
-      <Modal {...modalProps} className="modal-body welcome-modal-mobile-body">
-        <div className="welcome-modal-mobile-image-container">
+      <Modal.Base className={styles.ModalMobile} open={props.open} toggle={props.toggle}>
+        <div className={styles.ModalImageContainerMobile}>
           <img
-            className="welcome-modal-mobile-image"
+            className={styles.ModalImage}
             alt="Night sky with mountains, clouds, a moon and stars"
             src={nightImageShort}
           />
         </div>
         <div className="welcome-modal-mobile-content">
-          <div className="welcome-modal-title small-modal">A Wick Editor Fork</div>
-          <div className="welcome-modal-version small-modal">
-            <a
-              className="welcome-modal-highlight"
-              target="_blank"
-              rel="noopener noreferrer"
-              href={this.forumPost}
-            >
-              Version {this.props.editorVersion}
-            </a>
+          <div className={styles.Title}>A Wick Editor Fork</div>
+          <div className={styles.Version}>
+            <Link href={forumPost}>Version {props.editorVersion}</Link>
           </div>
-          {this.renderUpdates("small-modal")}
-          {/*this.renderPatreonSupporters()*/}
+          {renderUpdates("small-modal")}
+          {/*renderPatreonSupporters()*/}
         </div>
         <div id="welcome-modal-mobile-accept">
           <ActionButton
             className="welcome-modal-button"
             color="green"
-            action={this.props.toggle}
+            action={props.toggle}
             text="Try it"
           />
         </div>
-      </Modal>
+      </Modal.Base>
     );
-  };
+  }
 
-  renderDesktopModal = (modalProps) => {
+  function renderDesktopModal() {
     return (
-      <Modal {...modalProps} className="modal-body welcome-modal-body">
-        <div id="welcome-modal-interior-content">
-          <div id="welcome-image-container" className="welcome-modal-main-container">
-            <img
-              id="welcome-image"
-              alt="Night sky with mountains, clouds, a moon and stars"
-              src={coolField}
-            />
-          </div>
-          <div id="welcome-message-container" className="modal-main-container">
-            <div id="welcome-modal-title" className="welcome-modal-item">
-              Welcome To Wick Editor!
-            </div>
-            <div id="welcome-modal-version" className="welcome-modal-item">
-              <a
-                className="welcome-modal-highlight"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={this.forumPost}
-              >
-                StickmanRed's Fork
-              </a>
-            </div>
-            <div id="welcome-modal-subtitle" className="welcome-modal-item">
-              This fork includes:
-            </div>
-            <div id="welcome-modal-message" className="welcome-modal-item">
-              {this.renderUpdates()}
-              {/*this.renderPatreonSupporters("desktop-modal")*/}
-            </div>
-            <div id="welcome-modal-forum-link" className="welcome-modal-item">
-              Check out{" "}
-              <a
-                className="welcome-modal-highlight"
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://forum.wickeditor.com/t/candlestick-1-0-a-new-fork-of-wick-editor/23174"
-              >
-                Candlestick
-              </a>
-              , a more actively maintained fork of Wick Editor!
-            </div>
-            <div id="welcome-modal-footer">
-              <div id="welcome-modal-accept">
-                <ActionButton
-                  className="welcome-modal-button"
-                  color="green"
-                  action={this.props.toggle}
-                  text="Try it"
-                />
-              </div>
-            </div>
-          </div>
+      <Modal.Base className={styles.Modal} open={props.open} toggle={props.toggle}>
+        <div className={styles.ModalImageContainer}>
+          <img
+            className={styles.ModalImage}
+            alt="Night sky with mountains, clouds, a moon and stars"
+            src={coolField}
+          />
         </div>
-      </Modal>
+        <Modal.Container className={styles.Container}>
+          <div className={styles.Title}>Welcome To Wick Editor!</div>
+          <div className={styles.Version}>
+            <Link href={forumPost}>StickmanRed's Fork</Link>
+          </div>
+          <div className={styles.Subtitle}>This fork includes:</div>
+          <div className={styles.Message}>
+            {renderUpdates()}
+            {/*renderPatreonSupporters("desktop-modal")*/}
+          </div>
+          <div id="welcome-modal-forum-link">
+            Check out{" "}
+            <Link href="https://forum.wickeditor.com/t/candlestick-1-0-a-new-fork-of-wick-editor/23174">
+              Candlestick
+            </Link>
+            , a more actively maintained fork of Wick Editor!
+          </div>
+          <div id="welcome-modal-footer">
+            <div id="welcome-modal-accept">
+              <ActionButton
+                className="welcome-modal-button"
+                color="green"
+                action={props.toggle}
+                text="Try it"
+              />
+            </div>
+          </div>
+        </Modal.Container>
+      </Modal.Base>
     );
-  };
+  }
 
-  render() {
-    let modalProps = {
-      isOpen: this.props.open,
-      toggle: this.props.toggle,
-      onRequestClose: this.props.toggle,
-      overlayClassName: "modal-overlay welcome-modal-overlay"
-    };
-
-    if (this.props.isMobile) {
-      return this.renderMobileModal(modalProps);
-    } else {
-      return this.renderDesktopModal(modalProps);
-    }
+  if (props.isMobile) {
+    return renderMobileModal();
+  } else {
+    return renderDesktopModal();
   }
 }
-
-export default WelcomeModal;
