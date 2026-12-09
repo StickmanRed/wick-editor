@@ -17,7 +17,9 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-Wick.Tools.Pan = class extends Wick.Tool {
+import Tool from './Tool';
+
+export default class Pan extends Tool {
     /**
      *
      */
