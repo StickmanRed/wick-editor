@@ -19,7 +19,7 @@
 
 import React, { Component } from "react";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
-import WickModal from "Editor/Modals/WickModal/WickModal";
+import Modal from "Editor/Theme/Modal/Modal";
 import WickInput from "Editor/Util/WickInput/WickInput";
 import ObjectInfo from "../Util/ObjectInfo/ObjectInfo";
 
@@ -59,12 +59,12 @@ class MakeAnimated extends Component {
 
   render() {
     return (
-      <WickModal
+      <Modal.Base
         open={this.props.open}
         toggle={this.props.toggle}
         className="make-animated-modal-body"
-        overlayClassName="make-animated-modal-overlay"
       >
+        <Modal.CloseButton toggle={this.props.toggle} />
         <div id="make-animated-modal-interior-content">
           <div id="make-animated-modal-title">Make Animated</div>
           <div id="make-animated-modal-name-input">
@@ -115,7 +115,7 @@ class MakeAnimated extends Component {
             Add to asset library
           </div> */}
         </div>
-      </WickModal>
+      </Modal.Base>
     );
   }
 }
