@@ -10,14 +10,9 @@ export default defineConfig({
   },
   build: {
     outDir: "build",
-    target: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"]
     /* Vite Baseline seems to cover this browserslist config
-    "browserslist": [
-      ">0.2%",
-      "not dead",
-      "not ie <= 11",
-      "not op_mini all"
-    ], */
+    "browserslist": [">0.2%", "not dead", "not ie <= 11", "not op_mini all"], */
+    target: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"]
   },
   plugins: [react()],
   resolve: {

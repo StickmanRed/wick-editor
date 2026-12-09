@@ -11,7 +11,7 @@
   "scripts": {
     "start": "vite",
     "build": "vite build && cp CNAME_editor ./build/CNAME;",
-    "build-engine": "cd engine && shx mkdir -p dist && gulp && shx cp -r dist/. ../public/corelibs/wick-engine/",
+    "build-engine": "cd engine && shx mkdir -p dist && rolldown -c && node ./postbuild.js && shx cp -r dist/. ../public/corelibs/wick-engine/",
     "test": "",
     "engine-tests": "cd engine; python -m SimpleHTTPServer 9999",
     "format": "oxfmt",
@@ -59,8 +59,9 @@
     "merge-stream": "^2.0.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
+    "rolldown": "^1.4.0",
     "sass": "^1.108.2",
     "shx": "^0.4.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   }
 }
