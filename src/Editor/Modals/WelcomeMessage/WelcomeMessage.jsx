@@ -16,8 +16,6 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-// oxlint-disable
-import classNames from "classnames";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
 import Modal from "Editor/Theme/Modal/Modal";
 import Link from "Editor/Theme/Link/ExternalLink";
@@ -26,19 +24,11 @@ import Link from "Editor/Theme/Link/ExternalLink";
 import nightImageShort from "resources/interface-images/blue_night_short.svg";
 import coolField from "resources/splash-screens/cool_field3.png";
 
-import "./_welcomemessage.scss";
 import styles from "./_welcomemessage.module.scss";
 
 export default function WelcomeModal(props) {
   const forumPost = "https://forum.wickeditor.com/t/scratch-like-cursor/18102";
   const updates = ["Frame Picker", "Outside-Clip Viewer", "Audio Scrubbing"]; // No More than 3
-
-  /*let t1 = ["Guy de Bree", "Dimp", "Hyun's Dojo"]
-    let t2 = ["Constance Ye", "Dan Doggett", "Anonymous"]
-    let t3 = ["Gautaum Bose", "Trevor", "Jovanny Rodriguez", "André Bray", "Colin Fitz-Gerald"]
-    let t4 = ["Golan Levin", "Daniel Sun", "Benjamin Briand", "Joseph Hocking", "Charisse Hampton", "Jessie Young", "Bluecake", "O.K. Keyes", "Sarksus", "Laurens Bonnema", "Anonymous"]
-    let t5 = ["Joe", "Karlin Fox", "StepSwitcher", "Kandy Kat", "Ann Griffin", "Happyships", "Dixie Dorward", "Albin Rodriguex"]
-    patreonSupporters = t1.concat(t2, t3, t4, t5)*/
 
   // Render updates as a list.
   function renderUpdates(isMobile) {
@@ -50,18 +40,6 @@ export default function WelcomeModal(props) {
       </ul>
     );
   }
-
-  // Render a list of all Patreon supporters.
-  /*function renderPatreonSupporters (className) {
-    return (
-      <div className={classNames("supporter-list-container", className)}>
-        <Link href="https://www.patreon.com/WickEditor">Become a Patreon Supporter!</Link>
-        <div className="supporter-list">
-          {patreonSupporters.join(", ")}
-        </div>
-      </div>
-    );
-  }*/
 
   function renderMobileModal() {
     return (
@@ -80,7 +58,6 @@ export default function WelcomeModal(props) {
               <Link href={forumPost}>Version {props.editorVersion}</Link>
             </div>
             {renderUpdates(true)}
-            {/*renderPatreonSupporters()*/}
           </div>
           <div className={styles.FooterAccept}>
             <ActionButton color="green" action={props.toggle} text="Try it" />
@@ -107,10 +84,7 @@ export default function WelcomeModal(props) {
               <Link href={forumPost}>StickmanRed's Fork</Link>
             </div>
             <div className={styles.Subtitle}>This fork includes:</div>
-            <div className={styles.Message}>
-              {renderUpdates()}
-              {/*renderPatreonSupporters("desktop-modal")*/}
-            </div>
+            <div className={styles.Message}>{renderUpdates()}</div>
           </div>
           <div className={styles.Footer}>
             <div className={styles.ForumLink}>
