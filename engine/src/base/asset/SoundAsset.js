@@ -19,7 +19,6 @@
 
 import SCWF from "lib/soundcloud-waveform.js";
 import { Howl } from "lib/howler.js";
-import Wick from "src/Wick";
 import FileAsset from "./FileAsset";
 
 export default class SoundAsset extends FileAsset {
@@ -212,7 +211,7 @@ export default class SoundAsset extends FileAsset {
 
     var scwf = new SCWF();
     scwf.generate(soundSrc, {
-      onComplete: (png, pixels) => {
+      onComplete: (png, _pixels) => {
         this._waveform = new Image();
         this._waveform.onload = () => {
           callback();

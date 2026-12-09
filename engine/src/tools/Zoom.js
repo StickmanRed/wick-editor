@@ -48,13 +48,13 @@ export default class Zoom extends Tool {
     return "zoom-in";
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {
+  onDeactivate() {
     this.deleteZoomBox();
   }
 
-  onMouseDown(e) {}
+  onMouseDown() {}
 
   onMouseDrag(e) {
     this.deleteZoomBox();

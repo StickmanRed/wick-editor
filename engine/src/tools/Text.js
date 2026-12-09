@@ -49,9 +49,9 @@ export default class Text extends Tool {
     return true;
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {
+  onDeactivate() {
     if (this.editingText) {
       this.finishEditingText();
     }
@@ -95,9 +95,9 @@ export default class Text extends Tool {
     }
   }
 
-  onMouseDrag(e) {}
+  onMouseDrag() {}
 
-  onMouseUp(e) {}
+  onMouseUp() {}
 
   reset() {
     this.finishEditingText();

@@ -145,7 +145,6 @@ export default class FramesContainer extends GUIElement {
     }
 
     // Top drop shadow
-    var dropShadow;
     ctx.fillStyle = "rgba(0,0,0,0.2)";
     ctx.beginPath();
     ctx.rect(this.project.scrollX - 2, this.project.scrollY - 2, this.canvas.width, 2);

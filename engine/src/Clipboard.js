@@ -17,7 +17,6 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import uuidv4 from "lib/uuid.js";
 import Wick from "./Wick";
 
 /**

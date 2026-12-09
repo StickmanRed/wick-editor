@@ -115,7 +115,7 @@ export default class AutoSave {
   static generateProjectFromAutosaveData(autosaveData, callback) {
     // Deserialize all objects in the project so they are added to the ObjectCache
     autosaveData.objectsData.forEach((objectData) => {
-      var object = Wick.Base.fromData(objectData);
+      Wick.Base.fromData(objectData);
     });
 
     // Deserialize the project itself
@@ -183,7 +183,7 @@ export default class AutoSave {
    * @param {function} callback - called when saving is finished
    */
   static updateAutosavesList(autosaveList, callback) {
-    localforage.setItem(this.AUTOSAVES_LIST_KEY, autosaveList).then((result) => {
+    localforage.setItem(this.AUTOSAVES_LIST_KEY, autosaveList).then((_result) => {
       callback();
     });
   }

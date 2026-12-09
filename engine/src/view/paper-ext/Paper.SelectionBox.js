@@ -103,7 +103,7 @@ paper.SelectionBox = class {
     });
   }
 
-  _itemsInBox(box) {
+  _itemsInBox() {
     var checkItems = [];
     this._getSelectableLayers().forEach((layer) => {
       layer.children.forEach((child) => {
@@ -148,7 +148,6 @@ paper.SelectionBox = class {
   }
 
   _getSelectableLayers() {
-    var self = this;
     return this.paper.project.layers.filter((layer) => {
       return !layer.locked;
     });

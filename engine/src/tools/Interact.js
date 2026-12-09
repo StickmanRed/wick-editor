@@ -37,9 +37,9 @@ export default class Interact extends Tool {
     this._mouseTargets = [];
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {}
+  onDeactivate() {}
 
   onMouseMove(e) {
     this._mousePosition = e.point;

@@ -25,7 +25,7 @@ export default class Layer extends View {
     return 0.35;
   }
 
-  constructor(wickLayer) {
+  constructor() {
     super();
 
     this.activeFrameLayers = [];

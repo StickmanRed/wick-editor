@@ -72,13 +72,14 @@ export default class Brush extends Tool {
 
   get cursor() {
     // the brush cursor is done in a custom way using _regenCursor().
+    return null;
   }
 
   get isDrawingTool() {
     return true;
   }
 
-  onActivate(e) {
+  onActivate() {
     if (this._isInProgress) this.finishStrokeEarly();
 
     if (!this.croquis) {
@@ -109,7 +110,7 @@ export default class Brush extends Tool {
     this._lastMousePressure = 1;
   }
 
-  onDeactivate(e) {
+  onDeactivate() {
     // This prevents croquis from leaving stuck brush strokes on the screen.
     this.finishStrokeEarly();
   }
@@ -311,7 +312,7 @@ export default class Brush extends Tool {
   }
 
   /* Used for saving information on the mouse (croquis does not save this.) */
-  _updateLastMouseState(point, pressure) {
+  _updateLastMouseState(point, _pressure) {
     this._lastMousePoint = new paper.Point(point.x, point.y);
     this._lastMousePressure = this.pressure;
   }

@@ -47,9 +47,9 @@ export default class Eyedropper extends Tool {
     return "url(cursors/eyedropper.png) 32 32, auto";
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {
+  onDeactivate() {
     this._destroyColorPreview();
   }
 
@@ -70,7 +70,7 @@ export default class Eyedropper extends Tool {
     this._createColorPreview(e.point);
   }
 
-  onMouseDown(e) {
+  onMouseDown() {
     this._destroyColorPreview();
 
     this.fireEvent({
@@ -81,7 +81,7 @@ export default class Eyedropper extends Tool {
     });
   }
 
-  onMouseDrag(e) {}
+  onMouseDrag() {}
 
   onMouseUp(e) {
     this._createColorPreview(e.point);

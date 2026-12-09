@@ -124,7 +124,7 @@ export default class Base {
   }
 
   /* The internal serialize method that actually creates the data. Every class that inherits from Base must have one of these. */
-  _serialize(args) {
+  _serialize(_args) {
     var data = {};
 
     data.classname = this.classname;
@@ -241,7 +241,7 @@ export default class Base {
     // Import children as well
     exportData.children.forEach((childData) => {
       // Only need to call deserialize here, we just want the object to get added to ObjectCache
-      var child = Wick.Base.fromData(childData, project);
+      Wick.Base.fromData(childData, project);
     });
 
     return object;
@@ -503,8 +503,6 @@ export default class Base {
    * @param {Wick.Base} child - the child to add.
    */
   addChild(child) {
-    var classname = child.classname;
-
     if (!this._children) {
       this._children = [];
     }
@@ -530,8 +528,6 @@ export default class Base {
    * @returns {boolean} - true if an item before index was moved
    */
   insertChild(child, index) {
-    var classname = child.classname;
-
     if (child._parent === this) {
       let result = 0;
       let old_index = this._children.indexOf(child);

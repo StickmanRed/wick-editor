@@ -55,9 +55,9 @@ export default class PathCursor extends Tool {
     return 'url("' + this.currentCursorIcon + '") 32 32, auto';
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {
+  onDeactivate() {
     this._leaveDetailedEditing();
   }
 
@@ -159,13 +159,13 @@ export default class PathCursor extends Tool {
         );
 
         if (handleInMag > handleOutMag) {
-          var avgMag = handleOutMag;
+          //var avgMag = handleOutMag;
           addedPoint.handleIn.x = -addedPoint.handleOut.x * 1.5;
           addedPoint.handleIn.y = -addedPoint.handleOut.y * 1.5;
           addedPoint.handleOut.x *= 1.5;
           addedPoint.handleOut.y *= 1.5;
         } else {
-          var avgMag = handleInMag;
+          //var avgMag = handleInMag;
           addedPoint.handleOut.x = -addedPoint.handleIn.x * 1.5;
           addedPoint.handleOut.y = -addedPoint.handleIn.y * 1.5;
           addedPoint.handleIn.x *= 1.5;
@@ -179,8 +179,8 @@ export default class PathCursor extends Tool {
     } else if (this.hitResult.item && this.hitResult.type === "segment") {
       var hix = this.hitResult.segment.handleIn.x;
       var hiy = this.hitResult.segment.handleIn.y;
-      var hox = this.hitResult.segment.handleOut.x;
-      var hoy = this.hitResult.segment.handleOut.y;
+      //var hox = this.hitResult.segment.handleOut.x;
+      //var hoy = this.hitResult.segment.handleOut.y;
       if (hix === 0 && hiy === 0 && hix === 0 && hiy === 0) {
         this.hitResult.segment.smooth();
       } else {
@@ -245,7 +245,7 @@ export default class PathCursor extends Tool {
     }
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     if (this.hitResult.type === "segment" || this.hitResult.type === "curve") {
       this.fireEvent({ eventName: "canvasModified", actionName: "pathcursor" });
     }

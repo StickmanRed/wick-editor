@@ -117,15 +117,15 @@ export default class NumberLine extends GUIElement {
     ctx.stroke();
   }
 
-  onMouseDown(e) {
+  onMouseDown() {
     this._movePlayhead();
   }
 
-  onMouseDrag(e) {
+  onMouseDrag() {
     this._movePlayhead();
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     this.projectWasModified();
   }
 

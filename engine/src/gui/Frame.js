@@ -221,7 +221,7 @@ export default class Frame extends GUIElement {
     this.projectWasModified();
   }
 
-  onMouseDrag(e) {
+  onMouseDrag() {
     if (!this._ghost) {
       var edge = this._clickedEdge;
       if (edge) {
@@ -232,7 +232,7 @@ export default class Frame extends GUIElement {
     }
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     if (this._ghost) {
       this._ghost.finish();
       this._ghost = null;

@@ -131,7 +131,7 @@ export default class GUIElement {
    * Checks if this object is touching the mouse.
    * @returns {boolean}
    */
-  mouseInBounds(mouse) {
+  mouseInBounds(_mouse) {
     if (!this.bounds) return false;
 
     var localMouse = this.localMouse;
@@ -171,21 +171,21 @@ export default class GUIElement {
   /**
    * The function to call when the mouse clicks this element.
    */
-  onMouseDown(e) {
+  onMouseDown() {
     // Implemeneted by subclasses.
   }
 
   /**
    * The function to call when the mouse drags this element.
    */
-  onMouseDrag(e) {
+  onMouseDrag() {
     // Implemeneted by subclasses.
   }
 
   /**
    * The function to call when the mouse finishes a click on this element.
    */
-  onMouseUp(e) {
+  onMouseUp() {
     // Implemeneted by subclasses.
   }
 

@@ -51,9 +51,9 @@ export default class Rectangle extends Tool {
     return true;
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {
+  onDeactivate() {
     if (this.path) {
       this.path.remove();
       this.path = null;
@@ -94,7 +94,7 @@ export default class Rectangle extends Tool {
     this.path.strokeCap = "round";
   }
 
-  onMouseUp(e) {
+  onMouseUp() {
     if (!this.path) return;
 
     this.path.remove();

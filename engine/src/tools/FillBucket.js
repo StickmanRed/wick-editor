@@ -46,9 +46,9 @@ export default class FillBucket extends Tool {
     return true;
   }
 
-  onActivate(e) {}
+  onActivate() {}
 
-  onDeactivate(e) {}
+  onDeactivate() {}
 
   onMouseDown(e) {
     setTimeout(() => {
@@ -90,7 +90,7 @@ export default class FillBucket extends Tool {
     }, 50);
   }
 
-  onMouseDrag(e) {}
+  onMouseDrag() {}
 
-  onMouseUp(e) {}
+  onMouseUp() {}
 }

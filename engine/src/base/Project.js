@@ -2029,8 +2029,8 @@ export default class Project extends Base {
    */
   generateAudioSequence(args) {
     if (!args) args = {};
-    if (!args.onProgress) args.onProgress = (frame, maxFrames) => {};
-    if (!args.onFinish) args.onFinish = (output) => {};
+    if (!args.onProgress) args.onProgress = (_frame, _maxFrames) => {};
+    if (!args.onFinish) args.onFinish = (_output) => {};
 
     var renderCopy = this;
     var oldCanvasContainer = this.view.canvasContainer;

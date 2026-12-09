@@ -17,7 +17,6 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from "src/Wick";
 import Base from "./Base";
 
 /**
@@ -168,7 +167,7 @@ export default class Timeline extends Base {
    * @onError {function(message)}
    * @returns {string} - the SVG for the current view in string form (maybe this should be base64 or a blob or something)
    */
-  exportSVG(onError) {
+  exportSVG(_onError) {
     var svgOutput = paper.project.exportSVG({
       asString: true,
       matchShapes: true,

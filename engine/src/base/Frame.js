@@ -512,7 +512,7 @@ export default class Frame extends Tickable {
   /**
    * Remove all tweens from this frame.
    */
-  removeAllTweens(tween) {
+  removeAllTweens() {
     this.tweens.forEach((tween) => {
       tween.remove();
     });
@@ -631,7 +631,7 @@ export default class Frame extends Tickable {
     rightHalf.identifier = null;
     rightHalf.removeSound();
     rightHalf.removeAllTweens();
-    rightHalf.start = playheadPosition = playheadPosition;
+    rightHalf.start = playheadPosition;
 
     // Cut this frame shorter
     this.end = playheadPosition - 1;

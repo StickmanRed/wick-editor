@@ -503,7 +503,7 @@ class SelectionWidget {
   /**
    *
    */
-  finishTransformation(item) {
+  finishTransformation(_item) {
     if (!this._currentTransformation) return;
     if (this.currentTransformation.substring(0, 8) === "gradient")
       return this.finishGradientTransformation();
@@ -1065,7 +1065,7 @@ class SelectionWidget {
     return this._gradientGUI.hoverStop;
   }
 
-  startGradientTransformation(item, e) {
+  startGradientTransformation(item, _e) {
     if (item && item.data.parentItem) item = item.data.parentItem;
 
     this._gradientGUI.hoverStop.remove();
@@ -1128,7 +1128,7 @@ class SelectionWidget {
     if (this.currentTransformation !== "gradient-none") this._updateItems();
   }
 
-  finishGradientTransformation(item, e) {
+  finishGradientTransformation(_item, _e) {
     if (!this._currentTransformation) return;
 
     if (this.currentTransformation !== "gradient-none") this._updateItems();
