@@ -53,6 +53,18 @@ import ToolSettings from './ToolSettings';
 
 import BuiltinAssets from 'src/builtinassets/BuiltinAssets';
 
+import Base from 'base/Base';
+import Button from 'base/Button';
+import Clip from 'base/Clip';
+import Frame from 'base/Frame';
+import Layer from 'base/Layer';
+import Path from 'base/Path';
+import Project from 'base/Project';
+import Selection from 'base/Selection';
+import Tickable from 'base/Tickable';
+import Timeline from 'base/Timeline';
+import Tween from 'base/Tween';
+
 jQueryMousewheel(jQuery);
 // Add libraries back to the window for engine tests
 Object.assign(window, {
@@ -65,6 +77,7 @@ Object.assign(window, {
 const Wick = {
     Clipboard, Color, FileCache, History, ObjectCache: new WickObjectCache(), ToolSettings, Transformation,
     BuiltinAssets: new BuiltinAssets(),
+    Base, Button, Clip, Frame, Layer, Path, Project, Selection, Tickable, Timeline, Tween,
 
     version: window.WICK_ENGINE_BUILD_VERSION || "dev",
     resourcepath: '../dist/',
