@@ -17,48 +17,42 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Tool from './Tool';
+import Tool from "./Tool";
 
 export default class Pan extends Tool {
-    /**
-     *
-     */
-    constructor () {
-        super();
+  /**
+   *
+   */
+  constructor() {
+    super();
 
-        this.name = 'pan';
-    }
+    this.name = "pan";
+  }
 
-    get doubleClickEnabled () {
-        return false;
-    }
+  get doubleClickEnabled() {
+    return false;
+  }
 
-    /**
-     *
-     * @type {string}
-     */
-    get cursor () {
-        return 'move';
-    }
+  /**
+   *
+   * @type {string}
+   */
+  get cursor() {
+    return "move";
+  }
 
-    onActivate (e) {
+  onActivate(e) {}
 
-    }
+  onDeactivate(e) {}
 
-    onDeactivate (e) {
+  onMouseDown(e) {}
 
-    }
+  onMouseDrag(e) {
+    var d = e.downPoint.subtract(e.point);
+    this.paper.view.center = this.paper.view.center.add(d);
+  }
 
-    onMouseDown (e) {
-
-    }
-
-    onMouseDrag (e) {
-        var d = e.downPoint.subtract(e.point);
-        this.paper.view.center = this.paper.view.center.add(d);
-    }
-
-    onMouseUp (e) {
-        this.fireEvent({eventName: 'canvasViewTransformed'});
-    }
+  onMouseUp(e) {
+    this.fireEvent({ eventName: "canvasViewTransformed" });
+  }
 }

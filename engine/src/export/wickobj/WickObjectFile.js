@@ -17,55 +17,55 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
+import Wick from "src/Wick";
 
 /**
  * Utility class for creating and parsing wickobject files.
  */
 export default class WickObjectFile {
-    /**
-     * Create a project from a wick file.
-     * @param {Blob | string} wickObjectFile - WickObject file containing object data (can be a Blob or a dataURL string)
-     * @param {function} callback - Function called when the object is done being loaded
-     */
-    static fromWickObjectFile (wickObjectFile, callback) {
-        // Convert to blob if needed
-        if(typeof wickObjectFile === 'string') {
-            wickObjectFile = Wick.ExportUtils.dataURItoBlob(wickObjectFile);
-        }
-
-        var fr = new FileReader();
-
-        fr.onload = () => {
-            var data = JSON.parse(fr.result);
-            callback(data);
-        };
-
-        fr.readAsText(wickObjectFile);
+  /**
+   * Create a project from a wick file.
+   * @param {Blob | string} wickObjectFile - WickObject file containing object data (can be a Blob or a dataURL string)
+   * @param {function} callback - Function called when the object is done being loaded
+   */
+  static fromWickObjectFile(wickObjectFile, callback) {
+    // Convert to blob if needed
+    if (typeof wickObjectFile === "string") {
+      wickObjectFile = Wick.ExportUtils.dataURItoBlob(wickObjectFile);
     }
 
-    /**
-     * Create a wick file from the project.
-     * @param {Wick.Project} clip - the clip to create a wickobject file from
-     * @param {string} format - Can be 'blob' or 'dataurl'.
-     */
-    static toWickObjectFile (clip, format, callback) {
-        if(!format) format = 'blob';
+    var fr = new FileReader();
 
-        var data = clip.export();
-        var json = JSON.stringify(data);
-        var blob = new Blob([json], {type: "application/json"});
+    fr.onload = () => {
+      var data = JSON.parse(fr.result);
+      callback(data);
+    };
 
-        if(format === 'blob') {
-            callback(blob);
-        } else if (format === 'dataurl') {
-            var fr = new FileReader();
-            fr.onload = function(e) {
-                callback(e.target.result);
-            };
-            fr.readAsDataURL(blob);
-        } else {
-            console.error('toWickObjectFile: invalid format: ' + format);
-        }
+    fr.readAsText(wickObjectFile);
+  }
+
+  /**
+   * Create a wick file from the project.
+   * @param {Wick.Project} clip - the clip to create a wickobject file from
+   * @param {string} format - Can be 'blob' or 'dataurl'.
+   */
+  static toWickObjectFile(clip, format, callback) {
+    if (!format) format = "blob";
+
+    var data = clip.export();
+    var json = JSON.stringify(data);
+    var blob = new Blob([json], { type: "application/json" });
+
+    if (format === "blob") {
+      callback(blob);
+    } else if (format === "dataurl") {
+      var fr = new FileReader();
+      fr.onload = function (e) {
+        callback(e.target.result);
+      };
+      fr.readAsDataURL(blob);
+    } else {
+      console.error("toWickObjectFile: invalid format: " + format);
     }
+  }
 }

@@ -17,59 +17,59 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import GUIElement from './GUIElement';
+import Wick from "src/Wick";
+import GUIElement from "./GUIElement";
 
 export default class Tooltip extends GUIElement {
-    constructor (model, label) {
-        super(model);
+  constructor(model, label) {
+    super(model);
 
-        this.label = label;
-    };
+    this.label = label;
+  }
 
-    draw (x, y) {
-        super.draw();
+  draw(x, y) {
+    super.draw();
 
-        // No label was given yet - don't render.
-        if(!this.label) return;
+    // No label was given yet - don't render.
+    if (!this.label) return;
 
-        var ctx = this.ctx;
+    var ctx = this.ctx;
 
-        // Font settings
-        ctx.font = "14px Nunito Sans";
-        var textContent = this.label;
-        var textWidth = ctx.measureText(textContent).width;
-        var textHeight = 14;
+    // Font settings
+    ctx.font = "14px Nunito Sans";
+    var textContent = this.label;
+    var textWidth = ctx.measureText(textContent).width;
+    var textHeight = 14;
 
-        // Tooltip
-        ctx.save();
-        var tx = x - textWidth/2;
-        var ty = y + textHeight;
+    // Tooltip
+    ctx.save();
+    var tx = x - textWidth / 2;
+    var ty = y + textHeight;
 
-        // Restrict tooltip so it's always on-screen
-        var xMin = 3;
-        if(tx < xMin) tx = xMin;
+    // Restrict tooltip so it's always on-screen
+    var xMin = 3;
+    if (tx < xMin) tx = xMin;
 
-        if(ty > this.canvas.height) {
-            ty = this.canvas.height - 35
-        } else if (ty > this.canvas.height - 25) {
-            ty = this.canvas.height - 20;
-        }
-
-        ctx.translate(tx, ty);
-
-            // Body
-            var margin = 4;
-            var r = Wick.GUIElement.FRAME_BORDER_RADIUS
-            ctx.fillStyle = '#3878AF';
-            ctx.beginPath();
-            ctx.roundRect(-margin/2, -margin/2, textWidth+margin, textHeight+margin, r);
-            ctx.fill();
-
-            // Label text
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillText(textContent, 0, 12);
-
-        ctx.restore();
+    if (ty > this.canvas.height) {
+      ty = this.canvas.height - 35;
+    } else if (ty > this.canvas.height - 25) {
+      ty = this.canvas.height - 20;
     }
-};
+
+    ctx.translate(tx, ty);
+
+    // Body
+    var margin = 4;
+    var r = Wick.GUIElement.FRAME_BORDER_RADIUS;
+    ctx.fillStyle = "#3878AF";
+    ctx.beginPath();
+    ctx.roundRect(-margin / 2, -margin / 2, textWidth + margin, textHeight + margin, r);
+    ctx.fill();
+
+    // Label text
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(textContent, 0, 12);
+
+    ctx.restore();
+  }
+}

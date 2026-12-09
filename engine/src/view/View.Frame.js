@@ -17,137 +17,142 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
-import Wick from 'src/Wick';
-import View from './View';
+import paper from "lib/paper.js";
+import Wick from "src/Wick";
+import View from "./View";
 
 export default class Frame extends View {
-    /**
-     * A multiplier for the resolution for the rasterization process.
-     * E.g. a multiplier of 2 will make a path 100 pixels wide rasterize into an image 200 pixels wide.
-     */
-    static get RASTERIZE_RESOLUTION_MODIFIER() {
-        return 1;
-    }
+  /**
+   * A multiplier for the resolution for the rasterization process.
+   * E.g. a multiplier of 2 will make a path 100 pixels wide rasterize into an image 200 pixels wide.
+   */
+  static get RASTERIZE_RESOLUTION_MODIFIER() {
+    return 1;
+  }
 
-    static get RASTERIZE_RESOLUTION_MODIFIER_FOR_DEVICE() {
-        return Frame.RASTERIZE_RESOLUTION_MODIFIER / window.devicePixelRatio;
-    }
+  static get RASTERIZE_RESOLUTION_MODIFIER_FOR_DEVICE() {
+    return Frame.RASTERIZE_RESOLUTION_MODIFIER / window.devicePixelRatio;
+  }
 
-    /**
-     * Create a frame view.
-     */
-    constructor() {
-        super();
+  /**
+   * Create a frame view.
+   */
+  constructor() {
+    super();
 
-        this.objectsLayer = new this.paper.Layer();
-        this.objectsLayer.remove();
+    this.objectsLayer = new this.paper.Layer();
+    this.objectsLayer.remove();
+  }
 
-    }
+  /**
+   * Write the changes made to the view to the frame.
+   */
+  applyChanges() {
+    this._applyDrawableChanges();
+  }
 
-    /**
-     * Write the changes made to the view to the frame.
-     */
-    applyChanges() {
-        this._applyDrawableChanges();
-    }
+  /**
+   * Update the view based on the model
+   */
+  render() {
+    this._renderObjects();
+  }
 
-    /**
-     * Update the view based on the model
-     */
-    render() {
-        this._renderObjects();
-    }
+  _renderObjects() {
+    this.objectsLayer.data.wickUUID = this.model.uuid;
+    this.objectsLayer.data.wickType = "clipsandpaths";
+    this.objectsLayer.removeChildren();
 
-    _renderObjects() {
-        this.objectsLayer.data.wickUUID = this.model.uuid;
-        this.objectsLayer.data.wickType = 'clipsandpaths';
-        this.objectsLayer.removeChildren();
-
-        // Remove placeholder paths if
-        // 1) this frame is focused, or
-        // 2) the project is playing
-        if(this.model.parentClip.isFocus || (this.model.project&&this.model.project.playing)) {
-            this.model.paths.forEach(path => {
-                if(path.isPlaceholder) {
-                    path.remove();
-                }
-            });
+    // Remove placeholder paths if
+    // 1) this frame is focused, or
+    // 2) the project is playing
+    if (this.model.parentClip.isFocus || (this.model.project && this.model.project.playing)) {
+      this.model.paths.forEach((path) => {
+        if (path.isPlaceholder) {
+          path.remove();
         }
-
-        let children = this.model.drawable.map(object => {
-            object.view.render();
-            if (object.view.model instanceof Wick.Path) {
-                return object.view.item;
-            } else {
-                return object.view.group;
-            }
-        });
-
-        this.objectsLayer.addChildren(children);
+      });
     }
 
-    _applyDrawableChanges() {
+    let children = this.model.drawable.map((object) => {
+      object.view.render();
+      if (object.view.model instanceof Wick.Path) {
+        return object.view.item;
+      } else {
+        return object.view.group;
+      }
+    });
 
-        this.model.drawable.filter(path => {
-            return path instanceof Wick.Path && path.isDynamicText;
-        }).forEach(path => {
-            path.view.item.bringToFront();
-        }); // Clear all WickPaths from the frame
+    this.objectsLayer.addChildren(children);
+  }
 
-        // Reorder clips
-        var drawables = this.model.drawable.concat([]);
-        drawables.forEach(drawable => {
-            // should realkly be remove child
-            this.model.removeClip(drawable);
-        });
+  _applyDrawableChanges() {
+    this.model.drawable
+      .filter((path) => {
+        return path instanceof Wick.Path && path.isDynamicText;
+      })
+      .forEach((path) => {
+        path.view.item.bringToFront();
+      }); // Clear all WickPaths from the frame
 
+    // Reorder clips
+    var drawables = this.model.drawable.concat([]);
+    drawables.forEach((drawable) => {
+      // should realkly be remove child
+      this.model.removeClip(drawable);
+    });
 
+    this.objectsLayer.children
+      .filter((child) => {
+        return child.data.wickType !== "gui";
+      })
+      .forEach((child) => {
+        if (child instanceof paper.Group || child instanceof Wick.Clip) {
+          this.model.addClip(
+            drawables.find((g) => {
+              return g.uuid === child.data.wickUUID;
+            })
+          );
+        } else {
+          var originalWickPath = child.data.wickUUID
+            ? Wick.ObjectCache.getObjectByUUID(child.data.wickUUID)
+            : null;
+          var pathJSON = Wick.View.Path.exportJSON(child);
+          var wickPath = new Wick.Path({
+            project: this.model.project,
+            json: pathJSON
+          });
+          this.model.addPath(wickPath);
+          wickPath.fontWeight = originalWickPath ? originalWickPath.fontWeight : 400;
+          wickPath.fontStyle = originalWickPath ? originalWickPath.fontStyle : "normal";
+          wickPath.identifier = originalWickPath ? originalWickPath.identifier : null;
+          child.name = wickPath.uuid;
+        }
+      }); // Update clip transforms
 
-        this.objectsLayer.children.filter(child => {
-            return child.data.wickType !== 'gui';
-        }).forEach(child => {
-            if (child instanceof paper.Group || child instanceof Wick.Clip) {
-                this.model.addClip(drawables.find(g => {
-                    return g.uuid === child.data.wickUUID;
-                }));
-            } else {
-                var originalWickPath = child.data.wickUUID ? Wick.ObjectCache.getObjectByUUID(child.data.wickUUID) : null;
-                var pathJSON = Wick.View.Path.exportJSON(child);
-                var wickPath = new Wick.Path({
-                    project: this.model.project,
-                    json: pathJSON
-                });
-                this.model.addPath(wickPath);
-                wickPath.fontWeight = originalWickPath ? originalWickPath.fontWeight : 400;
-                wickPath.fontStyle = originalWickPath ? originalWickPath.fontStyle : 'normal';
-                wickPath.identifier = originalWickPath ? originalWickPath.identifier : null;
-                child.name = wickPath.uuid;
-            }
-        }); // Update clip transforms
+    this.objectsLayer.children
+      .filter((child) => {
+        return child.data.wickType !== "gui";
+      })
+      .forEach((child) => {
+        if (child instanceof paper.Group || child instanceof Wick.Clip) {
+          var wickClip = Wick.ObjectCache.getObjectByUUID(child.data.wickUUID);
+          var values = child.matrix.decompose();
+          wickClip.transformation = new Wick.Transformation({
+            x: child.position.x,
+            y: child.position.y,
+            scaleX: values.scaling.x,
+            scaleY: values.scaling.y,
+            rotation: values.rotation,
+            shear:
+              (Math.tan((values.skewing.x * Math.PI) / 180) * values.scaling.x) / values.scaling.y,
+            opacity: child.opacity
+          });
+          wickClip.pivot = [child.pivot.x, child.pivot.y];
+        }
+      });
 
-
-
-        this.objectsLayer.children.filter(child => {
-            return child.data.wickType !== 'gui';
-        }).forEach(child => {
-            if (child instanceof paper.Group || child instanceof Wick.Clip) {
-                var wickClip = Wick.ObjectCache.getObjectByUUID(child.data.wickUUID);
-                var values = child.matrix.decompose();
-                wickClip.transformation = new Wick.Transformation({
-                    x: child.position.x,
-                    y: child.position.y,
-                    scaleX: values.scaling.x,
-                    scaleY: values.scaling.y,
-                    rotation: values.rotation,
-                    shear: Math.tan(values.skewing.x * Math.PI/180) * values.scaling.x/values.scaling.y,
-                    opacity: child.opacity
-                });
-                wickClip.pivot = [child.pivot.x, child.pivot.y];
-            }
-        });
-
-        /*
+    /*
         var originalWickPath = child.data.wickUUID ? Wick.ObjectCache.getObjectByUUID(child.data.wickUUID) : null;
         var pathJSON = Wick.View.Path.exportJSON(child);
         var wickPath = new Wick.Path({json:pathJSON});
@@ -159,5 +164,5 @@ export default class Frame extends View {
         wickPath.isPlaceholder = originalWickPath ? originalWickPath.isPlaceholder : false;
         child.name = wickPath.uuid;
         */
-    }
-};
+  }
+}
