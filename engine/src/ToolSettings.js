@@ -17,7 +17,10 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-Wick.ToolSettings = class {
+import localforage from 'lib/localforage.min.js';
+import Wick from 'src/Wick';
+
+export default class ToolSettings {
     static get DEFAULT_SETTINGS () {
         return [{
             type: 'color',
@@ -274,7 +277,7 @@ Wick.ToolSettings = class {
      * Reset settings to the deafults.
      */
     resetAllSettings () {
-        Wick.ToolSettings.DEFAULT_SETTINGS.forEach(setting => {
+        ToolSettings.DEFAULT_SETTINGS.forEach(setting => {
             this.createSetting(setting);
         });
     }
@@ -283,7 +286,7 @@ Wick.ToolSettings = class {
      * Load settings from localstorage if they exist.
      */
     loadSettingsFromLocalstorage () {
-        Wick.ToolSettings.DEFAULT_SETTINGS.forEach(setting => {
+        ToolSettings.DEFAULT_SETTINGS.forEach(setting => {
             // Get stored tool setting if it exists.
             localforage.getItem(this.getStorageKey(name)).then( (value) => {
                 if (value) {
