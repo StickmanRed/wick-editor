@@ -1,5 +1,7 @@
 @use "Editor/_wickbrand.scss";
 
+$welcome-modal-padding: 28px;
+
 .Modal {
   width: 670px;
   height: 420px;
@@ -29,7 +31,6 @@
 .ModalImage {
   width: 100%;
 }
-$welcome-modal-padding: 28px;
 .Container {
   flex: 1;
   padding: $welcome-modal-padding;
@@ -37,7 +38,13 @@ $welcome-modal-padding: 28px;
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
+  justify-content: space-between;
+}
+.ContainerMobile {
+  composes: Container;
+  padding: 20px;
+  padding-top: 10px;
 }
 
 .Title {
@@ -45,7 +52,6 @@ $welcome-modal-padding: 28px;
   font-size: 22px;
   font-weight: bold;
   white-space: nowrap;
-  font-family: "Nunito";
 }
 
 .Version {
@@ -62,4 +68,28 @@ $welcome-modal-padding: 28px;
 .Message {
   color: wickbrand.$editor-modal-text-gray;
   font-size: 14px;
+}
+.ForumLink {
+  color: wickbrand.$editor-modal-text-gray;
+  font-size: 14px;
+}
+
+.Footer {
+  display: flex;
+  flex-direction: column;
+}
+.FooterAccept {
+  width: 65px;
+  height: 28px;
+  margin-left: auto;
+  margin-top: 12px;
+}
+
+.UpdatesList {
+  margin-bottom: 0px;
+  color: white;
+}
+.UpdatesListMobile {
+  composes: UpdatesList;
+  font-size: 12px;
 }

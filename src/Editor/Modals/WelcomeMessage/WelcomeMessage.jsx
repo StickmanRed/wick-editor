@@ -41,9 +41,9 @@ export default function WelcomeModal(props) {
     patreonSupporters = t1.concat(t2, t3, t4, t5)*/
 
   // Render updates as a list.
-  function renderUpdates(className) {
+  function renderUpdates(isMobile) {
     return (
-      <ul className={classNames("updates-list", className)}>
+      <ul className={isMobile ? styles.UpdatesListMobile : styles.UpdatesList}>
         {updates.map((update, i) => {
           return <li key={"update-" + i}>{update}</li>;
         })}
@@ -73,22 +73,19 @@ export default function WelcomeModal(props) {
             src={nightImageShort}
           />
         </div>
-        <div className="welcome-modal-mobile-content">
-          <div className={styles.Title}>A Wick Editor Fork</div>
-          <div className={styles.Version}>
-            <Link href={forumPost}>Version {props.editorVersion}</Link>
+        <Modal.Container className={styles.ContainerMobile}>
+          <div>
+            <div className={styles.Title}>A Wick Editor Fork</div>
+            <div className={styles.Version}>
+              <Link href={forumPost}>Version {props.editorVersion}</Link>
+            </div>
+            {renderUpdates(true)}
+            {/*renderPatreonSupporters()*/}
           </div>
-          {renderUpdates("small-modal")}
-          {/*renderPatreonSupporters()*/}
-        </div>
-        <div id="welcome-modal-mobile-accept">
-          <ActionButton
-            className="welcome-modal-button"
-            color="green"
-            action={props.toggle}
-            text="Try it"
-          />
-        </div>
+          <div className={styles.FooterAccept}>
+            <ActionButton color="green" action={props.toggle} text="Try it" />
+          </div>
+        </Modal.Container>
       </Modal.Base>
     );
   }
@@ -104,30 +101,27 @@ export default function WelcomeModal(props) {
           />
         </div>
         <Modal.Container className={styles.Container}>
-          <div className={styles.Title}>Welcome To Wick Editor!</div>
-          <div className={styles.Version}>
-            <Link href={forumPost}>StickmanRed's Fork</Link>
+          <div>
+            <div className={styles.Title}>Welcome To Wick Editor!</div>
+            <div className={styles.Version}>
+              <Link href={forumPost}>StickmanRed's Fork</Link>
+            </div>
+            <div className={styles.Subtitle}>This fork includes:</div>
+            <div className={styles.Message}>
+              {renderUpdates()}
+              {/*renderPatreonSupporters("desktop-modal")*/}
+            </div>
           </div>
-          <div className={styles.Subtitle}>This fork includes:</div>
-          <div className={styles.Message}>
-            {renderUpdates()}
-            {/*renderPatreonSupporters("desktop-modal")*/}
-          </div>
-          <div id="welcome-modal-forum-link">
-            Check out{" "}
-            <Link href="https://forum.wickeditor.com/t/candlestick-1-0-a-new-fork-of-wick-editor/23174">
-              Candlestick
-            </Link>
-            , a more actively maintained fork of Wick Editor!
-          </div>
-          <div id="welcome-modal-footer">
-            <div id="welcome-modal-accept">
-              <ActionButton
-                className="welcome-modal-button"
-                color="green"
-                action={props.toggle}
-                text="Try it"
-              />
+          <div className={styles.Footer}>
+            <div className={styles.ForumLink}>
+              Check out{" "}
+              <Link href="https://forum.wickeditor.com/t/candlestick-1-0-a-new-fork-of-wick-editor/23174">
+                Candlestick
+              </Link>
+              , a more actively maintained fork of Wick Editor!
+            </div>
+            <div className={styles.FooterAccept}>
+              <ActionButton color="green" action={props.toggle} text="Try it" />
             </div>
           </div>
         </Modal.Container>

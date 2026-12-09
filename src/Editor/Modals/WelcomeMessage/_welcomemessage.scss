@@ -19,45 +19,7 @@
 
 @use "Editor/_wickbrand.scss" as *;
 
-$welcome-modal-padding: 28px;
-
-#welcome-modal-title {
-  color: $editor-modal-text-white;
-  font-size: 22px;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-#welcome-modal-forum-link {
-  color: $editor-modal-text-gray;
-  font-size: 14px;
-  position: absolute;
-  left: $welcome-modal-padding;
-  bottom: calc(#{$welcome-modal-padding} + 40px);
-}
-
-#welcome-modal-footer {
-  width: calc(100% - calc(2 * #{$welcome-modal-padding}));
-  height: 28px;
-  display: flex;
-  flex-direction: row;
-  position: absolute;
-  bottom: $welcome-modal-padding;
-}
-
-#welcome-modal-accept {
-  width: 65px;
-  height: 100%;
-  margin-left: auto;
-}
-
 // Mobile Modal Specs
-
-.welcome-modal-mobile-content {
-  padding: 20px;
-  padding-top: 10px;
-  padding-bottom: 0px;
-}
 
 .supporter-list {
   color: white;
@@ -69,20 +31,4 @@ $welcome-modal-padding: 28px;
 
 .supporter-list-container.desktop-modal {
   margin-top: 20px;
-}
-
-.updates-list {
-  margin-bottom: 0px;
-  color: white;
-}
-
-.updates-list.small-modal li {
-  font-size: 12px !important;
-}
-
-#welcome-modal-mobile-accept {
-  position: absolute;
-  width: 65px;
-  bottom: 20px;
-  right: 20px;
 }
