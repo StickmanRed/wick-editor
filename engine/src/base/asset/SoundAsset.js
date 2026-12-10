@@ -18,7 +18,7 @@
  */
 
 import SCWF from "lib/soundcloud-waveform.js";
-import { Howl } from "lib/howler.js";
+import { Howl } from "howler";
 import FileAsset from "./FileAsset";
 
 export default class SoundAsset extends FileAsset {
