@@ -17,8 +17,6 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Clip from './View.Clip';
+import Clip from "./View.Clip";
 
-export default class Button extends Clip {
-    
-}
+export default class Button extends Clip {}

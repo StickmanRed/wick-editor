@@ -17,47 +17,47 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import GUIElement from './GUIElement';
+import Wick from "src/Wick";
+import GUIElement from "./GUIElement";
 
 export default class Breadcrumbs extends GUIElement {
-    /**
-     * Create a new GUIElement
-     */
-    constructor (model) {
-        super(model);
+  /**
+   * Create a new GUIElement
+   */
+  constructor(model) {
+    super(model);
 
-        this._buttons = {};
-    };
+    this._buttons = {};
+  }
 
-    /**
-     * Draw this GUIElement
-     */
-    draw () {
-        var ctx = this.ctx;
+  /**
+   * Draw this GUIElement
+   */
+  draw() {
+    var ctx = this.ctx;
 
-        // Background rectangle to cover rest of the GUI
-        ctx.fillStyle = Wick.GUIElement.BREADCRUMBS_BG_COLOR;
-        ctx.beginPath();
-        ctx.rect(0, 0, this.canvas.width, Wick.GUIElement.BREADCRUMBS_HEIGHT);
-        ctx.fill();
+    // Background rectangle to cover rest of the GUI
+    ctx.fillStyle = Wick.GUIElement.BREADCRUMBS_BG_COLOR;
+    ctx.beginPath();
+    ctx.rect(0, 0, this.canvas.width, Wick.GUIElement.BREADCRUMBS_HEIGHT);
+    ctx.fill();
 
-        // Generate buttons for each Clip in the lineage
-        var totalWidth = 0;
-        this.model.project.focus.lineage.reverse().forEach(clip => {
-            // Lazy generate buttons
-            var button = this._buttons[clip.uuid];
-            if(!button) {
-                button = new Wick.GUIElement.BreadcrumbsButton(clip);
-                this._buttons[clip.uuid] = button;
-            }
+    // Generate buttons for each Clip in the lineage
+    var totalWidth = 0;
+    this.model.project.focus.lineage.reverse().forEach((clip) => {
+      // Lazy generate buttons
+      var button = this._buttons[clip.uuid];
+      if (!button) {
+        button = new Wick.GUIElement.BreadcrumbsButton(clip);
+        this._buttons[clip.uuid] = button;
+      }
 
-            // Draw the button
-            ctx.save();
-            ctx.translate(totalWidth, 0);
-                button.draw();
-            ctx.restore();
-            totalWidth += button.buttonWidth;
-        });
-    };
-};
+      // Draw the button
+      ctx.save();
+      ctx.translate(totalWidth, 0);
+      button.draw();
+      ctx.restore();
+      totalWidth += button.buttonWidth;
+    });
+  }
+}

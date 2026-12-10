@@ -18,15 +18,15 @@
  */
 
 paper.Path.inject({
-    flatten: function() {
-        var offset = this.strokeWidth / 2;
+  flatten: function () {
+    var offset = this.strokeWidth / 2;
 
-        var outerPath = OffsetUtils.offsetPath(this,  offset, true);
-        var innerPath = OffsetUtils.offsetPath(this, -offset, true);
+    var outerPath = OffsetUtils.offsetPath(this, offset, true);
+    var innerPath = OffsetUtils.offsetPath(this, -offset, true);
 
-        var flatPath = OffsetUtils.joinOffsets(outerPath.clone(), innerPath.clone(), this, offset);
-        flatPath = flatPath.unite();
+    var flatPath = OffsetUtils.joinOffsets(outerPath.clone(), innerPath.clone(), this, offset);
+    flatPath = flatPath.unite();
 
-        return flatPath;
-    }
+    return flatPath;
+  }
 });

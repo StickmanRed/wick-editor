@@ -17,86 +17,80 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
-import Tool from './Tool';
+import paper from "lib/paper.js";
+import Tool from "./Tool";
 
 export default class FillBucket extends Tool {
-    /**
-     *
-     */
-    constructor() {
-        super();
+  /**
+   *
+   */
+  constructor() {
+    super();
 
-        this.name = 'fillbucket';
-    }
+    this.name = "fillbucket";
+  }
 
-    get doubleClickEnabled() {
-        return false;
-    }
+  get doubleClickEnabled() {
+    return false;
+  }
 
-    /**
-     *
-     * @type {string}
-     */
-    get cursor() {
-        return 'url(cursors/fillbucket.png) 32 32, auto';
-    }
+  /**
+   *
+   * @type {string}
+   */
+  get cursor() {
+    return "url(cursors/fillbucket.png) 32 32, auto";
+  }
 
-    get isDrawingTool() {
-        return true;
-    }
+  get isDrawingTool() {
+    return true;
+  }
 
-    onActivate(e) {
+  onActivate() {}
 
-    }
+  onDeactivate() {}
 
-    onDeactivate(e) {
+  onMouseDown(e) {
+    setTimeout(() => {
+      this.setCursor("wait");
+    }, 0);
 
-    }
+    setTimeout(() => {
+      this.paper.hole({
+        point: e.point,
+        bgColor: new paper.Color(this.project.backgroundColor.hex),
+        gapFillAmount: this.getSetting("gapFillAmount"),
+        layers: this.project.activeFrames
+          .filter((frame) => {
+            return !frame.parentLayer.hidden;
+          })
+          .map((frame) => {
+            return frame.view.objectsLayer;
+          }),
+        onFinish: (path) => {
+          this.setCursor("default");
+          if (path) {
+            path.fillColor = this.getSetting("fillColor").rgba;
+            path.name = null;
+            this.addPathToProject();
+            if (e.item) {
+              path.insertAbove(e.item);
+            } else {
+              this.paper.project.activeLayer.addChild(path);
+              this.paper.OrderingUtils.sendToBack([path]);
+            }
+            this.fireEvent({ eventName: "canvasModified", actionName: "fillbucket" });
+          }
+        },
+        onError: (message) => {
+          this.setCursor("default");
+          this.project.errorOccured(message);
+        }
+      });
+    }, 50);
+  }
 
-    onMouseDown(e) {
-        setTimeout(() => {
-            this.setCursor('wait');
-        }, 0);
+  onMouseDrag() {}
 
-        setTimeout(() => {
-            this.paper.hole({
-                point: e.point,
-                bgColor: new paper.Color(this.project.backgroundColor.hex),
-                gapFillAmount: this.getSetting('gapFillAmount'),
-                layers: this.project.activeFrames.filter(frame => {
-                    return !frame.parentLayer.hidden;
-                }).map(frame => {
-                    return frame.view.objectsLayer;
-                }),
-                onFinish: (path) => {
-                    this.setCursor('default');
-                    if (path) {
-                        path.fillColor = this.getSetting('fillColor').rgba;
-                        path.name = null;
-                        this.addPathToProject();
-                        if (e.item) {
-                            path.insertAbove(e.item);
-                        } else {
-                            this.paper.project.activeLayer.addChild(path);
-                            this.paper.OrderingUtils.sendToBack([path]);
-                        }
-                        this.fireEvent({eventName:'canvasModified', actionName:'fillbucket'});
-                    }
-                },
-                onError: (message) => {
-                    this.setCursor('default');
-                    this.project.errorOccured(message);
-                }
-            });
-        }, 50);
-    }
-
-    onMouseDrag(e) {
-
-    }
-
-    onMouseUp(e) {
-
-    }
+  onMouseUp() {}
 }
