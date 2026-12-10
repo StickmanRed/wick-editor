@@ -16,36 +16,29 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-
-import React, { Component } from "react";
+import classNames from "classnames";
 import ToolIcon from "Editor/Util/ToolIcon/ToolIcon";
 
-import "./_objectinfo.scss";
+import styles from "./_objectinfo.module.scss";
 
-import classNames from "classnames";
-
-class MakeAnimated extends Component {
-  renderRow(rowInfo, i) {
-    let text = rowInfo.text;
-    let icon = rowInfo.icon;
+export default function MakeAnimated({ className, title, rows }) {
+  function renderRow(rowInfo, i) {
+    const text = rowInfo.text;
+    const icon = rowInfo.icon;
     return (
-      <div key={i} className="object-info-row">
-        <div className="object-info-row-icon">
+      <div key={i} className={styles.Row}>
+        <div className={styles.RowIcon}>
           <ToolIcon name={icon} />
         </div>
-        <div className="object-info-row-text">{text}</div>
+        <div className={styles.RowText}>{text}</div>
       </div>
     );
   }
 
-  render() {
-    return (
-      <div className={classNames("object-info-container", this.props.className)}>
-        <div className="object-info-title">{this.props.title}</div>
-        {this.props.rows.map(this.renderRow)}
-      </div>
-    );
-  }
+  return (
+    <div className={classNames(styles.Container, className)}>
+      <div className={styles.Title}>{title}</div>
+      {rows.map(renderRow)}
+    </div>
+  );
 }
-
-export default MakeAnimated;

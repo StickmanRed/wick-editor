@@ -1,0 +1,44 @@
+.Modal {
+  width: 240px;
+}
+
+.Title {
+  font-size: 24px;
+  color: white;
+  margin-top: 16px;
+}
+.Body {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+}
+
+.InputLabel {
+  color: white;
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 0;
+}
+.Input {
+  height: 32px;
+  border-radius: 4px;
+  border: none;
+  width: 100%;
+}
+.DualInputRow {
+  display: flex;
+  gap: 10%;
+  justify-content: space-between;
+}
+
+.Footer {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+}
+.FooterButton {
+  width: 40%;
+  height: 35px;
+  margin: 8px;
+}

@@ -1,0 +1,95 @@
+@use "Editor/_wickbrand.scss";
+
+$welcome-modal-padding: 28px;
+
+.Modal {
+  width: 670px;
+  height: 420px;
+  max-width: 670px;
+  max-height: 420px;
+  display: flex;
+  flex-direction: row;
+  background-color: wickbrand.$editor-modal-dark;
+}
+.ModalMobile {
+  width: 80%;
+  height: 380px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  background-color: wickbrand.$editor-modal-dark;
+}
+
+.ModalImageContainer {
+  width: 50%;
+  max-width: 320px;
+}
+.ModalImageContainerMobile {
+  max-height: 30%;
+  overflow: hidden;
+}
+.ModalImage {
+  width: 100%;
+}
+.Container {
+  flex: 1;
+  padding: $welcome-modal-padding;
+  padding-top: 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+}
+.ContainerMobile {
+  composes: Container;
+  padding: 20px;
+  padding-top: 10px;
+}
+
+.Title {
+  color: wickbrand.$editor-modal-text-white;
+  font-size: 22px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.Version {
+  color: wickbrand.$editor-modal-text-gray;
+  font-size: 16px;
+  font-weight: 600; // Semi bold;
+}
+.Subtitle {
+  color: wickbrand.$editor-modal-text-white;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+.Message {
+  color: wickbrand.$editor-modal-text-gray;
+  font-size: 14px;
+}
+.ForumLink {
+  color: wickbrand.$editor-modal-text-gray;
+  font-size: 14px;
+}
+
+.Footer {
+  display: flex;
+  flex-direction: column;
+}
+.FooterAccept {
+  width: 65px;
+  height: 28px;
+  margin-left: auto;
+  margin-top: 12px;
+}
+
+.UpdatesList {
+  margin-bottom: 0px;
+  color: white;
+}
+.UpdatesListMobile {
+  composes: UpdatesList;
+  font-size: 12px;
+}

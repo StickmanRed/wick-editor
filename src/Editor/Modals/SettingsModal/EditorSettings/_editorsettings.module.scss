@@ -1,0 +1,60 @@
+@use "Editor/_wickbrand.scss";
+
+.Body {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.SettingsGroup {
+  margin-top: 8px;
+  display: flex;
+  flex-flow: column;
+  width: 100%;
+  color: white;
+}
+.SettingsGroupTitle {
+  font-size: 20px;
+  color: wickbrand.$editor-modal-text-gray;
+  margin-bottom: 0.5rem;
+}
+
+.SettingsRow {
+  color: white;
+  margin-top: 15px;
+}
+
+.ColorContainersRow {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  height: 30px;
+}
+.ColorContainer {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-direction: row;
+}
+.ForwardBackwardIcon {
+  height: 100%;
+}
+
+.SliderInputRow {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.Slider {
+  flex: 0 1 137px;
+  margin: 0;
+}
+.SliderInput {
+  flex: 0 1 40px;
+}
+
+.Checkbox {
+  min-width: 20px;
+  min-height: 20px;
+}

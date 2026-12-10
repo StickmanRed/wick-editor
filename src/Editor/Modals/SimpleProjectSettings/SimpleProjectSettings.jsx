@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import WickModal from "Editor/Modals/WickModal/WickModal";
 import WickInput from "Editor/Util/WickInput/WickInput";
-
-import "./_simpleprojectsettings.scss";
 import ActionButton from "../../Util/ActionButton/ActionButton";
+import Modal from "Editor/Theme/Modal/Modal";
+
+import styles from "./_simpleprojectsettings.module.scss";
 
 export default function SimpleProjectSettings(props) {
   const [newProjectName, setNewProjectName] = useState(props.project.name);
@@ -34,62 +34,38 @@ export default function SimpleProjectSettings(props) {
   }
 
   return (
-    <WickModal
-      open={props.open}
-      toggle={props.toggle}
-      className="simple-settings-modal-container"
-      overlayClassName="settings-modal-overlay"
-    >
-      <h2 className="simple-settings-modal-title">Project Settings</h2>
-      <div className="simple-settings-modal-body">
-        <div className="simple-settings-form-row">
-          <label htmlFor="name" className="simple-settings-input-label">
-            Name
-          </label>
-          <WickInput
-            className="simple-settings-input"
-            name="name"
+    <Modal.Base className={styles.Modal} open={props.open} toggle={props.toggle}>
+      <Modal.CloseButton toggle={props.toggle} />
+      <Modal.Container>
+        <h2 className={styles.Title}>Project Settings</h2>
+        <div className={styles.Body}>
+          <Input
+            label="Name"
+            inputId="name"
             type="text"
             value={newProjectName}
             onChange={setNewProjectName}
           />
-        </div>
-
-        <div className="simple-settings-form-row">
-          <label htmlFor="name" className="simple-settings-input-label">
-            Framerate (FPS)
-          </label>
-          <WickInput
-            className="simple-settings-input"
-            name="framerate"
+          <Input
+            label="Framerate (FPS)"
+            inputId="framerate"
             type="numeric"
             value={newProjectFrameRate}
             onChange={setNewProjectFrameRate}
           />
-        </div>
-
-        <div className="simple-settings-dual-form-row">
-          <div className="simple-settings-dual-input">
-            <label htmlFor="width" className="simple-settings-input-label">
-              Width
-            </label>
-            <WickInput
-              className="simple-settings-input"
-              name="width"
+          <div className={styles.DualInputRow}>
+            <Input
+              label="Width"
+              inputId="width"
               type="numeric"
               value={newWidth}
               min={1}
               max={5000}
               onChange={setNewWidth}
             />
-          </div>
-          <div className="simple-settings-dual-input">
-            <label htmlFor="height" className="simple-settings-input-label">
-              Height
-            </label>
-            <WickInput
-              className="simple-settings-input"
-              name="height"
+            <Input
+              label="Height"
+              inputId="height"
               type="numeric"
               value={newHeight}
               min={1}
@@ -98,21 +74,32 @@ export default function SimpleProjectSettings(props) {
             />
           </div>
         </div>
-      </div>
-      <div className="simple-settings-modal-footer">
-        <ActionButton
-          className="simple-settings-action-button"
-          text="Cancel"
-          color="gray"
-          action={resetProjectDetails}
-        />
-        <ActionButton
-          className="simple-settings-action-button"
-          text="Apply"
-          color="green"
-          action={updateProjectSettings}
-        />
-      </div>
-    </WickModal>
+        <div className={styles.Footer}>
+          <ActionButton
+            className={styles.FooterButton}
+            text="Cancel"
+            color="gray"
+            action={resetProjectDetails}
+          />
+          <ActionButton
+            className={styles.FooterButton}
+            text="Apply"
+            color="green"
+            action={updateProjectSettings}
+          />
+        </div>
+      </Modal.Container>
+    </Modal.Base>
+  );
+}
+
+function Input({ label, inputId, ...inputProps }) {
+  return (
+    <div>
+      <label htmlFor={inputId} className={styles.InputLabel}>
+        {label}
+      </label>
+      <WickInput className={styles.Input} id={inputId} name={inputId} {...inputProps} />
+    </div>
   );
 }

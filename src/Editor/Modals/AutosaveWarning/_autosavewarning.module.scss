@@ -1,0 +1,33 @@
+@use "Editor/_wickbrand.scss";
+
+.Container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.Icon {
+  width: 60px;
+  height: 60px;
+}
+.Title {
+  font-size: 18px;
+  color: wickbrand.$editor-modal-text-gray;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 0px;
+}
+
+.Footer {
+  width: 100%;
+  height: 40px;
+  margin: 10px 5px;
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+}
+.FooterButton {
+  width: 90px;
+  height: 100%;
+}

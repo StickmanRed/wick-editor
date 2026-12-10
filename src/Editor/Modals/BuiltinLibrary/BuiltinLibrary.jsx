@@ -16,10 +16,7 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-
-import React, { Component } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import WickModal from "Editor/Modals/WickModal/WickModal";
+import Modal from "Editor/Theme/Modal/Modal";
 import TabbedInterface from "Editor/Util/TabbedInterface/TabbedInterface";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
 import AudioPlayer from "Editor/Util/AudioPlayer/AudioPlayer";
@@ -27,45 +24,14 @@ import AudioPlayer from "Editor/Util/AudioPlayer/AudioPlayer";
 import wickobjects from "./wickobjects.js";
 import sounds from "./sounds.js";
 
-import "./_builtinlibrary.scss";
+import styles from "./_builtinlibrary.module.scss";
 
-class BuiltinLibrary extends Component {
-  constructor(props) {
-    super(props);
+const ROOT_ASSET_PATH = import.meta.env.BASE_URL + "builtinlibrary/";
 
-    this.toPlay = null;
-  }
-
-  static get ROOT_ASSET_PATH() {
-    return import.meta.env.BASE_URL + "builtinlibrary/";
-  }
-
-  render() {
-    return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        className="modal-body welcome-modal-body"
-        overlayClassName="modal-overlay welcome-modal-overlay"
-      >
-        <div className="builtin-library">
-          <div className="builtin-library-modal-title">Builtin Library (Beta)</div>
-          <TabbedInterface tabNames={["Clips", "Sounds"]}>
-            <div className="builtin-library-asset-grid">
-              {wickobjects.assets.map(this.renderBuiltinAsset)}
-            </div>
-            <div className="builtin-library-asset-grid">
-              {sounds.assets.map(this.renderSoundAsset)}
-            </div>
-          </TabbedInterface>
-        </div>
-      </WickModal>
-    );
-  }
-
-  //Fetch file, add to builtinPreviews
-  importForPreview = (asset, callback) => {
-    var path = BuiltinLibrary.ROOT_ASSET_PATH + asset.file;
+export default function BuiltinLibrary(props) {
+  // Fetch file, add to builtinPreviews
+  const importForPreview = (asset, callback) => {
+    var path = ROOT_ASSET_PATH + asset.file;
 
     fetch(path)
       .then((response) => response.blob())
@@ -73,7 +39,7 @@ class BuiltinLibrary extends Component {
         blob.lastModifiedDate = new Date();
         blob.name = asset.file.split("/").pop();
 
-        this.props.addFileToBuiltinPreviews(asset.file, blob);
+        props.addFileToBuiltinPreviews(asset.file, blob);
 
         callback && callback(blob);
       })
@@ -85,88 +51,91 @@ class BuiltinLibrary extends Component {
       });
   };
 
-  //Fetch file to builtinPreviews if necessary, then load into Asset Library
-  createWickAsset = (asset) => {
-    if (!this.props.builtinPreviews[asset.file]) {
-      this.importForPreview(asset, (blob) => {
-        this.props.importFileAsAsset(blob);
+  // Fetch file to builtinPreviews if necessary, then load into Asset Library
+  const createWickAsset = (asset) => {
+    if (!props.builtinPreviews[asset.file]) {
+      importForPreview(asset, (blob) => {
+        props.importFileAsAsset(blob);
       });
     } else {
-      this.props.importFileAsAsset(this.props.builtinPreviews[asset.file].blob);
+      props.importFileAsAsset(props.builtinPreviews[asset.file].blob);
     }
   };
 
-  renderBuiltinAsset = (asset) => {
-    return (
-      <div key={asset.file} className="builtin-library-asset">
-        <div className="builtin-library-asset-name">{asset.name}</div>
-
-        <div className="builtin-library-asset-icon-container">
-          <img
-            alt="Builtin Asset Icon"
-            src={BuiltinLibrary.ROOT_ASSET_PATH + asset.icon}
-            className="builtin-library-asset-icon"
-          />
-        </div>
-
-        {this.props.isAssetInLibrary(asset.file.split("/").pop()) ? (
-          <ActionButton
-            className="add-as-asset-button"
-            action={() => {}}
-            text="Already Added"
-            color="gray"
-          />
-        ) : (
-          <ActionButton
-            className="add-as-asset-button"
-            action={() => {
-              this.createWickAsset(asset);
-            }}
-            text="Add as Asset"
-          />
-        )}
-      </div>
-    );
-  };
-
-  renderSoundAsset = (asset) => {
-    let src = undefined;
-
-    if (this.props.builtinPreviews[asset.file]) {
-      src = this.props.builtinPreviews[asset.file].src;
-    }
-
-    return (
-      <div key={asset.file} className="builtin-library-asset">
-        <div className="builtin-library-asset-name">{asset.name}</div>
-
-        <div className="audio-preview">
-          <AudioPlayer
-            key={asset.file}
-            src={src}
-            loadSrc={() => this.importForPreview(asset, () => {})}
-          />
-        </div>
-
-        {this.props.isAssetInLibrary(asset.file.split("/").pop()) ? (
-          <ActionButton
-            className="add-as-asset-button"
-            action={() => {}}
-            text="Already Added"
-            color="gray"
-          />
-        ) : (
-          <ActionButton
-            className="add-as-asset-button"
-            action={() => {
-              this.createWickAsset(asset);
-            }}
-            text="Add as Asset"
-          />
-        )}
-      </div>
-    );
-  };
+  return (
+    <Modal.Base className={styles.Modal} open={props.open} toggle={props.toggle}>
+      <Modal.CloseButton toggle={props.toggle} />
+      <Modal.Container>
+        <div className={styles.Title}>Builtin Library (Beta)</div>
+        <TabbedInterface tabNames={["Clips", "Sounds"]}>
+          <div className={styles.AssetGrid}>
+            {wickobjects.assets.map((asset) => (
+              <ImagePreviewAsset
+                key={asset.file}
+                asset={asset}
+                isInLibrary={props.isAssetInLibrary(asset.file.split("/").pop())}
+                addToLibrary={() => createWickAsset(asset)}
+              />
+            ))}
+          </div>
+          <div className={styles.AssetGrid}>
+            {sounds.assets.map((asset) => (
+              <SoundAsset
+                key={asset.file}
+                asset={asset}
+                isInLibrary={props.isAssetInLibrary(asset.file.split("/").pop())}
+                addToLibrary={() => createWickAsset(asset)}
+                builtinPreviews={props.builtinPreviews}
+                importForPreview={() => importForPreview(asset, () => {})}
+              />
+            ))}
+          </div>
+        </TabbedInterface>
+      </Modal.Container>
+    </Modal.Base>
+  );
 }
 
-export default BuiltinLibrary;
+function ImagePreviewAsset({ asset, isInLibrary, addToLibrary }) {
+  return (
+    <BuiltinAsset assetName={asset.name} isInLibrary={isInLibrary} addToLibrary={addToLibrary}>
+      <div className={styles.AssetIconContainer}>
+        <img
+          className={styles.AssetIcon}
+          src={ROOT_ASSET_PATH + asset.icon}
+          alt="Builtin Asset Icon"
+        />
+      </div>
+    </BuiltinAsset>
+  );
+}
+
+function SoundAsset({ asset, isInLibrary, addToLibrary, builtinPreviews, importForPreview }) {
+  let src = undefined;
+  if (builtinPreviews[asset.file]) {
+    src = builtinPreviews[asset.file].src;
+  }
+
+  return (
+    <BuiltinAsset assetName={asset.name} isInLibrary={isInLibrary} addToLibrary={addToLibrary}>
+      <div className={styles.AudioPreview}>
+        <AudioPlayer src={src} loadSrc={importForPreview} />
+      </div>
+    </BuiltinAsset>
+  );
+}
+
+function BuiltinAsset({ children, assetName, isInLibrary, addToLibrary }) {
+  return (
+    <div className={styles.Asset}>
+      <div className={styles.AssetName}>{assetName}</div>
+      {children}
+      <ActionButton
+        className={styles.AddAssetButton}
+        action={isInLibrary ? () => {} : addToLibrary}
+        text={isInLibrary ? "Already Added" : "Add as Asset"}
+        color={isInLibrary ? "gray" : undefined}
+      />
+    </div>
+  );
+}
