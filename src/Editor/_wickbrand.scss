@@ -234,6 +234,9 @@ a:hover {
   font-family: 'Nunito Sans';
   box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
 }
+.modal-body:not(.welcome-modal-body) {
+  padding: 1rem;
+}
 
 .modal-overlay {
   position: fixed;
