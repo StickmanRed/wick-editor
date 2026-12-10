@@ -17,29 +17,29 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React from 'react';
+import React from "react";
 
 class ErrorBoundary extends React.Component {
   state = {
     hasError: false
-  }
+  };
 
   static defaultProps = {
     fallback: () => null
-  }
+  };
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true }
+  static getDerivedStateFromError(_error) {
+    return { hasError: true };
   }
 
   componentDidCatch(error, errorInfo) {
-    if(this.props.processError) {
-      this.props.processError(error, errorInfo)
+    if (this.props.processError) {
+      this.props.processError(error, errorInfo);
     }
   }
 
   render() {
-    if(this.state.hasError) {
+    if (this.state.hasError) {
       console.log("error234", this.state.hasError);
       const ErrorComponent = this.props.fallback;
 

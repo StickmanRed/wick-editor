@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
- @use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 .editor-settings-modal-body {
   width: 100%;
@@ -39,7 +39,7 @@
 .editor-settings-row {
   height: 40px;
   color: white;
-  margin-top: 15px; 
+  margin-top: 15px;
 }
 
 .editor-settings-color-containers-row {

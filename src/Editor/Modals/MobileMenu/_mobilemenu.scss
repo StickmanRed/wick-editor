@@ -17,59 +17,59 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
- @use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 .mobile-menu-close {
-    position: absolute;
-    right: 15px;
-    top: 15px;
-    min-width: 30px;
-    min-height: 30px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  min-width: 30px;
+  min-height: 30px;
 }
 
 .mobile-menu-close-icon {
-    width: 30px;
+  width: 30px;
 }
 
 .no-bg {
-    background: none;
+  background: none;
 }
 
 .mobile-menu-icon {
-    width: 60px;
-    height: 60px;
-    fill: white;
+  width: 60px;
+  height: 60px;
+  fill: white;
 }
 
 .mobile-menu-options-container {
-    display: flex;
-    flex-direction: column;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  height: 100%;
 }
 
 .mobile-menu-mobile-body {
-    height: 100%;
+  height: 100%;
 }
 
 .mobile-menu-option-text {
-    font-family: "Nunito";
-    color: white;
-    font-size: 40px;
-    text-align: left;
-    position: relative;
-    left: 10%;
-    width: 70%;
-    height: 60%;
+  font-family: "Nunito";
+  color: white;
+  font-size: 40px;
+  text-align: left;
+  position: relative;
+  left: 10%;
+  width: 70%;
+  height: 60%;
 }
 
 .mobile-menu-option {
-    max-height: 20% !important;
+  max-height: 20% !important;
 }
 
 .mobile-menu-button {
-    display: flex;
-    justify-content: flex-start;
-    padding-left: 16px;
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 16px;
 }

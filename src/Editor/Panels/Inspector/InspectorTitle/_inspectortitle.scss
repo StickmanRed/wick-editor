@@ -17,8 +17,8 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-@use '../_inspector.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
+@use "../_inspector.scss" as *;
 
 .inspector-title {
   height: $inspector-title-height;
@@ -37,7 +37,7 @@
 .inspector-title-name {
   font-size: 22px;
   color: $editor-primary-property-text;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   display: inline-block;
 }
 

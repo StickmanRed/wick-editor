@@ -17,95 +17,95 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
- @use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
- $color-picker-padding: 10px;
- $color-picker-block-margin: 5px;
- $color-picker-pointer-radius: 8px;
+$color-picker-padding: 10px;
+$color-picker-block-margin: 5px;
+$color-picker-pointer-radius: 8px;
 
 #btn-color-picker-dropper {
-    width: 25px;
-    height: 25px;
-    margin: auto;
+  width: 25px;
+  height: 25px;
+  margin: auto;
 }
 
 .wick-color-picker-control-body {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: stretch;
-    width: 100%;
-    margin-top: $color-picker-block-margin;
-    gap: $color-picker-block-margin;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  margin-top: $color-picker-block-margin;
+  gap: $color-picker-block-margin;
 }
 
 #wick-color-picker-bar-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: stretch;
-    flex-grow: 1;
-    gap: $color-picker-block-margin;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-grow: 1;
+  gap: $color-picker-block-margin;
 }
 
 .wick-color-picker-fields {
-    display: flex;
-    flex-direction: row;
-    margin-top: $color-picker-block-margin;
-    gap: $color-picker-block-margin;
+  display: flex;
+  flex-direction: row;
+  margin-top: $color-picker-block-margin;
+  gap: $color-picker-block-margin;
 }
 
 .wick-color-picker-color-block-container {
-    position: relative;
-    width: 25px;
-    height: 25px;
-    background-color: white;
-    border-radius: 2px;
-    margin: auto;
+  position: relative;
+  width: 25px;
+  height: 25px;
+  background-color: white;
+  border-radius: 2px;
+  margin: auto;
 }
 
 .wick-color-picker-swatches-container {
-    height: fit-content;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    padding: $color-picker-block-margin 0;
+  height: fit-content;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: $color-picker-block-margin 0;
 }
 
 .wick-color-picker-small-swatch {
-    width: 16px;
-    min-width: 16px;
-    height: 16px;
-    border-radius: 4px;
-    overflow: hidden;
-    border: 1px solid #222;
-    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==");
-    background-size: 15px 15px;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #222;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==");
+  background-size: 15px 15px;
 }
 // Swatchbook styling
 .column-swatch {
-    width: 30px;
-    height: 20px;
+  width: 30px;
+  height: 20px;
 }
 .column-swatch:first-child {
-    margin-bottom: 2px;
+  margin-bottom: 2px;
 }
 .wick-swatch-picker-column {
-    display: flex;
-    flex-direction: column;
-    border-radius: 2px;
-    overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 2px;
+  overflow: hidden;
 }
 .wick-swatch-picker-book {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin: $color-picker-block-margin 0;
-    gap: 8px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: $color-picker-block-margin 0;
+  gap: 8px;
 }
 
 .wick-swatch-color-picker-body {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }

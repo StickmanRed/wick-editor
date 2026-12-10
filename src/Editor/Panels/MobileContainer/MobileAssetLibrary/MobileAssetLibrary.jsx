@@ -17,56 +17,56 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { Component } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-import Asset from './Asset/Asset';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
-import WickInput from 'Editor/Util/WickInput/WickInput';
-import ToolIcon from 'Editor/Util/ToolIcon/ToolIcon';
+import Asset from "./Asset/Asset";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
+import WickInput from "Editor/Util/WickInput/WickInput";
+import ToolIcon from "Editor/Util/ToolIcon/ToolIcon";
 
-import './_mobileassetlibrary.scss';
+import "./_mobileassetlibrary.scss";
 
 class MobileAssetLibrary extends Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      filterText: '',
-    }
+      filterText: ""
+    };
   }
 
-  openFileDialog = (uuid) => {
+  openFileDialog = (_uuid) => {
     this.props.openImportAssetFileDialog();
-  }
+  };
 
   openBuiltinAssetLibrary = () => {
-    this.props.openModal('BuiltinLibrary');
-  }
+    this.props.openModal("BuiltinLibrary");
+  };
 
   updateFilter = (text) => {
     this.setState({
-      filterText: text,
+      filterText: text
     });
-  }
+  };
 
   filterArray = (array) => {
     let filterText = this.state.filterText.toLowerCase();
-    return array.filter( item => {
-        return !item.isGifImage && item.name.toLowerCase().includes(filterText);
+    return array.filter((item) => {
+      return !item.isGifImage && item.name.toLowerCase().includes(filterText);
     });
-  }
+  };
 
   makeNode = (assetObject, i) => {
     return (
       <Asset
-       key={i}
-       asset={assetObject}
-       isSelected={this.props.isObjectSelected(assetObject)}
-       onClick={() => {
-         this.props.clearSelection();
-         this.props.selectObjects([assetObject]);
-      }}
+        key={i}
+        asset={assetObject}
+        isSelected={this.props.isObjectSelected(assetObject)}
+        onClick={() => {
+          this.props.clearSelection();
+          this.props.selectObjects([assetObject]);
+        }}
         createAssets={this.props.createAssets}
         importProjectAsWickFile={this.props.importProjectAsWickFile}
         createImageFromAsset={this.props.createImageFromAsset}
@@ -76,8 +76,8 @@ class MobileAssetLibrary extends Component {
         selectObjects={this.props.selectObjects}
         addSoundToActiveFrame={this.props.addSoundToActiveFrame}
       />
-    )
-  }
+    );
+  };
 
   /**
    * Sorts an array of assets by their names.
@@ -88,26 +88,27 @@ class MobileAssetLibrary extends Component {
     let copiedAssets = [].concat(assets);
 
     // Perform alphabetic sort.
-    copiedAssets.sort( (a,b) => a.name.localeCompare(b.name) );
+    copiedAssets.sort((a, b) => a.name.localeCompare(b.name));
     return copiedAssets;
-  }
+  };
 
   renderLeftSection = () => {
     return (
       <div className="mobile-asset-library-left-container">
         <div className="mobile-asset-library-filter">
-            <div className="mobile-asset-library-filter-icon">
-              <ToolIcon name="search" />
-            </div>
-            <WickInput
-              id="mobile-asset-library-filter-input"
-              aria-label="filter"
-              placeholder="filter..."
-              type="text"
-              onChange={this.updateFilter}
-              value={this.state.filterText}/>
+          <div className="mobile-asset-library-filter-icon">
+            <ToolIcon name="search" />
           </div>
-          <div className="mobile-btn-asset-builtin">
+          <WickInput
+            id="mobile-asset-library-filter-input"
+            aria-label="filter"
+            placeholder="filter..."
+            type="text"
+            onChange={this.updateFilter}
+            value={this.state.filterText}
+          />
+        </div>
+        <div className="mobile-btn-asset-builtin">
           <ActionButton
             containerClassName="mobile-asset-library-action-button-container"
             textContainerClassName="mobile-asset-library-action-button-text-container"
@@ -117,7 +118,8 @@ class MobileAssetLibrary extends Component {
             icon="add-dark"
             iconClassName="mobile-asset-library-icon"
             text="Add Builtin"
-            tooltip="Add Builtin" />
+            tooltip="Add Builtin"
+          />
         </div>
         <div className="mobile-btn-asset-upload">
           <ActionButton
@@ -127,16 +129,17 @@ class MobileAssetLibrary extends Component {
             icon="upload-dark"
             iconClassName="mobile-asset-library-icon"
             text="Upload"
-            tooltip="Upload" />
+            tooltip="Upload"
+          />
         </div>
       </div>
-    )
-  }
+    );
+  };
 
   render() {
     let filteredAssets = this.filterArray(this.props.assets);
     let sortedFilteredAssets = this.sortAssets(filteredAssets);
-    return(
+    return (
       <div className="docked-pane mobile-asset-library" aria-label="Asset Library">
         {this.renderLeftSection()}
         <div className="mobile-asset-library-right-container">
@@ -145,8 +148,8 @@ class MobileAssetLibrary extends Component {
           </div>
         </div>
       </div>
-    )
+    );
   }
 }
 
-export default MobileAssetLibrary
+export default MobileAssetLibrary;

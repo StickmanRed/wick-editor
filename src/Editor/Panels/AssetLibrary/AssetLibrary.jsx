@@ -17,56 +17,56 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { Component } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-import Asset from './Asset/Asset';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
-import WickInput from 'Editor/Util/WickInput/WickInput';
-import ToolIcon from 'Editor/Util/ToolIcon/ToolIcon';
+import Asset from "./Asset/Asset";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
+import WickInput from "Editor/Util/WickInput/WickInput";
+import ToolIcon from "Editor/Util/ToolIcon/ToolIcon";
 
-import './_assetlibrary.scss';
+import "./_assetlibrary.scss";
 
 class AssetLibrary extends Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      filterText: '',
-    }
+      filterText: ""
+    };
   }
 
-  openFileDialog = (uuid) => {
+  openFileDialog = (_uuid) => {
     this.props.openImportAssetFileDialog();
-  }
+  };
 
   openBuiltinAssetLibrary = () => {
-    this.props.openModal('BuiltinLibrary');
-  }
+    this.props.openModal("BuiltinLibrary");
+  };
 
   updateFilter = (text) => {
     this.setState({
-      filterText: text,
+      filterText: text
     });
-  }
+  };
 
   filterArray = (array) => {
     let filterText = this.state.filterText.toLowerCase();
-    return array.filter( item => {
-        return !item.isGifImage && item.name.toLowerCase().includes(filterText);
+    return array.filter((item) => {
+      return !item.isGifImage && item.name.toLowerCase().includes(filterText);
     });
-  }
+  };
 
   makeNode = (assetObject, i) => {
     return (
       <Asset
-       key={i}
-       asset={assetObject}
-       isSelected={this.props.isObjectSelected(assetObject)}
-       onClick={() => {
-         this.props.clearSelection();
-         this.props.selectObjects([assetObject]);
-      }}
+        key={i}
+        asset={assetObject}
+        isSelected={this.props.isObjectSelected(assetObject)}
+        onClick={() => {
+          this.props.clearSelection();
+          this.props.selectObjects([assetObject]);
+        }}
         createAssets={this.props.createAssets}
         importProjectAsWickFile={this.props.importProjectAsWickFile}
         createImageFromAsset={this.props.createImageFromAsset}
@@ -76,8 +76,8 @@ class AssetLibrary extends Component {
         selectObjects={this.props.selectObjects}
         addSoundToActiveFrame={this.props.addSoundToActiveFrame}
       />
-    )
-  }
+    );
+  };
 
   /**
    * Sorts an array of assets by their names.
@@ -88,23 +88,22 @@ class AssetLibrary extends Component {
     let copiedAssets = [].concat(assets);
 
     // Perform alphabetic sort.
-    copiedAssets.sort( (a,b) => a.name.localeCompare(b.name) );
+    copiedAssets.sort((a, b) => a.name.localeCompare(b.name));
     return copiedAssets;
-  }
+  };
 
   renderTitle = () => {
     return (
       <div className="asset-library-title-container">
-        <div className="asset-library-title-text">
-          Asset Library
-        </div>
+        <div className="asset-library-title-text">Asset Library</div>
         <div className="btn-asset-upload">
           <ActionButton
             color="upload"
             action={this.openBuiltinAssetLibrary}
             id="button-asset-builtin"
             icon="add"
-            tooltip="Add Builtin Asset" />
+            tooltip="Add Builtin Asset"
+          />
         </div>
         <div className="btn-asset-builtin">
           <ActionButton
@@ -112,16 +111,17 @@ class AssetLibrary extends Component {
             action={this.openFileDialog}
             id="button-asset-upload"
             icon="upload"
-            tooltip="Upload Assets" />
+            tooltip="Upload Assets"
+          />
         </div>
       </div>
-    )
-  }
+    );
+  };
 
   render() {
     let filteredAssets = this.filterArray(this.props.assets);
     let sortedFilteredAssets = this.sortAssets(filteredAssets);
-    return(
+    return (
       <div className="docked-pane asset-library" aria-label="Asset Library">
         {this.renderTitle()}
         <div className="asset-library-body">
@@ -135,15 +135,16 @@ class AssetLibrary extends Component {
               placeholder="filter..."
               type="text"
               onChange={this.updateFilter}
-              value={this.state.filterText}/>
+              value={this.state.filterText}
+            />
           </div>
           <div className="asset-library-asset-container">
             {sortedFilteredAssets.map(this.makeNode)}
           </div>
         </div>
       </div>
-    )
+    );
   }
 }
 
-export default AssetLibrary
+export default AssetLibrary;

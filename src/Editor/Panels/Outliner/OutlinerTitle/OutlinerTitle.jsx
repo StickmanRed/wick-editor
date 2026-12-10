@@ -17,19 +17,18 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_outlinertitle.scss';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { Component } from "react";
+import "./_outlinertitle.scss";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 class OutlinerTitle extends Component {
-
   render() {
-    return(
+    return (
       <div className="outliner-title">
         <div className="outliner-title-name">Outliner</div>
       </div>
-    )
+    );
   }
 }
 
-export default OutlinerTitle
+export default OutlinerTitle;

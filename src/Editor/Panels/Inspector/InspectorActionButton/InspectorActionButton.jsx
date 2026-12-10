@@ -17,31 +17,31 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_inspectoractionbutton.scss';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
+import React, { Component } from "react";
+import "./_inspectoractionbutton.scss";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
 
 class InspectorActionButton extends Component {
   render() {
     let action = this.props.action;
 
-    if (action === undefined) return (<div />)
+    if (action === undefined) return <div />;
 
-    let btnID = action.id === undefined ? 'tooltip-nyi' : action.id;
+    let btnID = action.id === undefined ? "tooltip-nyi" : action.id;
     let actionColor = action.color ? action.color : "inspector";
 
-    return(
+    return (
       <div className="inspector-button">
         <ActionButton
           color={actionColor}
           icon={action.icon}
           id={"inspector-button-" + btnID}
           action={action.action}
-          text={action.tooltip}/>
+          text={action.tooltip}
+        />
       </div>
-
-    )
+    );
   }
 }
 
-export default InspectorActionButton
+export default InspectorActionButton;

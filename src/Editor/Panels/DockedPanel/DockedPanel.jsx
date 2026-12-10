@@ -17,19 +17,19 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { PureComponent } from 'react';
-import './_dockedpanel.scss';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { PureComponent } from "react";
+import "./_dockedpanel.scss";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 class DockedPanel extends PureComponent {
   render() {
-    return(
+    return (
       <div className="docked-panel">
         {this.props.showOverlay && <div className="docked-panel-overlay" />}
         {this.props.children}
       </div>
-    )
+    );
   }
 }
 
-export default DockedPanel
+export default DockedPanel;

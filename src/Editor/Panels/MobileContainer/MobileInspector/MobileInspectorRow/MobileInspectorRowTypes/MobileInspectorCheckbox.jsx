@@ -17,33 +17,31 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import MobileInspectorInput from '../MobileInspectorInput/MobileInspectorInput';
+import MobileInspectorInput from "../MobileInspectorInput/MobileInspectorInput";
 
-import '../_mobileinspectorrow.scss';
+import "../_mobileinspectorrow.scss";
 
 class InspectorCheckbox extends Component {
   render() {
-    let idLabel = this.props.tooltip.replace(/\s+/g, '-').toLowerCase();
-    return(
+    let idLabel = this.props.tooltip.replace(/\s+/g, "-").toLowerCase();
+    return (
       <div className="mobile-inspector-row">
-        {/* Identifier */} 
+        {/* Identifier */}
         <label htmlFor={idLabel + "-input-mobile"} className="mobile-inspector-row-identifier">
           {this.props.tooltip}
         </label>
 
         {/* Checkbox */}
         <div className="mobile-inspector-small-input-container">
-          <MobileInspectorInput 
-            inputProps={{id: idLabel + "-input-mobile"}}
-            input={
-              {
-                type: "checkbox",
-                checked: this.props.checked,
-                onChange: this.props.onChange
-              }
-            }
+          <MobileInspectorInput
+            inputProps={{ id: idLabel + "-input-mobile" }}
+            input={{
+              type: "checkbox",
+              checked: this.props.checked,
+              onChange: this.props.onChange
+            }}
           />
         </div>
       </div>
@@ -51,4 +49,4 @@ class InspectorCheckbox extends Component {
   }
 }
 
-export default InspectorCheckbox
+export default InspectorCheckbox;

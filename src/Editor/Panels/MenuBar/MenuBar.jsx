@@ -17,105 +17,102 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_menubar.scss';
-import MenuBarButton from './MenuBarButton/MenuBarButton';
-import MenuBarIconButton from './MenuBarIconButton/MenuBarIconButton';
-import MenuBarSupportButton from './MenuBarSupportButton/MenuBarSupportButton';
+import React, { Component } from "react";
+import "./_menubar.scss";
+import MenuBarButton from "./MenuBarButton/MenuBarButton";
+import MenuBarIconButton from "./MenuBarIconButton/MenuBarIconButton";
+import MenuBarSupportButton from "./MenuBarSupportButton/MenuBarSupportButton";
 
 class MenuBar extends Component {
-
   renderDesktop = () => {
-    return(
+    return (
       <div className="docked-pane menu-bar" aria-label="Menu Bar">
         <div className="menu-bar-info-container">
           <MenuBarIconButton
             id="tool-information-button"
             tooltip="Editor Information"
-            action={() => this.props.openModal('EditorInfo')}
+            action={() => this.props.openModal("EditorInfo")}
             icon="mascotmark"
-            />
+          />
 
           <MenuBarSupportButton
             icon="redheart"
             text="support us"
             id="support-us-button"
-            action={() => this.props.openModal('SupportUs')}
-            />
-          </div>
+            action={() => this.props.openModal("SupportUs")}
+          />
+        </div>
 
-        <div className="menu-bar-project-name" role="button" onClick={() => this.props.openModal("SimpleProjectSettings")}>
+        <div
+          className="menu-bar-project-name"
+          role="button"
+          onClick={() => this.props.openModal("SimpleProjectSettings")}
+        >
           {this.props.projectName}
         </div>
 
         <div className="menu-bar-actions-container">
+          <MenuBarButton text="new" action={this.props.openNewProjectConfirmation} />
 
-          <MenuBarButton
-            text="new"
-            action={this.props.openNewProjectConfirmation}
-          />
-
-          <MenuBarButton
-            text="open"
-            action={this.props.openProjectFileDialog}
-          />
+          <MenuBarButton text="open" action={this.props.openProjectFileDialog} />
 
           <MenuBarButton
             text="export"
-            action={() => {this.props.exporting ? this.props.openExportMedia() : this.props.openExportOptions()}}
+            action={() => {
+              this.props.exporting ? this.props.openExportMedia() : this.props.openExportOptions();
+            }}
           />
 
-          <MenuBarButton
-            text="save"
-            action={this.props.exportProjectAsWickFile}
-            color='save'
-          />
-          
+          <MenuBarButton text="save" action={this.props.exportProjectAsWickFile} color="save" />
+
           <MenuBarIconButton
             icon="gear"
-            action={() => this.props.openModal('SettingsModal')}
+            action={() => this.props.openModal("SettingsModal")}
             tooltip="Editor Settings"
             tooltipPlace="left"
-            id="editor-settings-button" />
-        </div>
-      </div>
-    )
-  }
-  
-  renderMobile = () => {
-    return (
-      <div className="docked-pane menu-bar">
-        <MenuBarIconButton icon="hamburger" action={() => this.props.openModal('MobileMenuModal')}/>
-
-        <MenuBarSupportButton
-          icon="redheart"
-          id="support-us-button"
-          action={() => this.props.openModal('SupportUs')}
-        />
-        
-        <div role="button" onClick={() => this.props.openModal("SimpleProjectSettings")} className="menu-bar-project-name-mobile">
-          {this.props.projectName}
-        </div>
-
-        <div className="menu-bar-actions-container">
-          <MenuBarButton
-            text="save"
-            action={this.props.exportProjectAsWickFile}
-            color='save'
+            id="editor-settings-button"
           />
         </div>
       </div>
     );
-  }
+  };
+
+  renderMobile = () => {
+    return (
+      <div className="docked-pane menu-bar">
+        <MenuBarIconButton
+          icon="hamburger"
+          action={() => this.props.openModal("MobileMenuModal")}
+        />
+
+        <MenuBarSupportButton
+          icon="redheart"
+          id="support-us-button"
+          action={() => this.props.openModal("SupportUs")}
+        />
+
+        <div
+          role="button"
+          onClick={() => this.props.openModal("SimpleProjectSettings")}
+          className="menu-bar-project-name-mobile"
+        >
+          {this.props.projectName}
+        </div>
+
+        <div className="menu-bar-actions-container">
+          <MenuBarButton text="save" action={this.props.exportProjectAsWickFile} color="save" />
+        </div>
+      </div>
+    );
+  };
 
   render() {
     if (this.props.renderSize === "small") {
       return this.renderMobile();
-    }
-    else {
+    } else {
       return this.renderDesktop();
     }
   }
 }
 
-export default MenuBar
+export default MenuBar;

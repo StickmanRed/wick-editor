@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $upload-button-height: 35px;
 $filter-height: 40px;
@@ -59,8 +59,8 @@ $filter-height: 40px;
 }
 
 .mobile-asset-library-filter-icon {
-  height: calc(#{$filter-height} * .5);
-  width: calc(#{$filter-height} * .5);
+  height: calc(#{$filter-height} * 0.5);
+  width: calc(#{$filter-height} * 0.5);
   margin-left: 4px;
   margin-right: 4px;
 }
@@ -68,11 +68,11 @@ $filter-height: 40px;
 #mobile-asset-library-filter-input {
   background: transparent;
   border: none;
-  color: #CFCFCF; //$editor-primary-property-text;
+  color: #cfcfcf; //$editor-primary-property-text;
 }
 
 #mobile-asset-library-filter-input::placeholder {
-  color: #CFCFCF; //$editor-primary-property-text;
+  color: #cfcfcf; //$editor-primary-property-text;
 }
 
 .mobile-btn-asset-builtin {
@@ -106,5 +106,3 @@ $filter-height: 40px;
 .mobile-asset-library-asset-container:hover {
   overflow-y: auto;
 }
-
-

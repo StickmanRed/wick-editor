@@ -17,17 +17,20 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { Popover } from '@base-ui/react';
-import './_popupmenu.scss'
+import { Popover } from "@base-ui/react";
+import "./_popupmenu.scss";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
-export default function PopupMenu (props) {
+export default function PopupMenu(props) {
   let target = document.getElementById(props.target);
   return (
     <Popover.Root
       open={props.isOpen}
-      onOpenChange={(open, e) => { if (!target.contains(e.event.target)) props.toggle(open); }}>
+      onOpenChange={(open, e) => {
+        if (!target.contains(e.event.target)) props.toggle(open);
+      }}
+    >
       <Popover.Portal>
         <Popover.Positioner sideOffset={props.mobile ? 2 : 8} anchor={target}>
           <Popover.Popup className={classNames("popup-menu-popover", props.mobile && "mobile")}>
@@ -37,5 +40,5 @@ export default function PopupMenu (props) {
         </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
-  )
+  );
 }

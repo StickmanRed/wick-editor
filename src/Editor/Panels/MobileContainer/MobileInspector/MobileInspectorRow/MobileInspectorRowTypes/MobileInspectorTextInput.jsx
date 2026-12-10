@@ -17,39 +17,38 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import MobileInspectorInput from '../MobileInspectorInput/MobileInspectorInput';
+import MobileInspectorInput from "../MobileInspectorInput/MobileInspectorInput";
 
-import '../_mobileinspectorrow.scss';
+import "../_mobileinspectorrow.scss";
 
 class MobileInspectorTextInput extends Component {
   render() {
-    let idLabel = this.props.tooltip.replace(/\s+/g, '-').toLowerCase();
-    return(
+    let idLabel = this.props.tooltip.replace(/\s+/g, "-").toLowerCase();
+    return (
       <div className="mobile-inspector-row">
-        {/* Identifier */} 
+        {/* Identifier */}
         <label htmlFor={idLabel + "-input-mobile"} className="mobile-inspector-row-identifier">
           {this.props.tooltip}
         </label>
 
         {/* Input */}
         <div className="inspector-large-input-container">
-          <MobileInspectorInput 
-            inputProps={{id: idLabel + "-input-mobile"}}
-            input={
-              {
-                type: "text",
-                value: this.props.val,
-                onChange: this.props.onChange,
-                readOnly: this.props.readOnly,
-                placeholder: this.props.placeholder,
-              }
-            } />
+          <MobileInspectorInput
+            inputProps={{ id: idLabel + "-input-mobile" }}
+            input={{
+              type: "text",
+              value: this.props.val,
+              onChange: this.props.onChange,
+              readOnly: this.props.readOnly,
+              placeholder: this.props.placeholder
+            }}
+          />
         </div>
       </div>
     );
   }
 }
 
-export default MobileInspectorTextInput
+export default MobileInspectorTextInput;
