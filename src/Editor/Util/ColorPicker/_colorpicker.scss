@@ -57,3 +57,31 @@
   flex-direction: row;
   align-items: stretch;
 }
+
+.color-picker-popover-arrow {
+  &[data-side='top'] {
+    bottom: -8px;
+    rotate: 180deg;
+  }
+  &[data-side='bottom'] {
+    top: -8px;
+    rotate: 0deg;
+  }
+  &[data-side='left'] {
+    right: -11px;
+    rotate: 90deg;
+  }
+  &[data-side='right'] {
+    left: -11px;
+    rotate: -90deg;
+  }
+}
+.color-picker-popover-arrow::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid white;
+}
