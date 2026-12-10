@@ -18,10 +18,10 @@
   },
   "main": "index.js",
   "scripts": {
+    "build": "rolldown -c && node ./postbuild.js && shx cp -r dist/. ../public/corelibs/wick-engine/",
     "generate-docs": "jsdoc -c jsdocs.json -r src/ -d docs/; cp -r docs/* ../../wick-editor-docs/; cd ../../wick-editor-docs; git add .; git commit -m 'update docs'; git push --force;"
   },
   "devDependencies": {
-    "@babel/core": "^7.1.2",
-    "jsdoc": "^3.6.4"
+    "jsdoc": "^4.0.5"
   }
 }
