@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/3.6.3/workbox-sw.js");
 
 importScripts(
-  "/wick-editor/precache-manifest.05625b475be7cf0f5161df6a45b20e64.js"
+  "/wick-editor/precache-manifest.169a5e4dd1f0635871bdf5ab509f1d3b.js"
 );
 
 workbox.clientsClaim();
