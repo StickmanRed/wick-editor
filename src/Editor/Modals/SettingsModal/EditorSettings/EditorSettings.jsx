@@ -17,34 +17,34 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import './_editorsettings.scss';
-import WickInput from 'Editor/Util/WickInput/WickInput';
+import "./_editorsettings.scss";
+import WickInput from "Editor/Util/WickInput/WickInput";
 
-import iconBackwards from 'resources/timeline-icons/backwards.svg';
-import iconForwards from 'resources/timeline-icons/forwards.svg';
+import iconBackwards from "resources/timeline-icons/backwards.svg";
+import iconForwards from "resources/timeline-icons/forwards.svg";
 
 class EditorSettings extends Component {
-  constructor () {
+  constructor() {
     super();
 
-    this.state = {
-
-    }
+    this.state = {};
   }
 
-  render () {
+  render() {
     let optionsLabels = [];
-    let options = this.props.getToolSettingRestrictions('onionSkinStyle').options;
+    let options = this.props.getToolSettingRestrictions("onionSkinStyle").options;
     for (let i = 0; i < options.length; i++) {
-      optionsLabels.push({label: options[i], value: options[i]});
+      optionsLabels.push({ label: options[i], value: options[i] });
     }
 
     let outsideClipStyleContent;
-    switch (this.props.getToolSetting('outsideClipStyle')) {
-      case 'standard':
-        const inputRestrictions = this.props.getToolSettingRestrictions('outsideClipStandardOpacity');
+    switch (this.props.getToolSetting("outsideClipStyle")) {
+      case "standard":
+        const inputRestrictions = this.props.getToolSettingRestrictions(
+          "outsideClipStandardOpacity"
+        );
         outsideClipStyleContent = (
           <>
             <div className="editor-settings-row">
@@ -54,16 +54,22 @@ class EditorSettings extends Component {
                   className="editor-settings-slider-row-slider"
                   type="slider"
                   id="editor-settings-outside-clip-opacity-slider"
-                  value={this.props.getToolSetting('outsideClipStandardOpacity')}
-                  onChange={(val) => {this.props.setToolSetting('outsideClipStandardOpacity', val)}}
-                  {...inputRestrictions} />
+                  value={this.props.getToolSetting("outsideClipStandardOpacity")}
+                  onChange={(val) => {
+                    this.props.setToolSetting("outsideClipStandardOpacity", val);
+                  }}
+                  {...inputRestrictions}
+                />
                 <WickInput
                   className="editor-settings-slider-row-number"
                   type="numeric"
                   id="editor-settings-outside-clip-opacity-number"
-                  value={this.props.getToolSetting('outsideClipStandardOpacity')}
-                  onChange={(val) => {this.props.setToolSetting('outsideClipStandardOpacity', val)}}
-                  {...inputRestrictions} />
+                  value={this.props.getToolSetting("outsideClipStandardOpacity")}
+                  onChange={(val) => {
+                    this.props.setToolSetting("outsideClipStandardOpacity", val);
+                  }}
+                  {...inputRestrictions}
+                />
               </div>
             </div>
             <div className="editor-settings-row">
@@ -72,85 +78,110 @@ class EditorSettings extends Component {
                 type="checkbox"
                 id="editor-settings-outside-clip-border-checkbox"
                 label="Show Main Borders"
-                checked={this.props.getToolSetting('outsideClipShowBorder')}
-                onChange={(val) => {this.props.setToolSetting('outsideClipShowBorder', !this.props.getToolSetting('outsideClipShowBorder'))}} />
+                checked={this.props.getToolSetting("outsideClipShowBorder")}
+                onChange={() => {
+                  this.props.setToolSetting(
+                    "outsideClipShowBorder",
+                    !this.props.getToolSetting("outsideClipShowBorder")
+                  );
+                }}
+              />
             </div>
           </>
         );
         break;
-      case 'none':
+      case "none":
       default:
-        outsideClipStyleContent = (<></>);
+        outsideClipStyleContent = <></>;
     }
 
     return (
       <div className="editor-settings-modal-body">
         <div className="editor-settings-group">
-          <label htmlFor="onion-skin-style" className="editor-settings-group-title">Onion Skinning</label>
-            Style:
-            <WickInput
-              type="select"
-              id="onion-skin-style"
-              value={this.props.getToolSetting('onionSkinStyle')}
-              options={optionsLabels}
-              onChange={(val) => {this.props.setToolSetting('onionSkinStyle', val.value)}}
-            />
-          {
-            this.props.getToolSetting('onionSkinStyle') !== 'standard' &&
+          <label htmlFor="onion-skin-style" className="editor-settings-group-title">
+            Onion Skinning
+          </label>
+          Style:
+          <WickInput
+            type="select"
+            id="onion-skin-style"
+            value={this.props.getToolSetting("onionSkinStyle")}
+            options={optionsLabels}
+            onChange={(val) => {
+              this.props.setToolSetting("onionSkinStyle", val.value);
+            }}
+          />
+          {this.props.getToolSetting("onionSkinStyle") !== "standard" && (
             <div className="editor-settings-row">
               Outline Colors:
               <div className="editor-settings-color-containers-row">
                 <div className="editor-settings-color-container">
-                  <img className="forward-backward-icon" alt="B:" src={iconBackwards}/>
+                  <img className="forward-backward-icon" alt="B:" src={iconBackwards} />
 
                   <WickInput
-                  type="color"
-                  id="editor-settings-backward-color-picker"
-                  disableAlpha={true}
-                  placement={'bottom'}
-                  color={this.props.getToolSetting('backwardOnionSkinTint').rgba}
-                  onChange={(color) => {this.props.setToolSetting('backwardOnionSkinTint', new window.Wick.Color(color))}}
-                  colorPickerType={this.props.colorPickerType}
-                  changeColorPickerType={this.props.changeColorPickerType}
-                  updateLastColors={this.props.updateLastColors}
-                  lastColorsUsed={this.props.lastColorsUsed} />
+                    type="color"
+                    id="editor-settings-backward-color-picker"
+                    disableAlpha={true}
+                    placement={"bottom"}
+                    color={this.props.getToolSetting("backwardOnionSkinTint").rgba}
+                    onChange={(color) => {
+                      this.props.setToolSetting(
+                        "backwardOnionSkinTint",
+                        new window.Wick.Color(color)
+                      );
+                    }}
+                    colorPickerType={this.props.colorPickerType}
+                    changeColorPickerType={this.props.changeColorPickerType}
+                    updateLastColors={this.props.updateLastColors}
+                    lastColorsUsed={this.props.lastColorsUsed}
+                  />
                 </div>
 
                 <div className="editor-settings-color-container">
-                  <img className="forward-backward-icon" alt="F:" src={iconForwards}/>
+                  <img className="forward-backward-icon" alt="F:" src={iconForwards} />
 
                   <WickInput
-                  type="color"
-                  id="editor-settings-forward-color-picker"
-                  disableAlpha={true}
-                  placement={'bottom'}
-                  color={this.props.getToolSetting('forwardOnionSkinTint').rgba}
-                  onChange={(color) => {this.props.setToolSetting('forwardOnionSkinTint', new window.Wick.Color(color))}}
-                  colorPickerType={this.props.colorPickerType}
-                  changeColorPickerType={this.props.changeColorPickerType}
-                  updateLastColors={this.props.updateLastColors}
-                  lastColorsUsed={this.props.lastColorsUsed} />
+                    type="color"
+                    id="editor-settings-forward-color-picker"
+                    disableAlpha={true}
+                    placement={"bottom"}
+                    color={this.props.getToolSetting("forwardOnionSkinTint").rgba}
+                    onChange={(color) => {
+                      this.props.setToolSetting(
+                        "forwardOnionSkinTint",
+                        new window.Wick.Color(color)
+                      );
+                    }}
+                    colorPickerType={this.props.colorPickerType}
+                    changeColorPickerType={this.props.changeColorPickerType}
+                    updateLastColors={this.props.updateLastColors}
+                    lastColorsUsed={this.props.lastColorsUsed}
+                  />
                 </div>
               </div>
             </div>
-          }
+          )}
           <br />
-          <label htmlFor="outside-clip-style" className="editor-settings-group-title">Outside Clip Viewer</label>
-            Style:
-            <WickInput
-              type="select"
-              id="editor-settings-outside-clip-style"
-              value={this.props.getToolSetting('outsideClipStyle')}
-              options={
-                this.props.getToolSettingRestrictions('outsideClipStyle').options.map(option => ({label: option, value: option}))
-              }
-              onChange={(val) => {this.props.setToolSetting('outsideClipStyle', val.value)}}
-            />
+          <label htmlFor="outside-clip-style" className="editor-settings-group-title">
+            Outside Clip Viewer
+          </label>
+          Style:
+          <WickInput
+            type="select"
+            id="editor-settings-outside-clip-style"
+            value={this.props.getToolSetting("outsideClipStyle")}
+            options={this.props
+              .getToolSettingRestrictions("outsideClipStyle")
+              .options.map((option) => ({ label: option, value: option }))}
+            onChange={(val) => {
+              this.props.setToolSetting("outsideClipStyle", val.value);
+            }}
+          />
           {outsideClipStyleContent}
         </div>
       </div>
-    )
+    );
   }
 }
 
-export default EditorSettings
+export default EditorSettings;

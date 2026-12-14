@@ -17,39 +17,38 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import InspectorInput from 'Editor/Panels/Inspector/InspectorRow/InspectorInput/InspectorInput';
+import InspectorInput from "Editor/Panels/Inspector/InspectorRow/InspectorInput/InspectorInput";
 
-import '../_inspectorrow.scss';
+import "../_inspectorrow.scss";
 
 class InspectorTextInput extends Component {
   render() {
-    let idLabel = this.props.tooltip.replace(/\s+/g, '-').toLowerCase();
-    return(
+    let idLabel = this.props.tooltip.replace(/\s+/g, "-").toLowerCase();
+    return (
       <div className="inspector-row">
-        {/* Identifier */} 
+        {/* Identifier */}
         <label htmlFor={idLabel + "-input"} className="inspector-row-identifier">
           {this.props.tooltip}
         </label>
 
         {/* Input */}
         <div className="inspector-large-input-container">
-          <InspectorInput 
-            inputProps={{id: idLabel + "-input"}}
-            input={
-              {
-                type: "text",
-                value: this.props.val,
-                onChange: this.props.onChange,
-                readOnly: this.props.readOnly,
-                placeholder: this.props.placeholder,
-              }
-            } />
+          <InspectorInput
+            inputProps={{ id: idLabel + "-input" }}
+            input={{
+              type: "text",
+              value: this.props.val,
+              onChange: this.props.onChange,
+              readOnly: this.props.readOnly,
+              placeholder: this.props.placeholder
+            }}
+          />
         </div>
       </div>
     );
   }
 }
 
-export default InspectorTextInput
+export default InspectorTextInput;

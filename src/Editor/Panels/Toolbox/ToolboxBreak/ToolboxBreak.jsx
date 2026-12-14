@@ -1,4 +1,3 @@
-
 /*
  * Copyright 2020 WICKLETS LLC
  *
@@ -18,16 +17,24 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import './_toolboxbreak.scss';
+import "./_toolboxbreak.scss";
 
 class ToolboxBreak extends Component {
   render() {
     return (
-      <div className={this.props.vertical ? "toolbox-break-vertical" : this.props.className ? this.props.className : "toolbox-break"}></div>
-    )
+      <div
+        className={
+          this.props.vertical
+            ? "toolbox-break-vertical"
+            : this.props.className
+              ? this.props.className
+              : "toolbox-break"
+        }
+      ></div>
+    );
   }
 }
 
-export default ToolboxBreak
+export default ToolboxBreak;

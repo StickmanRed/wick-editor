@@ -17,47 +17,45 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 /**
- * filehandler.js creates several global save functions in the window that 
+ * filehandler.js creates several global save functions in the window that
  * can be overridden in order to change the saving properties based
  * on the platform.
- * 
- * If no default handlers are defined, they are defaulted to the 
- * functions below. Files are saved in accordance with browser-based file 
+ *
+ * If no default handlers are defined, they are defaulted to the
+ * functions below. Files are saved in accordance with browser-based file
  * saving libraries.
- * 
- * Downloadable platforms should develop alternatives to these methods, and 
+ *
+ * Downloadable platforms should develop alternatives to these methods, and
  * load them prior to the editor being loaded.
  */
 
-import { saveAs } from 'file-saver';
-import timeStamp from '../Editor/Util/DataFunctions/timestamp';
+import { saveAs } from "file-saver";
+import timeStamp from "../Editor/Util/DataFunctions/timestamp";
 
 export default function initializeDefaultFileHandlers() {
-
   if (!window.saveFileFromWick) {
     /**
-     * Attempts to save a file to the device. 
+     * Attempts to save a file to the device.
      * @param {Blob} file File to save.
      * @param {String} name Name of file to save, including extension.
      * @param {String} extension File extension that should be appended to the file. (ex. .zip, .wick)
      * @param {function} successCallback Callback to be called if save is successful.
      * @param {function} failureCallback Callback to be called if save is unsuccessful.
      */
-    window.saveFileFromWick = (file, name, extension, successCallback, failureCallback) => {
+    window.saveFileFromWick = (file, name, extension, successCallback, _failureCallback) => {
       const filename = name + timeStamp() + extension;
       saveAs(file, filename);
-      successCallback && successCallback() // Unfortunately, we can't check for success or failure from  browser...
-    }
+      successCallback && successCallback(); // Unfortunately, we can't check for success or failure from  browser...
+    };
   } else {
     // Otherwise, this already exists... We should add an "Overwrite" warning.
 
     let oldSave = window.saveFileFromWick;
     window.saveFileFromWick = (file, name, extension, successCallback, failureCallback) => {
-      let proposedFileName =  name + extension;
-      window.getSavedWickFiles(files => {
-        let warn = false; 
+      let proposedFileName = name + extension;
+      window.getSavedWickFiles((files) => {
+        let warn = false;
         for (let file of files) {
           if (file.name === proposedFileName) {
             warn = true;
@@ -72,34 +70,39 @@ export default function initializeDefaultFileHandlers() {
             acceptText: "Save",
             acceptAction: () => oldSave(file, name, extension, successCallback, failureCallback),
             cancelText: "Cancel",
-            cancelAction: () => {failureCallback && failureCallback()},
+            cancelAction: () => {
+              failureCallback && failureCallback();
+            }
           });
         } else {
           oldSave(file, name, extension, successCallback, failureCallback);
         }
       });
-    }
-
+    };
   }
 
   if (!window.createFileInput) {
     /**
      * Creates a hidden input on the document. Returns a callback that can be used to
      * activate the input.
-     * 
-     * @param args {object} takes 
+     *
+     * @param args {object} takes
      *  @param onChange {function} function to call when change occurs.
      *  @param multiple {boolean}  if true, allows multiple elements to be chosen at once.
-     *  @param accept   {string}   a comma separated string of file types to accept. 
+     *  @param accept   {string}   a comma separated string of file types to accept.
      *                             Accepts all files if not privided.
      *  @returns {function} function to call when input should be activated.
      */
 
     window.createFileInput = (args) => {
-      let onChange = args.onChange || (() => { console.log("Updating Chosen Element") });
-      let input = document.createElement('input');
-      input.type = 'file';
-      input.style.display = 'none';
+      let onChange =
+        args.onChange ||
+        (() => {
+          console.log("Updating Chosen Element");
+        });
+      let input = document.createElement("input");
+      input.type = "file";
+      input.style.display = "none";
       args.accept && (input.accept = args.accept);
       input.onchange = onChange;
       args.multiple && (input.multiple = "multiple");
@@ -110,18 +113,18 @@ export default function initializeDefaultFileHandlers() {
       }
 
       return clickInput;
-    }
+    };
   }
 
   /**
-   * @param {function} callback Callback to be sent array of file entries. 
-   * @returns {undefined} 
+   * @param {function} callback Callback to be sent array of file entries.
+   * @returns {undefined}
    */
   if (!window.getSavedWickFiles) {
     window.getSavedWickFiles = (callback) => {
       console.error("Get Saved Files Not Implemented");
       callback([]);
-    }
+    };
   }
 
   /**
@@ -131,9 +134,9 @@ export default function initializeDefaultFileHandlers() {
    * @param {function} - callback to call on failed deletion.
    */
   if (!window.deleteLocalWickFile) {
-    window.deleteLocalWickFile = (fileEntry, successCallback, failureCallback) => {
-      console.error("Delete Local Files Not Implemented")
-    }
+    window.deleteLocalWickFile = (_fileEntry, _successCallback, _failureCallback) => {
+      console.error("Delete Local Files Not Implemented");
+    };
   }
 
   /**
@@ -149,16 +152,15 @@ export default function initializeDefaultFileHandlers() {
    * Animation, Interactive, Sound, Image
    */
   if (!window.allowedExportTypes) {
-    window.allowedExportTypes = ['Animation', 'Interactive', 'Audio', 'Images'];
+    window.allowedExportTypes = ["Animation", "Interactive", "Audio", "Images"];
   } else if (window.allowedExportTypes.length === 0) {
-    window.allowedExportTypes = ['Animation', 'Interactive', 'Audio', 'Images'];
+    window.allowedExportTypes = ["Animation", "Interactive", "Audio", "Images"];
   }
 
   /**
    * Enable asset library if not set.
    */
-   if (window.enableAssetLibrary === undefined) {
+  if (window.enableAssetLibrary === undefined) {
     window.enableAssetLibrary = true;
-   }
+  }
 }
-

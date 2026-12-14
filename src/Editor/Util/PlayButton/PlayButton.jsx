@@ -17,11 +17,11 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_playbutton.scss'
+import React, { Component } from "react";
+import "./_playbutton.scss";
 
-import iconPlay from 'resources/action-icons/play.png';
-import iconPause from 'resources/action-icons/pause.png';
+import iconPlay from "resources/action-icons/play.png";
+import iconPause from "resources/action-icons/pause.png";
 
 class PlayButton extends Component {
   render() {
@@ -33,11 +33,11 @@ class PlayButton extends Component {
         type="image"
         className={"play-icon " + this.props.className}
         alt={"playing button"}
-        src={(this.props.playing ? iconPause : iconPlay)}
+        src={this.props.playing ? iconPause : iconPlay}
         onClick={this.props.action}
-        />
-    )
+      />
+    );
   }
 }
 
-export default PlayButton
+export default PlayButton;

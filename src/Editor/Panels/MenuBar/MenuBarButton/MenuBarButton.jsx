@@ -17,22 +17,22 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_menubarbutton.scss';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
+import React, { Component } from "react";
+import "./_menubarbutton.scss";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
 
 class MenuBarButton extends Component {
   render() {
-    return(
+    return (
       <div className="menu-bar-button">
         <ActionButton
           text={this.props.text}
           action={this.props.action}
-          color={'menu ' + (this.props.color ? this.props.color : '')}>
-        </ActionButton>
+          color={"menu " + (this.props.color ? this.props.color : "")}
+        ></ActionButton>
       </div>
-    )
+    );
   }
 }
 
-export default MenuBarButton
+export default MenuBarButton;
