@@ -46,6 +46,7 @@ export default function EditorWrapper(props) {
             processError={(error, errorInfo) => { props.editor.autoSaveProject(() => { "Project Autosaved" }) }}
         >
             <ToastContainer
+                icon={false}
                 transition={Slide}
                 position="top-right"
                 autoClose={5000}
