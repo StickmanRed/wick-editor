@@ -13,7 +13,7 @@ export default function SimpleProjectSettings(props) {
 
   useEffect(() => {
     resetProjectDetails();
-  }, [props.open]);
+  }, [props.open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function resetProjectDetails() {
     setNewProjectName(props.project.name);
