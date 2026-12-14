@@ -46,6 +46,12 @@ $settings-input-size: 40px;
   margin-right: 4px;
 }
 
+.settings-numeric-slider-popover {
+  z-index: unset;
+}
+.settings-numeric-slider-popover .arrow::after {
+  border-bottom-color: $editor-primary;
+}
 
 .settings-checkbox-input {
   height: 30px;
