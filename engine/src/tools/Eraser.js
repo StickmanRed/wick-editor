@@ -17,7 +17,9 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-Wick.Tools.Eraser = class extends Wick.Tool {
+import Tool from './Tool';
+
+export default class Eraser extends Tool {
     /**
      *
      */
