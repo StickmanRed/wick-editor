@@ -16,57 +16,49 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-
-import React, { Component } from "react";
-import Modal from "react-modal";
+import { Dialog } from "@base-ui/react";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
 
-import "./_mobilemenu.scss";
+import styles from "./_mobilemenu.module.scss";
 
-class MobileMenu extends Component {
-  render() {
-    let modalProps = {
-      isOpen: this.props.open,
-      toggle: this.props.toggle,
-      onRequestClose: this.props.toggle,
-      overlayClassName: "modal-overlay mobile-menu-overlay"
-    };
+export default function MobileMenu(props) {
+  let items = [
+    { text: "new", icon: "create-white", action: props.openNewProjectConfirmation },
+    { text: "open", icon: "load-white", action: props.openProjectFileDialog },
+    { text: "export", icon: "export", action: () => props.openModal("ExportOptions") },
+    { text: "settings", icon: "gear-white", action: () => props.openModal("SettingsModal") },
+    { text: "about", icon: "mascotmarkwhite", action: () => props.openModal("EditorInfo") }
+  ];
 
-    let items = [
-      { text: "new", icon: "create-white", action: this.props.openNewProjectConfirmation },
-      { text: "open", icon: "load-white", action: this.props.openProjectFileDialog },
-      { text: "export", icon: "export", action: () => this.props.openModal("ExportOptions") },
-      { text: "settings", icon: "gear-white", action: () => this.props.openModal("SettingsModal") },
-      { text: "about", icon: "mascotmarkwhite", action: () => this.props.openModal("EditorInfo") }
-    ];
-
-    return (
-      <Modal {...modalProps} className="mobile-menu-mobile-body">
-        <div className="mobile-menu-options-container">
-          {items.map(({ text, icon, action }) => (
+  return (
+    <Dialog.Root open={props.open} toggle={props.toggle}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className={styles.Backdrop} />
+        <Dialog.Popup className={styles.Popup}>
+          <div className={styles.OptionsContainer}>
+            {items.map(({ text, icon, action }) => (
+              <ActionButton
+                key={text}
+                className={styles.Option}
+                buttonClassName={styles.OptionButton}
+                iconClassName={styles.OptionIcon}
+                action={action}
+                text={text}
+                icon={icon}
+              />
+            ))}
+          </div>
+          <div className={styles.CloseContainer}>
             <ActionButton
-              key={text}
-              className="mobile-menu-option"
-              buttonClassName="no-bg mobile-menu-button"
-              iconClassName="mobile-menu-icon"
-              action={action}
-              text={text}
-              icon={icon}
+              buttonClassName={styles.CloseButton}
+              iconClassName={styles.CloseButtonIcon}
+              icon="cancel-white"
+              action={props.toggle}
+              color="gray"
             />
-          ))}
-        </div>
-        <div className="mobile-menu-close">
-          <ActionButton
-            icon="cancel-white"
-            iconClassName="mobile-menu-close-icon"
-            buttonClassName="no-bg"
-            action={this.props.toggle}
-            color="gray"
-          />
-        </div>
-      </Modal>
-    );
-  }
+          </div>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
 }
-
-export default MobileMenu;

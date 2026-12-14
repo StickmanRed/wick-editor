@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import WickModal from "../WickModal/WickModal";
+import Modal from "Editor/Theme/Modal/Modal";
 import ActionButton from "../../Util/ActionButton/ActionButton";
 
 import "./_savedprojects.scss";
@@ -50,41 +50,43 @@ export default function SavedProjects(props) {
   };
 
   return (
-    <WickModal
+    <Modal.Base
       open={props.open}
       toggle={props.toggle}
       className={classNames("saved-projects-modal-container", props.isMobile && "mobile")}
-      overlayClassName="settings-modal-overlay"
     >
-      <h3 className="saved-projects-modal-title">Saved Projects</h3>
-      <div className="saved-projects-modal-body">
-        {projects.map((project) => (
-          <SavedProjectItem
-            onClick={() => setSelectedProject(project)}
-            selected={selectedProject && selectedProject.name === project.name}
-            item={project}
-            key={project.name}
-          />
-        ))}
+      <Modal.CloseButton toggle={props.toggle} />
+      <Modal.Container>
+        <h3 className="saved-projects-modal-title">Saved Projects</h3>
+        <div className="saved-projects-modal-body">
+          {projects.map((project) => (
+            <SavedProjectItem
+              onClick={() => setSelectedProject(project)}
+              selected={selectedProject && selectedProject.name === project.name}
+              item={project}
+              key={project.name}
+            />
+          ))}
 
-        {projects.length === 0 && "No Saved Files"}
-      </div>
-      <div className="saved-projects-modal-footer">
-        <ActionButton
-          className="saved-projects-modal-button"
-          disabled={selectedProject === null}
-          color={selectedProject ? "red" : "gray"}
-          action={attemptDeleteFile}
-          text="Delete"
-        />
-        <ActionButton
-          className="saved-projects-modal-button"
-          disabled={selectedProject === null}
-          color={selectedProject ? "green" : "gray"}
-          action={attemptOpenFile}
-          text="Open"
-        />
-      </div>
-    </WickModal>
+          {projects.length === 0 && "No Saved Files"}
+        </div>
+        <div className="saved-projects-modal-footer">
+          <ActionButton
+            className="saved-projects-modal-button"
+            disabled={selectedProject === null}
+            color={selectedProject ? "red" : "gray"}
+            action={attemptDeleteFile}
+            text="Delete"
+          />
+          <ActionButton
+            className="saved-projects-modal-button"
+            disabled={selectedProject === null}
+            color={selectedProject ? "green" : "gray"}
+            action={attemptOpenFile}
+            text="Open"
+          />
+        </div>
+      </Modal.Container>
+    </Modal.Base>
   );
 }
