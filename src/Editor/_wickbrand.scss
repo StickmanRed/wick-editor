@@ -326,12 +326,3 @@ button:focus, input:focus {
   //box-sizing: border-box;
   outline: 2px solid $focus-orange;
 }
-
-.popover.mobile .arrow {
-  display: none;
-  height: 0;
-}
-.mobile.bs-popover-bottom {
-  margin-top: 2px;
-  margin-left: 2px;
-}
