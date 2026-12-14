@@ -17,28 +17,28 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
+import Wick from "src/Wick";
 
 /**
  * Utility class for opening Wick projects inside popup windows.
  */
 export default class HTMLPreview {
-    /**
-     * Runs a project inside a popup window.
-     * @param {Wick.Project} project - The project to run.
-     * @param {function} callback - Function that's called when the popup is successfully created.
-     */
-    static previewProject (project, callback) {
-        Wick.HTMLExport.bundleProject(project, html => {
-            var windowFeatures = "height="+project.height+",width="+project.width;
-            var popupWindow = window.open('', '_blank', windowFeatures);
-            if(popupWindow) {
-                popupWindow.document.title = project.name;
-                popupWindow.document.open();
-                popupWindow.document.write(html);
-                popupWindow.document.close();
-            }
-            callback(popupWindow);
-        });
-    }
+  /**
+   * Runs a project inside a popup window.
+   * @param {Wick.Project} project - The project to run.
+   * @param {function} callback - Function that's called when the popup is successfully created.
+   */
+  static previewProject(project, callback) {
+    Wick.HTMLExport.bundleProject(project, (html) => {
+      var windowFeatures = "height=" + project.height + ",width=" + project.width;
+      var popupWindow = window.open("", "_blank", windowFeatures);
+      if (popupWindow) {
+        popupWindow.document.title = project.name;
+        popupWindow.document.open();
+        popupWindow.document.write(html);
+        popupWindow.document.close();
+      }
+      callback(popupWindow);
+    });
+  }
 }

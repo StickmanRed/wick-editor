@@ -17,77 +17,77 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import Button from './Button';
+import Wick from "src/Wick";
+import Button from "./Button";
 
 export default class LayerButton extends Button {
-    constructor (model, args) {
-        super(model, args);
+  constructor(model, args) {
+    super(model, args);
 
-        this.toggledIcon = args.toggledIcon;
-        this.untoggledIcon = args.untoggledIcon;
+    this.toggledIcon = args.toggledIcon;
+    this.untoggledIcon = args.untoggledIcon;
 
-        this.toggledTooltip = args.toggledTooltip;
-        this.untoggledTooltip = args.untoggledTooltip;
+    this.toggledTooltip = args.toggledTooltip;
+    this.untoggledTooltip = args.untoggledTooltip;
 
-        this.isToggledFn = args.isToggledFn;
+    this.isToggledFn = args.isToggledFn;
+  }
+
+  /**
+   * Draw this layer button.
+   * @param {string} icon - The name of the icon to draw.
+   * @param {boolean} isToggled - Should the button be toggled?
+   */
+  draw(isToggled) {
+    super.draw();
+
+    // Check if the button is toggled
+    var isToggled = this.isToggledFn && this.isToggledFn();
+
+    var ctx = this.ctx;
+
+    // Render different options depending on isToggledFn
+    var icon = null;
+    if (isToggled) {
+      this.tooltip.label = this.toggledTooltip;
+      icon = this.toggledIcon;
+    } else {
+      this.tooltip.label = this.untoggledTooltip;
+      icon = this.untoggledIcon;
     }
 
-    /**
-     * Draw this layer button.
-     * @param {string} icon - The name of the icon to draw.
-     * @param {boolean} isToggled - Should the button be toggled?
-     */
-    draw (isToggled) {
-        super.draw();
-
-        // Check if the button is toggled
-        var isToggled = this.isToggledFn && this.isToggledFn();
-
-        var ctx = this.ctx;
-
-        // Render different options depending on isToggledFn
-        var icon = null;
-        if(isToggled) {
-            this.tooltip.label = this.toggledTooltip;
-            icon = this.toggledIcon;
-        } else {
-            this.tooltip.label = this.untoggledTooltip;
-            icon = this.untoggledIcon;
-        }
-
-        // Change fill color depending on mouse interactions
-        var fillColor;
-        if(this.mouseState == 'down') {
-            fillColor = Wick.GUIElement.LAYER_BUTTON_MOUSEDOWN_COLOR;
-        } else if (this.mouseState == 'over') {
-            fillColor = Wick.GUIElement.LAYER_BUTTON_HOVER_COLOR;
-        } else if (isToggled) {
-            fillColor = Wick.GUIElement.LAYER_BUTTON_TOGGLE_ACTIVE_COLOR;
-        } else {
-            fillColor = Wick.GUIElement.LAYER_BUTTON_TOGGLE_INACTIVE_COLOR;
-        }
-        ctx.fillStyle = fillColor;
-
-        // Button circle
-        ctx.beginPath();
-        ctx.arc(0, 0, Wick.GUIElement.LAYER_BUTTON_ICON_RADIUS, 0, 2 * Math.PI);
-        ctx.fill();
-
-        // Button icon
-        var r = Wick.GUIElement.LAYER_BUTTON_ICON_RADIUS * 0.8;
-        ctx.globalAlpha = 0.5;
-        ctx.drawImage(Wick.GUIElement.Icons.getIcon(icon), -r, -r, r*2, r*2);
-        ctx.globalAlpha = 1.0;
+    // Change fill color depending on mouse interactions
+    var fillColor;
+    if (this.mouseState == "down") {
+      fillColor = Wick.GUIElement.LAYER_BUTTON_MOUSEDOWN_COLOR;
+    } else if (this.mouseState == "over") {
+      fillColor = Wick.GUIElement.LAYER_BUTTON_HOVER_COLOR;
+    } else if (isToggled) {
+      fillColor = Wick.GUIElement.LAYER_BUTTON_TOGGLE_ACTIVE_COLOR;
+    } else {
+      fillColor = Wick.GUIElement.LAYER_BUTTON_TOGGLE_INACTIVE_COLOR;
     }
+    ctx.fillStyle = fillColor;
 
-    get bounds () {
-        var r = Wick.GUIElement.LAYER_BUTTON_ICON_RADIUS;
-        return {
-            x: -r,
-            y: -r,
-            width: r * 2,
-            height: r * 2,
-        }
-    }
+    // Button circle
+    ctx.beginPath();
+    ctx.arc(0, 0, Wick.GUIElement.LAYER_BUTTON_ICON_RADIUS, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Button icon
+    var r = Wick.GUIElement.LAYER_BUTTON_ICON_RADIUS * 0.8;
+    ctx.globalAlpha = 0.5;
+    ctx.drawImage(Wick.GUIElement.Icons.getIcon(icon), -r, -r, r * 2, r * 2);
+    ctx.globalAlpha = 1.0;
+  }
+
+  get bounds() {
+    var r = Wick.GUIElement.LAYER_BUTTON_ICON_RADIUS;
+    return {
+      x: -r,
+      y: -r,
+      width: r * 2,
+      height: r * 2
+    };
+  }
 }

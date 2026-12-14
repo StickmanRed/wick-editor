@@ -17,69 +17,74 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import GUIElement from './GUIElement';
+import Wick from "src/Wick";
+import GUIElement from "./GUIElement";
 
 export default class ScrollbarGrabber extends GUIElement {
-    constructor (model, direction) {
-        super(model);
+  constructor(model, direction) {
+    super(model);
 
-        this.cursor = 'grab';
+    this.cursor = "grab";
 
-        this.direction = direction;
-        this.horizontalLength = 100;
-        this.verticalLength = 50;
+    this.direction = direction;
+    this.horizontalLength = 100;
+    this.verticalLength = 50;
+  }
+
+  draw() {
+    super.draw();
+
+    var ctx = this.ctx;
+
+    // Set color based on if the mouse is hovered over the bar
+    var fillColor =
+      this.mouseState === "over"
+        ? Wick.GUIElement.SCROLLBAR_ACTIVE_FILL_COLOR
+        : Wick.GUIElement.SCROLLBAR_FILL_COLOR;
+    var r = Wick.GUIElement.SCROLLBAR_BORDER_RADIUS;
+    var s = Wick.GUIElement.SCROLLBAR_SIZE - Wick.GUIElement.SCROLLBAR_MARGIN;
+
+    // Draw the bar
+    ctx.fillStyle = fillColor;
+    ctx.save();
+    ctx.translate(Wick.GUIElement.SCROLLBAR_MARGIN / 2, Wick.GUIElement.SCROLLBAR_MARGIN / 2);
+    if (this.direction === "horizontal") {
+      ctx.beginPath();
+      ctx.roundRect(0, 0, this.horizontalLength, s, r);
+      ctx.fill();
+    } else if (this.direction === "vertical") {
+      ctx.beginPath();
+      ctx.roundRect(0, 0, s, this.verticalLength, r);
+      ctx.fill();
     }
+    ctx.restore();
+  }
 
-    draw () {
-        super.draw();
-
-        var ctx = this.ctx;
-
-        // Set color based on if the mouse is hovered over the bar
-        var fillColor = this.mouseState === 'over' ? Wick.GUIElement.SCROLLBAR_ACTIVE_FILL_COLOR : Wick.GUIElement.SCROLLBAR_FILL_COLOR;
-        var r = Wick.GUIElement.SCROLLBAR_BORDER_RADIUS;
-        var s = Wick.GUIElement.SCROLLBAR_SIZE - Wick.GUIElement.SCROLLBAR_MARGIN;
-
-        // Draw the bar
-        ctx.fillStyle = fillColor;
-        ctx.save();
-        ctx.translate(Wick.GUIElement.SCROLLBAR_MARGIN/2, Wick.GUIElement.SCROLLBAR_MARGIN/2);
-            if(this.direction === 'horizontal') {
-                ctx.beginPath();
-                ctx.roundRect(0, 0, this.horizontalLength, s, r);
-                ctx.fill();
-            } else if (this.direction === 'vertical') {
-                ctx.beginPath();
-                ctx.roundRect(0, 0, s, this.verticalLength, r);
-                ctx.fill();
-            }
-        ctx.restore();
+  onMouseDrag(e) {
+    if (this.direction === "horizontal") {
+      this.project.scrollX += e.movementX * this.scrollRatioX;
+    } else if (this.direction === "vertical") {
+      this.project.scrollY += e.movementY * this.scrollRatioY;
     }
+  }
 
-    onMouseDrag (e) {
-        if(this.direction === 'horizontal') {
-            this.project.scrollX += e.movementX * this.scrollRatioX;
-        } else if (this.direction === 'vertical') {
-            this.project.scrollY += e.movementY * this.scrollRatioY;
-        }
+  get bounds() {
+    if (this.direction === "horizontal") {
+      return {
+        x: 0,
+        y: 0,
+        width: this.horizontalLength,
+        height: Wick.GUIElement.SCROLLBAR_SIZE
+      };
+    } else if (this.direction === "vertical") {
+      return {
+        x: 0,
+        y: 0,
+        width: Wick.GUIElement.SCROLLBAR_SIZE,
+        height: this.verticalLength
+      };
+    } else {
+      return null;
     }
-
-    get bounds () {
-        if(this.direction === 'horizontal') {
-            return {
-                x: 0,
-                y: 0,
-                width: this.horizontalLength,
-                height: Wick.GUIElement.SCROLLBAR_SIZE,
-            };
-        } else if(this.direction === 'vertical') {
-            return {
-                x: 0,
-                y: 0,
-                width: Wick.GUIElement.SCROLLBAR_SIZE,
-                height: this.verticalLength,
-            };
-        }
-    }
+  }
 }

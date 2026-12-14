@@ -17,99 +17,100 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
-import Tool from './Tool';
+import paper from "lib/paper.js";
+import Tool from "./Tool";
 
 export default class Eyedropper extends Tool {
-    /**
-     *
-     */
-    constructor () {
-        super();
+  /**
+   *
+   */
+  constructor() {
+    super();
 
-        this.name = 'eyedropper';
+    this.name = "eyedropper";
 
-        this.canvasCtx = null;
+    this.canvasCtx = null;
 
-        this.hoverColor = '#ffffff';
-        this.colorPreview = null;
+    this.hoverColor = "#ffffff";
+    this.colorPreview = null;
+  }
+
+  get doubleClickEnabled() {
+    return false;
+  }
+
+  /**
+   *
+   * @type {string}
+   */
+  get cursor() {
+    return "url(cursors/eyedropper.png) 32 32, auto";
+  }
+
+  onActivate() {}
+
+  onDeactivate() {
+    this._destroyColorPreview();
+  }
+
+  onMouseMove(e) {
+    super.onMouseMove(e);
+
+    var canvas = this.paper.view._element;
+    var ctx = canvas.getContext("2d");
+
+    var pointPx = this.paper.view.projectToView(e.point);
+    pointPx.x = Math.round(pointPx.x) * window.devicePixelRatio;
+    pointPx.y = Math.round(pointPx.y) * window.devicePixelRatio;
+    var colorData = ctx.getImageData(pointPx.x, pointPx.y, 1, 1).data;
+    var colorCSS = "rgb(" + colorData[0] + "," + colorData[1] + "," + colorData[2] + ")";
+
+    this.hoverColor = colorCSS;
+
+    this._createColorPreview(e.point);
+  }
+
+  onMouseDown() {
+    this._destroyColorPreview();
+
+    this.fireEvent({
+      eventName: "eyedropperPickedColor",
+      e: {
+        color: this.hoverColor
+      }
+    });
+  }
+
+  onMouseDrag() {}
+
+  onMouseUp(e) {
+    this._createColorPreview(e.point);
+  }
+
+  _createColorPreview(point) {
+    this._destroyColorPreview();
+
+    var offset = 10 / this.paper.view.zoom;
+    var center = point.add(new paper.Point(offset + 0.5, offset + 0.5));
+    var radius = 10 / paper.view.zoom;
+    var size = new paper.Size(radius, radius);
+
+    this.colorPreview = new this.paper.Group();
+    this.colorPreview.addChild(
+      new this.paper.Path.Rectangle({
+        center: center,
+        size: size,
+        strokeColor: "#000000",
+        fillColor: this.hoverColor,
+        strokeWidth: 1.0 / this.paper.view.zoom
+      })
+    );
+  }
+
+  _destroyColorPreview() {
+    if (this.colorPreview) {
+      this.colorPreview.remove();
+      this.colorPreview = null;
     }
-
-    get doubleClickEnabled () {
-        return false;
-    }
-
-    /**
-     *
-     * @type {string}
-     */
-    get cursor () {
-        return 'url(cursors/eyedropper.png) 32 32, auto';
-    }
-
-    onActivate (e) {
-
-    }
-
-    onDeactivate (e) {
-        this._destroyColorPreview();
-    }
-
-    onMouseMove (e) {
-        super.onMouseMove(e);
-
-        var canvas = this.paper.view._element;
-        var ctx = canvas.getContext('2d');
-
-        var pointPx = this.paper.view.projectToView(e.point);
-        pointPx.x = Math.round(pointPx.x) * window.devicePixelRatio;
-        pointPx.y = Math.round(pointPx.y) * window.devicePixelRatio;
-        var colorData = ctx.getImageData(pointPx.x, pointPx.y, 1, 1).data;
-        var colorCSS = 'rgb(' + colorData[0] + ',' + colorData[1] + ',' + colorData[2] + ')';
-
-        this.hoverColor = colorCSS;
-
-        this._createColorPreview(e.point);
-    }
-
-    onMouseDown (e) {
-        this._destroyColorPreview();
-
-        this.fireEvent({eventName: 'eyedropperPickedColor', e: {
-            color: this.hoverColor,
-        }});
-    }
-
-    onMouseDrag (e) {
-
-    }
-
-    onMouseUp (e) {
-        this._createColorPreview(e.point);
-    }
-
-    _createColorPreview (point) {
-        this._destroyColorPreview();
-
-        var offset = 10 / this.paper.view.zoom;
-        var center = point.add(new paper.Point(offset+0.5, offset+0.5));
-        var radius = 10 / paper.view.zoom;
-        var size = new paper.Size(radius, radius);
-
-        this.colorPreview = new this.paper.Group();
-        this.colorPreview.addChild(new this.paper.Path.Rectangle({
-            center: center,
-            size: size,
-            strokeColor: '#000000',
-            fillColor: this.hoverColor,
-            strokeWidth: 1.0 / this.paper.view.zoom,
-        }));
-    }
-
-    _destroyColorPreview () {
-        if(this.colorPreview) {
-            this.colorPreview.remove();
-            this.colorPreview = null;
-        }
-    }
+  }
 }

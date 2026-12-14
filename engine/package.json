@@ -2,24 +2,24 @@
   "name": "wick-engine",
   "version": "1.0.0",
   "description": "This is the official implementation of the Wick Editor Core Engine. <what does it do>. It is built to be easily plugged into used by a GUI for creating and editing Wick projects (e.g. the Wick Editor) or a player for embedding and running Wick projects (e.g. the Wick Player).",
-  "main": "index.js",
-  "directories": {
-    "lib": "lib",
-    "test": "tests"
+  "homepage": "https://github.com/Wicklets/wick-engine#readme",
+  "bugs": {
+    "url": "https://github.com/Wicklets/wick-engine/issues"
   },
-  "scripts": {
-    "generate-docs": "jsdoc -c jsdocs.json -r src/ -d docs/; cp -r docs/* ../../wick-editor-docs/; cd ../../wick-editor-docs; git add .; git commit -m 'update docs'; git push --force;"
-  },
+  "license": "TODO ADD LICENSE",
+  "author": "zrispo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Wicklets/wick-engine.git"
   },
-  "author": "zrispo",
-  "license": "TODO ADD LICENSE",
-  "bugs": {
-    "url": "https://github.com/Wicklets/wick-engine/issues"
+  "directories": {
+    "lib": "lib",
+    "test": "tests"
   },
-  "homepage": "https://github.com/Wicklets/wick-engine#readme",
+  "main": "index.js",
+  "scripts": {
+    "generate-docs": "jsdoc -c jsdocs.json -r src/ -d docs/; cp -r docs/* ../../wick-editor-docs/; cd ../../wick-editor-docs; git add .; git commit -m 'update docs'; git push --force;"
+  },
   "devDependencies": {
     "@babel/core": "^7.1.2",
     "jsdoc": "^3.6.4"

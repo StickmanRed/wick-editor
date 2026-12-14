@@ -17,118 +17,118 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import ClipAsset from './ClipAsset';
+import Wick from "src/Wick";
+import ClipAsset from "./ClipAsset";
 
 export default class GIFAsset extends ClipAsset {
-    /**
-     * Returns all valid MIME types for files which can be converted to GIFAssets.
-     * @return {string[]} Array of strings of MIME types in the form MediaType/Subtype.
-     */
-    static getValidMIMETypes () {
-        return ['image/gif'];
-    }
+  /**
+   * Returns all valid MIME types for files which can be converted to GIFAssets.
+   * @return {string[]} Array of strings of MIME types in the form MediaType/Subtype.
+   */
+  static getValidMIMETypes() {
+    return ["image/gif"];
+  }
 
-    /**
-     * Returns all valid extensions types for files which can be attempted to be
-     * converted to GIFAssets.
-     * @return  {string[]} Array of strings representing extensions.
-     */
-    static getValidExtensions () {
-        return ['.gif']
-    }
+  /**
+   * Returns all valid extensions types for files which can be attempted to be
+   * converted to GIFAssets.
+   * @return  {string[]} Array of strings representing extensions.
+   */
+  static getValidExtensions() {
+    return [".gif"];
+  }
 
-    /**
-     * Create a new GIFAsset from a series of images.
-     * @param {Wick.ImageAsset} images - The ImageAssets, in order of where they will appear in the timeline, which are used to create a ClipAsset
-     * @param {function} callback - Fuction to be called when the asset is done being created
-     */
-    static fromImages (images, project, callback) {
-        var clip = new Wick.Clip();
-        clip.activeFrame.remove();
+  /**
+   * Create a new GIFAsset from a series of images.
+   * @param {Wick.ImageAsset} images - The ImageAssets, in order of where they will appear in the timeline, which are used to create a ClipAsset
+   * @param {function} callback - Fuction to be called when the asset is done being created
+   */
+  static fromImages(images, project, callback) {
+    var clip = new Wick.Clip();
+    clip.activeFrame.remove();
 
-        var imagesCreatedCount = 0;
-        var processNextImage = () => {
-            images[imagesCreatedCount].createInstance(imagePath => {
-                // Create a frame for every image
-                var frame = new Wick.Frame({start: imagesCreatedCount+1});
-                frame.addPath(imagePath);
-                clip.activeLayer.addFrame(frame);
+    var imagesCreatedCount = 0;
+    var processNextImage = () => {
+      images[imagesCreatedCount].createInstance((imagePath) => {
+        // Create a frame for every image
+        var frame = new Wick.Frame({ start: imagesCreatedCount + 1 });
+        frame.addPath(imagePath);
+        clip.activeLayer.addFrame(frame);
 
-                // Check if all images have been created
-                imagesCreatedCount++;
-                if(imagesCreatedCount === images.length) {
-                    Wick.ClipAsset.fromClip(clip, project, clipAsset => {
-                        // Attach a reference to the resulting clip to all images
-                        images.forEach(image => {
-                            image.gifAssetUUID = clip.uuid;
-                        });
-
-                        clip.remove();
-                        callback(clipAsset);
-                    });
-                } else {
-                    processNextImage();
-                }
+        // Check if all images have been created
+        imagesCreatedCount++;
+        if (imagesCreatedCount === images.length) {
+          Wick.ClipAsset.fromClip(clip, project, (clipAsset) => {
+            // Attach a reference to the resulting clip to all images
+            images.forEach((image) => {
+              image.gifAssetUUID = clip.uuid;
             });
+
+            clip.remove();
+            callback(clipAsset);
+          });
+        } else {
+          processNextImage();
         }
+      });
+    };
 
-        processNextImage();
-    }
+    processNextImage();
+  }
 
-    /**
-     * Create a new GIFAsset.
-     * @param {object} args - Asset args, see Wick.Asset constructor
-     */
-    constructor (args) {
-        super(args);
-    }
+  /**
+   * Create a new GIFAsset.
+   * @param {object} args - Asset args, see Wick.Asset constructor
+   */
+  constructor(args) {
+    super(args);
+  }
 
-    _serialize (args) {
-        var data = super._serialize(args);
-        return data;
-    }
+  _serialize(args) {
+    var data = super._serialize(args);
+    return data;
+  }
 
-    _deserialize (data) {
-        super._deserialize(data);
-    }
+  _deserialize(data) {
+    super._deserialize(data);
+  }
 
-    get classname () {
-        return 'GIFAsset';
-    }
+  get classname() {
+    return "GIFAsset";
+  }
 
-    /**
-     * A list of objects that use this asset as their source.
-     * @returns {Wick.Clip[]}
-     */
-    getInstances () {
-        // Inherited from ClipAsset
-        return super.getInstances();
-    }
+  /**
+   * A list of objects that use this asset as their source.
+   * @returns {Wick.Clip[]}
+   */
+  getInstances() {
+    // Inherited from ClipAsset
+    return super.getInstances();
+  }
 
-    /**
-     * Check if there are any objects in the project that use this asset.
-     * @returns {boolean}
-     */
-    hasInstances () {
-        // Inherited from ClipAsset
-        return super.hasInstances();
-    }
+  /**
+   * Check if there are any objects in the project that use this asset.
+   * @returns {boolean}
+   */
+  hasInstances() {
+    // Inherited from ClipAsset
+    return super.hasInstances();
+  }
 
-    /**
-     * Removes all objects using this asset as their source from the project.
-     * @returns {boolean}
-     */
-    removeAllInstances () {
-        // Inherited from ClipAsset
-        super.removeAllInstances();
-    }
+  /**
+   * Removes all objects using this asset as their source from the project.
+   * @returns {boolean}
+   */
+  removeAllInstances() {
+    // Inherited from ClipAsset
+    super.removeAllInstances();
+  }
 
-    /**
-     * Load data in the asset
-     */
-    load (callback) {
-        // We don't need to do anything here, the data for ClipAssets/GIFAssets is just json
-        callback();
-    }
+  /**
+   * Load data in the asset
+   */
+  load(callback) {
+    // We don't need to do anything here, the data for ClipAssets/GIFAssets is just json
+    callback();
+  }
 }
