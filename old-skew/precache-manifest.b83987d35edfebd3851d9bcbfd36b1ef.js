@@ -1,19 +1,19 @@
 self.__precacheManifest = [
   {
-    "revision": "2097330ae9990e3d40cf",
-    "url": "/wick-editor/old-skew/static/css/main.4f43b033.chunk.css"
+    "revision": "473962445af6e3ec70fb",
+    "url": "/wick-editor/old-skew/static/css/main.2391fe8a.chunk.css"
   },
   {
-    "revision": "2097330ae9990e3d40cf",
-    "url": "/wick-editor/old-skew/static/js/main.2097330a.chunk.js"
+    "revision": "473962445af6e3ec70fb",
+    "url": "/wick-editor/old-skew/static/js/main.47396244.chunk.js"
   },
   {
-    "revision": "ee7b00a4014b918cb8fc",
-    "url": "/wick-editor/old-skew/static/css/1.e78dbb13.chunk.css"
+    "revision": "fb096c8766e69f5ed29d",
+    "url": "/wick-editor/old-skew/static/css/1.1eb9bcf6.chunk.css"
   },
   {
-    "revision": "ee7b00a4014b918cb8fc",
-    "url": "/wick-editor/old-skew/static/js/1.ee7b00a4.chunk.js"
+    "revision": "fb096c8766e69f5ed29d",
+    "url": "/wick-editor/old-skew/static/js/1.fb096c87.chunk.js"
   },
   {
     "revision": "403efae83f96b60bde21",
@@ -52,8 +52,20 @@ self.__precacheManifest = [
     "url": "/wick-editor/old-skew/static/media/brushsmoothness.4bad7455.svg"
   },
   {
+    "revision": "38501b87b5e94dabc104ab4ffc2fe8a1",
+    "url": "/wick-editor/old-skew/static/media/style-icon.38501b87.svg"
+  },
+  {
+    "revision": "8db1b4099de0edca9cd779e6566c990a",
+    "url": "/wick-editor/old-skew/static/media/style-icon-active.8db1b409.svg"
+  },
+  {
     "revision": "5c1d16f9b99249d7f58360c3c7441688",
     "url": "/wick-editor/old-skew/static/media/sound.5c1d16f9.svg"
+  },
+  {
+    "revision": "e1be1ab47b9048b0465271797c7ea0bc",
+    "url": "/wick-editor/old-skew/static/media/fillopacity-icon.e1be1ab4.svg"
   },
   {
     "revision": "03345b4c97237186b4b411c879663e34",
@@ -112,12 +124,8 @@ self.__precacheManifest = [
     "url": "/wick-editor/old-skew/static/media/swatches.2f1c23e9.svg"
   },
   {
-    "revision": "4f9c3f7d54c209ed50965e5dd2c30cd6",
-    "url": "/wick-editor/old-skew/static/media/linear.4f9c3f7d.svg"
-  },
-  {
-    "revision": "37e5537eddba04a2f8fe33c386fb807a",
-    "url": "/wick-editor/old-skew/static/media/radial.37e5537e.svg"
+    "revision": "2f03b033777850f1e7782f4d6b921fc9",
+    "url": "/wick-editor/old-skew/static/media/gradienttool.2f03b033.svg"
   },
   {
     "revision": "599d3aaa9ad0fbbc7e94b50a505c753c",
@@ -170,6 +178,14 @@ self.__precacheManifest = [
   {
     "revision": "5c9dd1b1e8aab988facdaa4783783f6c",
     "url": "/wick-editor/old-skew/static/media/relativebrush.5c9dd1b1.png"
+  },
+  {
+    "revision": "fa53efc66ded43f7886c6d728c9a651c",
+    "url": "/wick-editor/old-skew/static/media/gradient-mode-none.fa53efc6.svg"
+  },
+  {
+    "revision": "a1c6e94cf853f9d839c73eda455fff69",
+    "url": "/wick-editor/old-skew/static/media/gradient-mode-uniform.a1c6e94c.svg"
   },
   {
     "revision": "755e2c136b8e1db91199b4cfd888b94d",
@@ -270,6 +286,10 @@ self.__precacheManifest = [
   {
     "revision": "bc201a21e51a64c5229b23f8f3949257",
     "url": "/wick-editor/old-skew/static/media/upload-icon-dark.bc201a21.svg"
+  },
+  {
+    "revision": "d74a1a82e2ddc5a2e017e370d78b260d",
+    "url": "/wick-editor/old-skew/static/media/reverse-gradient.d74a1a82.svg"
   },
   {
     "revision": "35c8ded661f6bb463c5ecccdf1e04612",
@@ -584,14 +604,6 @@ self.__precacheManifest = [
     "url": "/wick-editor/old-skew/static/media/transform-icon-active.5e1e03e7.svg"
   },
   {
-    "revision": "38501b87b5e94dabc104ab4ffc2fe8a1",
-    "url": "/wick-editor/old-skew/static/media/style-icon.38501b87.svg"
-  },
-  {
-    "revision": "8db1b4099de0edca9cd779e6566c990a",
-    "url": "/wick-editor/old-skew/static/media/style-icon-active.8db1b409.svg"
-  },
-  {
     "revision": "da9ae860047599b002f8e153697faa9a",
     "url": "/wick-editor/old-skew/static/media/font-icon.da9ae860.svg"
   },
@@ -644,8 +656,24 @@ self.__precacheManifest = [
     "url": "/wick-editor/old-skew/static/media/opacity-icon.194043c2.svg"
   },
   {
-    "revision": "e1be1ab47b9048b0465271797c7ea0bc",
-    "url": "/wick-editor/old-skew/static/media/fillopacity-icon.e1be1ab4.svg"
+    "revision": "d644417c8d2847e3f728053633c70f64",
+    "url": "/wick-editor/old-skew/static/media/gradient-startX-icon.d644417c.svg"
+  },
+  {
+    "revision": "77d5238ccc643821e3f7670670b6363e",
+    "url": "/wick-editor/old-skew/static/media/gradient-startY-icon.77d5238c.svg"
+  },
+  {
+    "revision": "200dc645f6deec94a1481f111053fcd7",
+    "url": "/wick-editor/old-skew/static/media/gradient-endX-icon.200dc645.svg"
+  },
+  {
+    "revision": "03a87067aa8aa9d34bc429c156fe321f",
+    "url": "/wick-editor/old-skew/static/media/gradient-endY-icon.03a87067.svg"
+  },
+  {
+    "revision": "f8d5a147fd6353fcb10c95600370bfbc",
+    "url": "/wick-editor/old-skew/static/media/gradient-stopoffset-icon.f8d5a147.svg"
   },
   {
     "revision": "aea2219d900ab79f3eaa450b7f35fca4",
@@ -740,7 +768,7 @@ self.__precacheManifest = [
     "url": "/wick-editor/old-skew/static/media/white-heart.14b06d09.svg"
   },
   {
-    "revision": "ae5b9d50e6c72fac71146dfe8fd4bb02",
+    "revision": "599eb8f1d28208d0706b10b93180bed0",
     "url": "/wick-editor/old-skew/index.html"
   }
 ];

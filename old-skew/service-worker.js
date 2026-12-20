@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/3.6.3/workbox-sw.js");
 
 importScripts(
-  "/wick-editor/old-skew/precache-manifest.330768612aed7726f2e6497d70e09593.js"
+  "/wick-editor/old-skew/precache-manifest.b83987d35edfebd3851d9bcbfd36b1ef.js"
 );
 
 workbox.clientsClaim();
