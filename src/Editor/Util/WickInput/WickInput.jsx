@@ -21,7 +21,6 @@ import React, { Component } from 'react';
 import './_wickinput.scss';
 
 import Select from 'react-select';
-import 'react-dropdown/style.css';
 
 import ColorPicker from 'Editor/Util/ColorPicker/ColorPicker';
 import ReactTooltip from 'react-tooltip';
