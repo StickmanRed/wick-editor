@@ -17,20 +17,20 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import '../_inspectorrow.scss';
+import "../_inspectorrow.scss";
 
-import WickInput from 'Editor/Util/WickInput/WickInput';
+import WickInput from "Editor/Util/WickInput/WickInput";
 
 class InspectorInput extends Component {
   render() {
     return (
-      <div  className="inspector-input-element">
-        <WickInput {...this.props.inputProps} {...this.props.input}/>
+      <div className="inspector-input-element">
+        <WickInput {...this.props.inputProps} {...this.props.input} />
       </div>
     );
   }
 }
 
-export default InspectorInput
+export default InspectorInput;

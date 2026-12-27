@@ -17,26 +17,24 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_menubarsupportbutton.scss';
-import ActionButton from '../../../Util/ActionButton/ActionButton';
+import React, { Component } from "react";
+import "./_menubarsupportbutton.scss";
+import ActionButton from "../../../Util/ActionButton/ActionButton";
 
 class MenuBarSupportButton extends Component {
-
   render() {
-    return(
+    return (
       <div className="menu-bar-support-button">
-
         <ActionButton
           color="support"
           id={this.props.id}
           action={this.props.action}
           text={this.props.text}
-          icon={this.props.icon}>
-        </ActionButton>
+          icon={this.props.icon}
+        ></ActionButton>
       </div>
-    )
+    );
   }
 }
 
-export default MenuBarSupportButton
+export default MenuBarSupportButton;

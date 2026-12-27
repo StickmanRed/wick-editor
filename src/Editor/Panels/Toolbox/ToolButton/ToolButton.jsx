@@ -17,33 +17,35 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import HotKeyInterface from 'Editor/hotKeyMap';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
+import React, { Component } from "react";
+import HotKeyInterface from "Editor/hotKeyMap";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
 
-import './_toolbutton.scss';
+import "./_toolbutton.scss";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
 class ToolButton extends Component {
-  constructor (props) {
+  constructor(props) {
     super(props);
 
-    this.actionDefault = this.props.setActiveTool ?  () => this.props.setActiveTool(this.props.name) : null;
+    this.actionDefault = this.props.setActiveTool
+      ? () => this.props.setActiveTool(this.props.name)
+      : null;
   }
 
   getHotKey = (action) => {
     return HotKeyInterface.getHotKey(this.props.keyMap, action);
-  }
-  
+  };
+
   renderSelectButton = () => {
     return (
       <ActionButton
         color="tool"
-        isActive={ () => this.props.getActiveToolName() === this.props.name }
+        isActive={() => this.props.getActiveToolName() === this.props.name}
         id={"tool-button-" + this.props.name}
         tooltip={this.props.tooltip}
-        tooltipHotkey={this.getHotKey('activate-' + this.props.name)}
+        tooltipHotkey={this.getHotKey("activate-" + this.props.name)}
         action={this.props.action ? this.props.action : this.actionDefault}
         secondaryAction={this.props.secondaryAction}
         tooltipPlace={this.props.tooltipPlace ? this.props.tooltipPlace : "bottom"}
@@ -51,20 +53,17 @@ class ToolButton extends Component {
         className="tool-button-select"
         iconClassName={classNames("tool-button-icon", this.props.iconClassName)}
         dropdown={this.props.dropdown}
-        />
-    )
-  }
+      />
+    );
+  };
 
-  render () {
+  render() {
     return (
-      <div
-        className={this.props.className ? this.props.className : ''}>
-          <div className="tool-button-select-container">
-            {this.renderSelectButton()}
-          </div>
+      <div className={this.props.className ? this.props.className : ""}>
+        <div className="tool-button-select-container">{this.renderSelectButton()}</div>
       </div>
     );
   }
 }
 
-export default ToolButton
+export default ToolButton;

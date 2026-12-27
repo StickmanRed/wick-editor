@@ -17,14 +17,13 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-
+@use "Editor/_wickbrand.scss" as *;
 
 .make-animated-modal-body {
   width: 240px;
-  min-width: 240px;  
+  min-width: 240px;
   height: 330px;
-  padding: 20px; 
+  padding: 20px;
 }
 
 .make-animated-message-modal-button {
@@ -34,54 +33,54 @@
 #make-animated-modal-title {
   font-size: 18px;
   color: $editor-modal-text-gray;
-  font-weight: bold; 
+  font-weight: bold;
   text-align: left;
-  width: 100%; 
+  width: 100%;
 }
 
 #make-animated-modal-interior-content {
   display: flex;
   flex-direction: column;
-  width: 100%; 
+  width: 100%;
   height: 100%;
   justify-content: center;
   align-items: center;
 }
 
 #make-animated-modal-footer {
-  width: 100%; 
+  width: 100%;
   height: 28px;
   margin-top: 15px;
   display: flex;
-  flex-direction: row; 
+  flex-direction: row;
   align-items: center;
   justify-content: center;
 }
 
 #make-animated-modal-accept {
   width: 100%;
-  height: 100%; 
-} 
+  height: 100%;
+}
 
 #make-animated-asset-checkbox-container {
   display: flex;
   flex-direction: row;
-  align-items: center; 
-  justify-content: left; 
+  align-items: center;
+  justify-content: left;
 }
 
 .make-animated-asset-checkbox-input-container {
-  width: 20px; 
-  height: 20px; 
+  width: 20px;
+  height: 20px;
 }
 
 #make-animated-asset-checkbox-container {
-  margin-top: 10px; 
-  width: 100%; 
+  margin-top: 10px;
+  width: 100%;
 }
 
 #make-animated-asset-checkbox-message {
-  margin-left: 10px; 
+  margin-left: 10px;
   color: $editor-modal-text-gray;
 }
 

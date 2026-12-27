@@ -17,39 +17,38 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import InspectorInput from 'Editor/Panels/Inspector/InspectorRow/InspectorInput/InspectorInput';
+import InspectorInput from "Editor/Panels/Inspector/InspectorRow/InspectorInput/InspectorInput";
 
-import '../_inspectorrow.scss';
+import "../_inspectorrow.scss";
 
 class InspectorSelector extends Component {
   render() {
-    let idLabel = this.props.tooltip.replace(/\s+/g, '-').toLowerCase();
-    return(
+    let idLabel = this.props.tooltip.replace(/\s+/g, "-").toLowerCase();
+    return (
       <div className="inspector-row">
-        {/* Identifier */} 
+        {/* Identifier */}
         <label htmlFor={idLabel + "-input"} className="inspector-row-identifier">
           {this.props.tooltip}
         </label>
 
         {/* Input */}
         <div className="inspector-large-input-container">
-          <InspectorInput 
-            inputProps={{id: idLabel+ "-input"}}
-            input={
-              {
-                type: "select",
-                value: this.props.value,
-                onChange: this.props.onChange,
-                options: this.props.options,
-                className: this.props.className,
-              }
-            } />
+          <InspectorInput
+            inputProps={{ id: idLabel + "-input" }}
+            input={{
+              type: "select",
+              value: this.props.value,
+              onChange: this.props.onChange,
+              options: this.props.options,
+              className: this.props.className
+            }}
+          />
         </div>
       </div>
     );
   }
 }
 
-export default InspectorSelector
+export default InspectorSelector;

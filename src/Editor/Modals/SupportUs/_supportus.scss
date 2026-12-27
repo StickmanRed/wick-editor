@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 .support-modal-x-symbol {
   text-align: center;
@@ -26,33 +26,35 @@
   margin-right: 4px;
   color: white;
 }
- 
+
 .support-modal-body {
   width: 568px;
-  min-width: 240px;  
+  min-width: 240px;
   // height: 400px;
   height: auto;
-  padding: 20px; 
-  transition: height .5s, width .5s;
+  padding: 20px;
+  transition:
+    height 0.5s,
+    width 0.5s;
   transition-timing-function: ease-in-out;
   color: white;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
 }
 
 #support-modal-interior-content {
   display: flex;
   flex-direction: column;
-  width: 100%; 
+  width: 100%;
   height: 100%;
   // justify-content: center;
   // align-items: center;
 }
- 
-#support-modal-title{
+
+#support-modal-title {
   color: $editor-modal-text-gray;
-  font-weight: bold; 
+  font-weight: bold;
   text-align: left;
-  width: 100%; 
+  width: 100%;
   margin-bottom: 1em;
   display: flex;
   flex-direction: row;
@@ -130,13 +132,13 @@
 }
 
 .support-modal-patreon-progress {
-  background-color: #E85B46;
+  background-color: #e85b46;
   border-radius: 10px 0 0 10px;
   height: 10px;
 }
 
 .support-modal-github-progress {
-  background-color: #EC6CB9;
+  background-color: #ec6cb9;
   border-radius: 10px 0 0 10px;
   height: 10px;
 }
@@ -204,23 +206,25 @@
 
 .support-modal-body-mobile {
   width: 300px;
-  min-width: 240px;  
+  min-width: 240px;
   height: auto;
-  padding: 20px; 
-  transition: height .5s, width .5s;
+  padding: 20px;
+  transition:
+    height 0.5s,
+    width 0.5s;
   transition-timing-function: ease-in-out;
   color: white;
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
 }
 
-#support-modal-title-mobile{
+#support-modal-title-mobile {
   display: flex;
   flex-direction: row;
   align-items: center;
   color: $editor-modal-text-gray;
-  font-weight: bold; 
+  font-weight: bold;
   text-align: left;
-  width: 100%; 
+  width: 100%;
   margin-bottom: 0.5em;
 }
 

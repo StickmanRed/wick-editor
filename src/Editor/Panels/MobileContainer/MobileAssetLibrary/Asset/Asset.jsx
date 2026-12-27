@@ -17,13 +17,13 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useDrag } from 'react-dnd';
-import './_asset.scss';
-import DragDropTypes from 'Editor/DragDropTypes.js';
-import ToolIcon from 'Editor/Util/ToolIcon/ToolIcon';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
+import { useDrag } from "react-dnd";
+import "./_asset.scss";
+import DragDropTypes from "Editor/DragDropTypes.js";
+import ToolIcon from "Editor/Util/ToolIcon/ToolIcon";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
 function getIcon(classname) {
   if (classname === "ImageAsset") {
@@ -35,15 +35,15 @@ function getIcon(classname) {
   } else if (classname === "ButtonAsset") {
     return "button";
   } else if (classname === "FontAsset") {
-    return "font"
+    return "font";
   } else if (classname === "SVGAsset") {
-    return "svg"
+    return "svg";
   } else {
     return "asset";
   }
 }
 
-export default function Asset (props) {
+export default function Asset(props) {
   const [, drag] = useDrag({
     type: DragDropTypes.GET_ASSET_TYPE(props),
     item: () => ({ uuid: props.asset.uuid })
@@ -51,9 +51,9 @@ export default function Asset (props) {
 
   const addToCanvas = () => {
     let draggedItem = props.asset;
-    if(draggedItem.files && draggedItem.files.length > 0) {
+    if (draggedItem.files && draggedItem.files.length > 0) {
       // Dropped a file from native filesystem
-      if(draggedItem.files[0].name.endsWith('.wick')) {
+      if (draggedItem.files[0].name.endsWith(".wick")) {
         // Wick Project (.wick file)
         var file = draggedItem.files[0];
         props.importProjectAsWickFile(file);
@@ -65,36 +65,51 @@ export default function Asset (props) {
       // Dropped an asset from the asset library
       props.createImageFromAsset(draggedItem.uuid, 0, 0, true);
     }
-  }
+  };
 
   let icon = getIcon(props.asset.classname);
 
   return (
-    <div className={classNames("asset-item", {"asset-selected": props.isSelected})} ref={drag}>
-      <button 
-        className="select"
-        onClick={props.onClick}
-        >
+    <div className={classNames("asset-item", { "asset-selected": props.isSelected })} ref={drag}>
+      <button className="select" onClick={props.onClick}>
         <div className="asset-name-text">
-          <span><ToolIcon className="asset-icon" name={icon}/></span>
+          <span>
+            <ToolIcon className="asset-icon" name={icon} />
+          </span>
           <span>{props.asset.name}</span>
         </div>
       </button>
-      {props.isSelected &&
-      <div className="asset-buttons-container">
-        {props.asset.classname === "SoundAsset" &&
-        <span className="asset-button add"><ActionButton classsName="add" color="green" text="Add" action={() => props.addSoundToActiveFrame(props.asset)}/></span>
-        }
-        {props.asset.classname !== "SoundAsset" &&
-        <span className="asset-button add"><ActionButton classsName="add" color="green" text="Add" action={addToCanvas}/></span>
-        }
-        <span className="asset-button delete"><ActionButton classsName="delete" color="red" icon="delete-black" 
-        action={() => {
-          props.clearSelection();
-          props.selectObjects([props.asset]);
-          props.deleteSelectedObjects();
-        }}/></span>
-      </div>}
+      {props.isSelected && (
+        <div className="asset-buttons-container">
+          {props.asset.classname === "SoundAsset" && (
+            <span className="asset-button add">
+              <ActionButton
+                classsName="add"
+                color="green"
+                text="Add"
+                action={() => props.addSoundToActiveFrame(props.asset)}
+              />
+            </span>
+          )}
+          {props.asset.classname !== "SoundAsset" && (
+            <span className="asset-button add">
+              <ActionButton classsName="add" color="green" text="Add" action={addToCanvas} />
+            </span>
+          )}
+          <span className="asset-button delete">
+            <ActionButton
+              classsName="delete"
+              color="red"
+              icon="delete-black"
+              action={() => {
+                props.clearSelection();
+                props.selectObjects([props.asset]);
+                props.deleteSelectedObjects();
+              }}
+            />
+          </span>
+        </div>
+      )}
     </div>
-  )
+  );
 }

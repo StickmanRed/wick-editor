@@ -17,39 +17,42 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import MobileInspectorInput from '../MobileInspectorInput/MobileInspectorInput';
+import MobileInspectorInput from "../MobileInspectorInput/MobileInspectorInput";
 
-import '../_mobileinspectorrow.scss';
+import "../_mobileinspectorrow.scss";
 
 class MobileInspectorNumericInput extends Component {
-  
   render() {
-    let idLabel = this.props.tooltip.replace(/\s+/g, '-').toLowerCase();
+    let idLabel = this.props.tooltip.replace(/\s+/g, "-").toLowerCase();
 
-    let renderIdentifier = (this.props.icon) ? <img src={this.props.icon} alt={this.props.iconAlt} className="mobile-inspector-row-icon"></img>
-                                              : <label htmlFor={idLabel + "-input-mobile"} className="mobile-inspector-row-identifier">
-                                                  {this.props.tooltip}
-                                                </label>
-    return(
+    let renderIdentifier = this.props.icon ? (
+      <img
+        src={this.props.icon}
+        alt={this.props.iconAlt}
+        className="mobile-inspector-row-icon"
+      ></img>
+    ) : (
+      <label htmlFor={idLabel + "-input-mobile"} className="mobile-inspector-row-identifier">
+        {this.props.tooltip}
+      </label>
+    );
+    return (
       <div className="mobile-inspector-row">
-        {/* Identifier */} 
+        {/* Identifier */}
         {renderIdentifier}
 
         {/* Input */}
         <div className="mobile-inspector-small-input-container">
-          <MobileInspectorInput 
-            inputProps={{id: idLabel + "-input-mobile"}}
-            input={
-              {type: "numeric",
-              value: this.props.val,
-              onChange: this.props.onChange}
-            } />
+          <MobileInspectorInput
+            inputProps={{ id: idLabel + "-input-mobile" }}
+            input={{ type: "numeric", value: this.props.val, onChange: this.props.onChange }}
+          />
         </div>
       </div>
     );
   }
 }
 
-export default MobileInspectorNumericInput
+export default MobileInspectorNumericInput;

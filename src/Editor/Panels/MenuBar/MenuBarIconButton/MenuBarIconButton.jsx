@@ -17,13 +17,13 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_menubariconbutton.scss';
-import ActionButton from 'Editor/Util/ActionButton/ActionButton';
+import React, { Component } from "react";
+import "./_menubariconbutton.scss";
+import ActionButton from "Editor/Util/ActionButton/ActionButton";
 
 class MenuBarIconButton extends Component {
   render() {
-    return(
+    return (
       <div className="menu-bar-icon-button">
         <ActionButton
           color="menu"
@@ -31,11 +31,11 @@ class MenuBarIconButton extends Component {
           tooltip={this.props.tooltip}
           action={this.props.action}
           icon={this.props.icon}
-          tooltipPlace="bottom">
-        </ActionButton>
+          tooltipPlace="bottom"
+        ></ActionButton>
       </div>
-    )
+    );
   }
 }
 
-export default MenuBarIconButton
+export default MenuBarIconButton;

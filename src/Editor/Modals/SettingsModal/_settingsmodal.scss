@@ -17,34 +17,34 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
- @use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
- $settings-modal-height: 375px;
- $settings-title-height: 32px;
- $modal-margin: 15px;
- $settings-body-height: $settings-modal-height - $settings-title-height - (2 * $modal-margin);
+$settings-modal-height: 375px;
+$settings-title-height: 32px;
+$modal-margin: 15px;
+$settings-body-height: $settings-modal-height - $settings-title-height - (2 * $modal-margin);
 
 .settings-modal-title {
-    height: $settings-title-height;
-    min-height: $settings-title-height; 
-    font-size: 18px;
-    color: $editor-modal-text-gray;
-    font-weight: bold; 
-    text-align: left;
-    width: 100%;
+  height: $settings-title-height;
+  min-height: $settings-title-height;
+  font-size: 18px;
+  color: $editor-modal-text-gray;
+  font-weight: bold;
+  text-align: left;
+  width: 100%;
 }
 
 .settings-modal-body {
-    width: 100%;
-    height: $settings-body-height;
+  width: 100%;
+  height: $settings-body-height;
 }
 
 .settings-modal-container {
-    width: 500px;
-    height: $settings-modal-height;
+  width: 500px;
+  height: $settings-modal-height;
 }
 .settings-modal-container.mobile {
-    width: 80%;
-    max-width: 400px;
-    height: 500px;
+  width: 80%;
+  max-width: 400px;
+  height: 500px;
 }

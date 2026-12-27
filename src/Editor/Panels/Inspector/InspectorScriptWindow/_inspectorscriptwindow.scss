@@ -17,20 +17,20 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-@use '../_inspector.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
+@use "../_inspector.scss" as *;
 
-$script-window-margin: 5px; 
+$script-window-margin: 5px;
 
 .inspector-script-window-row-container {
-    height: 25px; 
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between; 
-    border-radius: 3px;
-    margin-top: $script-window-margin; 
-    margin-left: $script-window-margin;
-    margin-right: $script-window-margin;
+  height: 25px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-radius: 3px;
+  margin-top: $script-window-margin;
+  margin-left: $script-window-margin;
+  margin-right: $script-window-margin;
 }
 
 .inspector-script-window-container {
@@ -41,12 +41,12 @@ $script-window-margin: 5px;
 }
 
 .inspector-script-window-container {
-  height: 100%; 
-  padding-bottom: 5px; 
+  height: 100%;
+  padding-bottom: 5px;
 }
 
 .inspector-script-window-header {
-  width: 100%; 
+  width: 100%;
   height: 25px;
   background-color: $editor-secondary;
   color: #ffffff; //$editor-secondary-text;
@@ -57,5 +57,5 @@ $script-window-margin: 5px;
 
 .inspector-add-script-button {
   height: 25px;
-  width: 100%; 
+  width: 100%;
 }

@@ -17,17 +17,17 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React from 'react';
-import ReactDOM from 'react-dom';
-import './index.css';
-import Editor from './Editor/Editor';
-import * as serviceWorker from './serviceWorker';
-import initializeDefaultFileHandlers from './files/filehandler';
+import React from "react";
+import ReactDOM from "react-dom";
+import "./index.css";
+import Editor from "./Editor/Editor";
+import * as serviceWorker from "./serviceWorker";
+import initializeDefaultFileHandlers from "./files/filehandler";
 
 // Creates file handlers in the window.
 initializeDefaultFileHandlers();
 
-ReactDOM.render(<Editor />, document.getElementById('root'));
+ReactDOM.render(<Editor />, document.getElementById("root"));
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.

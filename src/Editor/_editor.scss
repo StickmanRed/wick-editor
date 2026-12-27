@@ -17,8 +17,8 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use './_wickbrand.scss' as *;
-@forward './wickbrand.scss';
+@use "./_wickbrand.scss" as *;
+@forward "./wickbrand.scss";
 
 $menu-bar-height: 40px;
 $toolbox-height: 40px;
@@ -33,7 +33,9 @@ body {
 .toolbox-container {
   height: $toolbox-height;
   transition-timing-function: ease-in-out;
-  transition: width .5s, height .5s; 
+  transition:
+    width 0.5s,
+    height 0.5s;
 }
 
 .toolbox-container-medium {
@@ -47,14 +49,16 @@ body {
 .editor-canvas-timeline-panel {
   height: calc(100% - #{$toolbox-height});
   transition-timing-function: ease-in-out;
-  transition: width .5s, height .5s; 
+  transition:
+    width 0.5s,
+    height 0.5s;
 }
 
 .editor-canvas-timeline-panel-medium {
   height: calc(100% - #{$medium-toolbox-height});
 }
 
-// Small not yet implemented, defaults to medium size. 
+// Small not yet implemented, defaults to medium size.
 .editor-canvas-timeline-panel-small {
   height: calc(100% - #{$medium-toolbox-height});
 }
@@ -81,7 +85,7 @@ body {
 #flexible-container {
   height: calc(100% - #{$menu-bar-height});
   width: 100%;
-  background-color: #AAA;
+  background-color: #aaa;
   display: inline-block;
   position: absolute;
   top: #{$menu-bar-height};
@@ -102,14 +106,14 @@ body {
 
 // Toasts
 .Toastify__toast {
-  font-family: 'Nunito Sans';
+  font-family: "Nunito Sans";
   font-weight: 800;
   font-size: 24px;
   border-radius: 3px;
 }
 
-.Toastify__toast button{
-  font-family: 'Nunito Sans';
+.Toastify__toast button {
+  font-family: "Nunito Sans";
   font-weight: 800;
   font-size: 24px;
 }
@@ -119,27 +123,27 @@ body {
 }
 
 .info-toast-background button {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .info-toast-body {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .error-toast-background {
-  background-color: #AC1706;//$wick-red-dark;
+  background-color: #ac1706; //$wick-red-dark;
 }
 
 .error-toast-background button {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .error-toast-body {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .warning-toast-background {
-  background-color: $wick-yellow-light;//$wick-yellow-dark;
+  background-color: $wick-yellow-light; //$wick-yellow-dark;
 }
 
 .warning-toast-background button {
@@ -151,7 +155,7 @@ body {
 }
 
 .success-toast-background {
-  background-color: $wick-green-light;//$wick-green-dark;
+  background-color: $wick-green-light; //$wick-green-dark;
 }
 
 .success-toast-background button {
@@ -183,77 +187,91 @@ body {
   display: flex;
   position: relative;
   height: 100%;
-  width: 100%; }
+  width: 100%;
+}
 
 .reflex-container.horizontal {
-  flex-direction: column; }
+  flex-direction: column;
+}
 
 .reflex-container.vertical {
-  flex-direction: row; }
+  flex-direction: row;
+}
 
 .reflex-container > .reflex-element {
   position: relative;
   overflow: auto;
   height: 100%;
-  width: 100%; }
+  width: 100%;
+}
 
 .reflex-container.reflex-resizing > .reflex-element {
   pointer-events: none;
   -webkit-user-select: none;
-     -moz-user-select: none;
-      -ms-user-select: none;
-          user-select: none; }
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 
 .reflex-container > .reflex-element > .reflex-size-aware {
   height: 100%;
-  width: 100%; }
+  width: 100%;
+}
 
 .reflex-container > .reflex-splitter {
   background-color: $splitter-color;
-  z-index: 0; }
+  z-index: 0;
+}
 
 .reflex-container > .reflex-splitter.active,
 .reflex-container > .reflex-splitter:hover {
   background-color: $splitter-highlight-color;
-  transition: all 1s ease; }
+  transition: all 1s ease;
+}
 
 .horizontal > .reflex-splitter {
   border-bottom: $splitter-width solid $splitter-color !important;
   border-top: $splitter-width solid $splitter-color !important;
   cursor: row-resize;
   width: 100%;
-  height: $splitter-width }
+  height: $splitter-width;
+}
 
 .reflex-element.horizontal .reflex-handle {
   cursor: row-resize;
   -webkit-user-select: none;
-     -moz-user-select: none;
-      -ms-user-select: none;
-          user-select: none; }
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 
 .reflex-container.horizontal > .reflex-splitter:hover,
 .reflex-container.horizontal > .reflex-splitter.active {
   border-bottom: $splitter-width solid $splitter-highlight-color !important;
-  border-top: $splitter-width solid $splitter-highlight-color !important; }
+  border-top: $splitter-width solid $splitter-highlight-color !important;
+}
 
 .reflex-container.vertical > .reflex-splitter {
   border-right: $splitter-width solid $splitter-color !important;
   border-left: $splitter-width solid $splitter-color !important;
   cursor: col-resize;
   height: 100%;
-  width: $splitter-width; }
+  width: $splitter-width;
+}
 
 .reflex-element.vertical .reflex-handle {
   cursor: col-resize;
   -webkit-user-select: none;
-     -moz-user-select: none;
-      -ms-user-select: none;
-          user-select: none; }
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 
 .reflex-container.vertical > .reflex-splitter:hover,
 .reflex-container.vertical > .reflex-splitter.active {
   border-right: $splitter-width solid $splitter-highlight-color !important;
-  border-left: $splitter-width solid $splitter-highlight-color !important; }
+  border-left: $splitter-width solid $splitter-highlight-color !important;
+}
 
 .reflex-container > .reflex-splitter.reflex-thin {
   box-sizing: border-box;
@@ -261,12 +279,16 @@ body {
   -webkit-background-clip: padding;
   background-clip: padding-box;
   opacity: 0.2;
-  z-index: 0; }
+  z-index: 0;
+}
 
-.reflex-container > .reflex-splitter.reflex-thin.active
-.reflex-container > .reflex-splitter.reflex-thin:hover {
+.reflex-container
+  > .reflex-splitter.reflex-thin.active
+  .reflex-container
+  > .reflex-splitter.reflex-thin:hover {
   transition: all 1.5s ease;
-  opacity: 0.5; }
+  opacity: 0.5;
+}
 
 .reflex-container.horizontal > .reflex-splitter.reflex-thin {
   border-bottom: $splitter-width solid $splitter-color !important;
@@ -274,12 +296,14 @@ body {
   height: $splitter-width;
   cursor: row-resize;
   margin: -$splitter-width 0;
-  width: 100%; }
+  width: 100%;
+}
 
 .reflex-container.horizontal > .reflex-splitter.reflex-thin.active,
 .reflex-container.horizontal > .reflex-splitter.reflex-thin:hover {
   border-bottom: $splitter-width solid $splitter-highlight-color !important;
-  border-top: $splitter-width solid $splitter-highlight-color !important; }
+  border-top: $splitter-width solid $splitter-highlight-color !important;
+}
 
 .reflex-container.vertical > .reflex-splitter.reflex-thin {
   border-right: $splitter-width solid $splitter-color !important;
@@ -287,12 +311,14 @@ body {
   width: $splitter-width !important;
   cursor: col-resize;
   margin: 0 - $splitter-width;
-  height: 100%; }
+  height: 100%;
+}
 
 .reflex-container.vertical > .reflex-splitter.reflex-thin.active,
 .reflex-container.vertical > .reflex-splitter.reflex-thin:hover {
   border-right: $splitter-width solid $splitter-highlight-color !important;
-  border-left: $splitter-width solid $splitter-highlight-color !important; }
+  border-left: $splitter-width solid $splitter-highlight-color !important;
+}
 
 .mobile-reflex-splitter {
   height: 15px !important;

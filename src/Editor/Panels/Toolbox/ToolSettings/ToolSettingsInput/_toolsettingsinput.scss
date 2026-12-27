@@ -17,8 +17,8 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-@use '../toolsettings.scss' as *; 
+@use "Editor/_wickbrand.scss" as *;
+@use "../toolsettings.scss" as *;
 
 $settings-input-size: 40px;
 
@@ -48,7 +48,7 @@ $settings-input-size: 40px;
 
 // https://css-tricks.com/snippets/css/css-triangle/
 .settings-numeric-slider-popover-arrow::before {
-  content: '';
+  content: "";
   display: block;
   width: 0;
   height: 0;

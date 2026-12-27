@@ -17,28 +17,27 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-
+@use "Editor/_wickbrand.scss" as *;
 
 .autosave-modal-body {
   width: 240px;
-  min-width: 240px;  
+  min-width: 240px;
   height: 200px;
-  padding: 20px; 
+  padding: 20px;
 }
 
 #autosave-modal-title {
   font-size: 18px;
   color: $editor-modal-text-gray;
-  font-weight: bold; 
+  font-weight: bold;
   text-align: center;
-  margin-top: 0px; 
+  margin-top: 0px;
 }
 
 #autosave-modal-interior-content {
   display: flex;
   flex-direction: column;
-  width: 100%; 
+  width: 100%;
   height: 120px;
   justify-content: center;
   align-items: center;
@@ -48,29 +47,29 @@
   width: 100%;
   color: $editor-modal-text-gray;
   text-align: center;
-  font-size: 14px; 
+  font-size: 14px;
 }
 
 #autosave-modal-footer {
-  width: 100%; 
+  width: 100%;
   height: 40px;
   margin-top: 15px;
   display: flex;
-  flex-direction: row; 
+  flex-direction: row;
   align-items: center;
   justify-content: center;
 }
 
 #autosave-modal-cancel {
-  width: 90px; 
-  height: 100%; 
+  width: 90px;
+  height: 100%;
 }
 
 #autosave-modal-accept {
   width: 90px;
   height: 100%;
   margin-left: 18px;
-} 
+}
 
 .autosave-modal-button-text {
   display: flex;

@@ -17,27 +17,22 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
-import './_inspectortitle.scss';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { Component } from "react";
+import "./_inspectortitle.scss";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 class InspectorTitle extends Component {
-
   renderSelectionType = () => {
-    return (
-      <div className="inspector-title-selection-type">
-        {this.props.title}
-      </div>
-    )
-  }
+    return <div className="inspector-title-selection-type">{this.props.title}</div>;
+  };
   render() {
-    return(
+    return (
       <div className="inspector-title">
         <div className="inspector-title-name">Inspector</div>
         {this.props.type && this.props.title && this.renderSelectionType()}
       </div>
-    )
+    );
   }
 }
 
-export default InspectorTitle
+export default InspectorTitle;

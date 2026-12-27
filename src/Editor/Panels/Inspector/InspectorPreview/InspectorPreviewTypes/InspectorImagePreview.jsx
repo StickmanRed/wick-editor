@@ -17,25 +17,23 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
-import InspectorPreview from 'Editor/Panels/Inspector/InspectorPreview/InspectorPreview';
+import InspectorPreview from "Editor/Panels/Inspector/InspectorPreview/InspectorPreview";
 
 class InspectorImagePreview extends Component {
   render() {
-    return(
-        <InspectorPreview
-          icon={this.props.icon}
-          preview={true}
-          info={
-            {
-              type: "image",
-              src: this.props.src
-            }
-          }
-        />
-    )
+    return (
+      <InspectorPreview
+        icon={this.props.icon}
+        preview={true}
+        info={{
+          type: "image",
+          src: this.props.src
+        }}
+      />
+    );
   }
 }
 
-export default InspectorImagePreview
+export default InspectorImagePreview;

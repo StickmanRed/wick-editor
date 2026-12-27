@@ -17,9 +17,9 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
-$action-button-transition-duration: .2s;
+$action-button-transition-duration: 0.2s;
 
 .action-button {
   width: 100%;
@@ -49,7 +49,6 @@ $action-button-transition-duration: .2s;
   align-items: center;
   justify-content: center;
 }
-
 
 .dropdown-extra-icon {
   height: 6px;
@@ -159,12 +158,12 @@ body.hasHover .action-button-red:hover {
   -webkit-transition-duration: $action-button-transition-duration; /* Safari */
   transition-duration: $action-button-transition-duration;
 
-  background-color: #A30000;
+  background-color: #a30000;
   color: $wick-red-text;
 }
 
 body.hasHover .action-button-dark-red:hover {
-  background-color: #B30000;
+  background-color: #b30000;
   color: $wick-red-text;
 }
 
@@ -224,7 +223,6 @@ body.hasHover .action-button-green:hover {
   color: $wick-green-text;
 }
 
-
 .action-button-yellow {
   -webkit-transition-duration: $action-button-transition-duration; /* Safari */
   transition-duration: $action-button-transition-duration;
@@ -258,20 +256,20 @@ body.hasHover .action-button-yellow:hover {
 
 body.hasHover .action-button-tool:hover {
   //background-color: $wick-green-light;
-  border: 2px solid #29F1A3;
+  border: 2px solid #29f1a3;
   color: black;
 }
 
 .action-button-tool:active {
   //background-color: $wick-green-dark;
-  border: 2px solid #01C094;
+  border: 2px solid #01c094;
   background-color: $editor-secondary;
   color: black;
 }
 
 .action-button-tool.active-button {
   //background-color: $wick-green-dark;
-  border: 2px solid #01C094;
+  border: 2px solid #01c094;
   color: black;
 }
 
@@ -295,7 +293,7 @@ body.hasHover .action-button-menu:hover {
   color: $editor-menubar-project-text;
 }
 
-.action-button-menu img{
+.action-button-menu img {
   width: auto;
 }
 
@@ -337,7 +335,7 @@ body.hasHover .action-button-tool-settings:hover {
 
   background-color: $editor-primary;
   color: $editor-primary-property-text;
-  border: 1.5px solid #CCCCCC; //$editor-primary-property-text;
+  border: 1.5px solid #cccccc; //$editor-primary-property-text;
   font-size: 16px;
 }
 
@@ -400,12 +398,12 @@ body.hasHover .action-button-gray:hover {
 
 body.hasHover .action-button-gray-green:hover {
   background-color: $wick-green;
-  color: black;//white;
+  color: black; //white;
 }
 
 .action-button-gray-green:active {
   background-color: $wick-green-dark;
-  color: black //white;
+  color: black; //white;
 }
 
 .action-button-gray-green.active-button {
@@ -516,7 +514,7 @@ body.hasHover .action-button-inspector:hover {
   transition-duration: $action-button-transition-duration;
 
   background-color: $editor-popout-secondary;
-  color: white;//$editor-popout-secondary-text;
+  color: white; //$editor-popout-secondary-text;
   font-size: 16px;
 }
 
@@ -542,28 +540,28 @@ body.hasHover .action-button-reference:hover {
   transition-duration: $action-button-transition-duration;
 
   background-color: $editor-primary;
-  color: #CCCCCC; //$editor-primary-text;
+  color: #cccccc; //$editor-primary-text;
   font-size: 16px;
 }
 
 body.hasHover .action-button-script-name:hover {
   //background-color: $editor-secondary;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .action-button-script-name:active {
   //background-color: $editor-primary;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .action-button-script-name.active-button {
   //background-color: $editor-primary;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .action-button-script-name-text {
   text-align: left;
-  vertical-align: center; 
+  vertical-align: center;
 }
 
 .action-button-flame {
@@ -610,14 +608,14 @@ body.hasHover .action-button-flame:hover {
   cursor: pointer;
 }
 
-.action-button-support img{
+.action-button-support img {
   width: 18px;
   height: auto;
   order: 1;
 }
 
-.action-button-support span{
-  font-family: 'Nunito Sans';
+.action-button-support span {
+  font-family: "Nunito Sans";
   padding-left: 5px;
   order: 2;
 }

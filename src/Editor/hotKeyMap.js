@@ -19,11 +19,11 @@
 
 // Use React Hotkeys style mappings
 class HotKeyInterface extends Object {
-  static get DEFAULT_REPEAT_START_MS () {
+  static get DEFAULT_REPEAT_START_MS() {
     return 500;
   }
 
-  static get DEFAULT_REPEAT_MS () {
+  static get DEFAULT_REPEAT_MS() {
     return 20;
   }
 
@@ -45,7 +45,7 @@ class HotKeyInterface extends Object {
     this.customHotKeys = {};
 
     // Keys that should always work.
-    this.essentialKeys = ['preview-play-toggle'];
+    this.essentialKeys = ["preview-play-toggle"];
   }
 
   // Create mappings of actions to keys
@@ -53,304 +53,307 @@ class HotKeyInterface extends Object {
 
   createDefaultKeyMap = () => {
     this.keyMap = {
-      'activate-brush': {
+      "activate-brush": {
         name: "Activate Brush",
-        sequences: ['b'],
+        sequences: ["b"]
       },
-      'activate-cursor': {
+      "activate-cursor": {
         name: "Activate Cursor",
-        sequences: ['c', 'v'],
+        sequences: ["c", "v"]
       },
-      'activate-path-cursor': {
+      "activate-path-cursor": {
         name: "Activate Path Cursor",
-        sequences: ['a'],
+        sequences: ["a"]
       },
-      'activate-pencil': {
+      "activate-pencil": {
         name: "Activate Pencil",
-        sequences: ['p'],
+        sequences: ["p"]
       },
-      'activate-eraser': {
+      "activate-eraser": {
         name: "Activate Eraser",
-        sequences: ['e'],
+        sequences: ["e"]
       },
-      'activate-rectangle': {
+      "activate-rectangle": {
         name: "Activate Rectangle",
-        sequences: ['r'],
+        sequences: ["r"]
       },
-      'activate-ellipse': {
+      "activate-ellipse": {
         name: "Activate Ellipse",
-        sequences: ['o'],
+        sequences: ["o"]
       },
-      'activate-line': {
+      "activate-line": {
         name: "Activate Line",
-        sequences: ['l'],
+        sequences: ["l"]
       },
-      'activate-text': {
+      "activate-text": {
         name: "Activate Text",
-        sequences: ['t'],
+        sequences: ["t"]
       },
-      'activate-pan': {
+      "activate-pan": {
         name: "Activate Pan",
-        sequences: ['x'],
+        sequences: ["x"]
       },
-      'deactivate-pan': {
+      "deactivate-pan": {
         name: "Deactivate Pan",
-        sequences: [{sequence: "x", action: "keyup"}],
+        sequences: [{ sequence: "x", action: "keyup" }]
       },
-      'activate-fillbucket': {
+      "activate-fillbucket": {
         name: "Activate Fill",
-        sequences: ['f', 'g'],
+        sequences: ["f", "g"]
       },
-      'activate-eyedropper': {
+      "activate-eyedropper": {
         name: "Activate Eyedropper",
-        sequences: ['d', 'i'],
+        sequences: ["d", "i"]
       },
-      'deactivate-eyedropper': {
+      "deactivate-eyedropper": {
         name: "Deactivate Eyedropper",
-        sequences: [{sequence: "d", action: "keyup"}, {sequence: "i", action: "keyup"}],
+        sequences: [
+          { sequence: "d", action: "keyup" },
+          { sequence: "i", action: "keyup" }
+        ]
       },
-      'activate-zoom': {
+      "activate-zoom": {
         name: "Deactivate Zoom",
-        sequences: ['z'],
+        sequences: ["z"]
       },
-      'delete': {
+      delete: {
         name: "Delete",
-        sequences: ['backspace', 'del'],
+        sequences: ["backspace", "del"]
       },
-      'preview-play-toggle': {
+      "preview-play-toggle": {
         name: "Preview Play",
-        sequences: ['k'],
+        sequences: ["k"]
       },
-      'preview-play-from-start': {
+      "preview-play-from-start": {
         name: "Preview Play from Start",
-        sequences: ['meta+k'],
+        sequences: ["meta+k"]
       },
-      'undo': {
+      undo: {
         name: "Undo",
-        sequences: ['meta+z'],
+        sequences: ["meta+z"]
       },
-      'redo': {
+      redo: {
         name: "Redo",
-        sequences: ['meta+y'],
+        sequences: ["meta+y"]
       },
-      'copy': {
+      copy: {
         name: "Copy",
-        sequences: ['meta+c'],
+        sequences: ["meta+c"]
       },
-      'paste': {
+      paste: {
         name: "Paste",
-        sequences: ['meta+v'],
+        sequences: ["meta+v"]
       },
-      'duplicate': {
+      duplicate: {
         name: "Duplicate",
-        sequences: ['meta+d'],
+        sequences: ["meta+d"]
       },
-      'cut': {
+      cut: {
         name: "Cut",
-        sequences: ['meta+x'],
+        sequences: ["meta+x"]
       },
-      'break-apart': {
+      "break-apart": {
         name: "Break Apart",
-        sequences: ['meta+b'],
+        sequences: ["meta+b"]
       },
-      'grow-brush-size': {
+      "grow-brush-size": {
         name: "Increase Brush Size",
-        sequences: [']'],
+        sequences: ["]"]
       },
-      'shrink-brush-size': {
+      "shrink-brush-size": {
         name: "Shrink Brush Size",
-        sequences: ['['],
+        sequences: ["["]
       },
-      'move-playhead-forwards': {
+      "move-playhead-forwards": {
         name: "Move Playhead Forward",
-        sequences: ['.'],
-        repeatable: true,
+        sequences: ["."],
+        repeatable: true
       },
-      'move-playhead-backwards': {
+      "move-playhead-backwards": {
         name: "Move Playhead Back",
-        sequences: [','],
-        repeatable: true,
+        sequences: [","],
+        repeatable: true
       },
-      'extend-frame': {
+      "extend-frame": {
         name: "Extend Frame",
-        sequences: ['shift+.'],
-        repeatable: true,
+        sequences: ["shift+."],
+        repeatable: true
       },
-      'shrink-frame': {
+      "shrink-frame": {
         name: "Shrink Frame",
-        sequences: ['shift+,'],
-        repeatable: true,
+        sequences: ["shift+,"],
+        repeatable: true
       },
-      'extend-and-push-other-frames': {
+      "extend-and-push-other-frames": {
         name: "Extend And Push Frames",
-        sequences: ['shift+]'],
-        repeatable: true,
+        sequences: ["shift+]"],
+        repeatable: true
       },
-      'shrink-and-pull-other-frames': {
+      "shrink-and-pull-other-frames": {
         name: "Shrink And Pull Frames",
-        sequences: ['shift+['],
-        repeatable: true,
+        sequences: ["shift+["],
+        repeatable: true
       },
-      'move-frame-right': {
+      "move-frame-right": {
         name: "Move Frame Right",
-        sequences: ['meta+shift+.'],
-        repeatable: true,
+        sequences: ["meta+shift+."],
+        repeatable: true
       },
-      'move-frame-left': {
+      "move-frame-left": {
         name: "Move Frame Left",
-        sequences: ['meta+shift+,'],
-        repeatable: true,
+        sequences: ["meta+shift+,"],
+        repeatable: true
       },
-      'create-tween': {
+      "create-tween": {
         name: "Create Tween",
-        sequences: ['shift+t'],
+        sequences: ["shift+t"]
       },
-      'cut-frame': {
+      "cut-frame": {
         name: "Cut Frame",
-        sequences: ['shift+c'],
+        sequences: ["shift+c"]
       },
-      'insert-blank-frame': {
+      "insert-blank-frame": {
         name: "Insert Blank Frame",
-        sequences: ['shift+8'],
+        sequences: ["shift+8"]
       },
-      'select-all': {
+      "select-all": {
         name: "Select All",
-        sequences: ['meta+a'],
+        sequences: ["meta+a"]
       },
-      'bring-to-front': {
+      "bring-to-front": {
         name: "Bring to Front",
-        sequences: ['meta+shift+up'],
+        sequences: ["meta+shift+up"]
       },
-      'move-forwards': {
+      "move-forwards": {
         name: "Move Forwards",
-        sequences: ['meta+up'],
+        sequences: ["meta+up"]
       },
-      'send-to-back': {
+      "send-to-back": {
         name: "Send to Back",
-        sequences: ['meta+shift+down'],
+        sequences: ["meta+shift+down"]
       },
-      'move-backwards': {
+      "move-backwards": {
         name: "Move Backwards",
-        sequences: ['meta+down'],
+        sequences: ["meta+down"]
       },
-      'nudge-up': {
+      "nudge-up": {
         name: "Nudge Up",
-        sequences: ['up'],
-        repeatable: true,
+        sequences: ["up"],
+        repeatable: true
       },
-      'nudge-down': {
+      "nudge-down": {
         name: "Nudge Down",
-        sequences: ['down'],
-        repeatable: true,
+        sequences: ["down"],
+        repeatable: true
       },
-      'nudge-left': {
+      "nudge-left": {
         name: "Nudge Left",
-        sequences: ['left'],
-        repeatable: true,
+        sequences: ["left"],
+        repeatable: true
       },
-      'nudge-right': {
+      "nudge-right": {
         name: "Nudge Right",
-        sequences: ['right'],
-        repeatable: true,
+        sequences: ["right"],
+        repeatable: true
       },
-      'nudge-up-more': {
+      "nudge-up-more": {
         name: "Nudge Up More",
-        sequences: ['shift+up'],
-        repeatable: true,
+        sequences: ["shift+up"],
+        repeatable: true
       },
-      'nudge-down-more': {
+      "nudge-down-more": {
         name: "Nudge Down More",
-        sequences: ['shift+down'],
-        repeatable: true,
+        sequences: ["shift+down"],
+        repeatable: true
       },
-      'nudge-left-more': {
+      "nudge-left-more": {
         name: "Nudge Left More",
-        sequences: ['shift+left'],
-        repeatable: true,
+        sequences: ["shift+left"],
+        repeatable: true
       },
-      'nudge-right-more': {
+      "nudge-right-more": {
         name: "Nudge Right More",
-        sequences: ['shift+right'],
-        repeatable: true,
+        sequences: ["shift+right"],
+        repeatable: true
       },
-      'toggle-script-editor': {
+      "toggle-script-editor": {
         name: "Toggle Script Editor",
         // Note: Chrome and Firefox seem to use different backquotes.
         // This should ensure that the hotkey works on both browsers.
-        sequences: ['`', '`'],
+        sequences: ["`", "`"]
       },
-      'export-project-as-wick-file': {
+      "export-project-as-wick-file": {
         name: "Save Project",
-        sequences: ['meta+s'],
+        sequences: ["meta+s"]
       },
-      'import-project-as-wick-file': {
+      "import-project-as-wick-file": {
         name: "Open Project",
-        sequences: ['meta+o'],
+        sequences: ["meta+o"]
       },
-      'create-clip-from-selection': {
+      "create-clip-from-selection": {
         name: "Create Clip from Selection",
-        sequences: ['meta+g'],
+        sequences: ["meta+g"]
       },
-      'break-apart-selection': {
+      "break-apart-selection": {
         name: "Break Apart Selection",
-        sequences: ['meta+shift+g'],
+        sequences: ["meta+shift+g"]
       },
-      'export-selection': {
+      "export-selection": {
         name: "Export Selected Clip",
-        sequences: ['meta+e'],
-      }, 
-      'export-project-to-new-window': {
+        sequences: ["meta+e"]
+      },
+      "export-project-to-new-window": {
         name: "Export Project to New Window",
-        sequences: ['alt+k']
+        sequences: ["alt+k"]
       },
-      'toggle-onion-skinning': {
+      "toggle-onion-skinning": {
         name: "Toggle Onion Skinning",
-        sequences: ['0']
-      }, 
-      'leave-focus': {
-        name: "Leave Focus",
-        sequences : ['alt+f'],
+        sequences: ["0"]
       },
-      'toggle-clip-borders': {
+      "leave-focus": {
+        name: "Leave Focus",
+        sequences: ["alt+f"]
+      },
+      "toggle-clip-borders": {
         name: "Toggle Clip Borders",
-        sequences : ['9'],
-      }, 
-      'shrink-active-frames': {
+        sequences: ["9"]
+      },
+      "shrink-active-frames": {
         name: "Shrink Active Frames",
-        sequences : ['shift+5'],
-      }, 
-      'extend-active-frames': {
+        sequences: ["shift+5"]
+      },
+      "extend-active-frames": {
         name: "Extend Active Frames",
-        sequences : ['shift+4'],
+        sequences: ["shift+4"]
       }
-    }
+    };
 
     // Create special sequence for repeatable hotkeys
-    this.keyMap['finish-repeating'] = {
-      name: 'Finish Repeating',
-      sequences: [],
-    }
+    this.keyMap["finish-repeating"] = {
+      name: "Finish Repeating",
+      sequences: []
+    };
     // Map all repeatable sequences to the custom handler that clears the repeat timers (see finishRepeating)
-    for(var name in this.keyMap) {
+    for (var name in this.keyMap) {
       var key = this.keyMap[name];
-      if(key.repeatable) {
-        key.sequences.forEach(sequence => {
-          this.keyMap['finish-repeating'].sequences.push({
+      if (key.repeatable) {
+        key.sequences.forEach((sequence) => {
+          this.keyMap["finish-repeating"].sequences.push({
             sequence: sequence,
-            action: 'keyup',
+            action: "keyup"
           });
         });
       }
     }
-  }
+  };
 
   /**
    * CreateHandlerGroups
    * Defines groups of event handlers for hotkeys. This should be used to generate a hotkey list.
-   * 
+   *
    */
   createHandlerGroups = () => {
-    return ({
+    return {
       "Drawing Tools": [
         "activate-brush",
         "activate-cursor",
@@ -359,52 +362,47 @@ class HotKeyInterface extends Object {
         "activate-rectangle",
         "activate-ellipse",
         "activate-line",
-        "activate-path-cursor", 
+        "activate-path-cursor",
         "activate-text",
         "activate-fillbucket",
-        "activate-eyedropper",
+        "activate-eyedropper"
       ],
-      "Drawing Tool Options": [
-        "grow-brush-size",
-        "shrink-brush-size",
-      ],
+      "Drawing Tool Options": ["grow-brush-size", "shrink-brush-size"],
       "Edit Controls": [
         "delete",
         "break-apart",
-        "undo", 
+        "undo",
         "redo",
-        "copy", 
+        "copy",
         "cut",
         "paste",
         "duplicate",
-        "select-all",
+        "select-all"
       ],
-      "Windows and Modals": [
-        "toggle-script-editor",
-      ], 
+      "Windows and Modals": ["toggle-script-editor"],
       "Canvas Selection": [
         "create-clip-from-selection",
-        "bring-to-front", 
-        "send-to-back", 
+        "bring-to-front",
+        "send-to-back",
         "move-forwards",
         "move-backwards",
-        "nudge-up", 
-        "nudge-down", 
+        "nudge-up",
+        "nudge-down",
         "nudge-left",
         "nudge-right",
         "nudge-up-more",
         "nudge-down-more",
         "nudge-left-more",
-        "nudge-right-more",
+        "nudge-right-more"
       ],
       "Canvas Controls": [
         "activate-pan",
         "activate-zoom",
         "toggle-onion-skinning",
         "toggle-clip-borders",
-        "leave-focus",
+        "leave-focus"
       ],
-      "Timeline": [
+      Timeline: [
         "move-playhead-forwards",
         "move-playhead-backwards",
         "extend-frame",
@@ -417,112 +415,105 @@ class HotKeyInterface extends Object {
         "move-frame-left",
         "create-tween",
         "cut-frame",
-        "insert-blank-frame",
+        "insert-blank-frame"
       ],
-      "Export": [
-        "export-project-as-wick-file",
-        "export-selection",
-      ],
-      "Preview": [
-        "preview-play-toggle",
-        "preview-play-from-start",
-        "export-project-to-new-window",
-      ],
-    });
-  }
+      Export: ["export-project-as-wick-file", "export-selection"],
+      Preview: ["preview-play-toggle", "preview-play-from-start", "export-project-to-new-window"]
+    };
+  };
 
   createDefaultHandlers = () => {
     this.handlers = {
-      'activate-brush': (() => this.editor.setActiveTool("brush")),
-      'activate-cursor': (() => this.editor.setActiveTool("cursor")),
-      'activate-pencil': (() => this.editor.setActiveTool("pencil")),
-      'activate-eraser': (() => this.editor.setActiveTool("eraser")),
-      'activate-rectangle': (() => this.editor.setActiveTool("rectangle")),
-      'activate-ellipse': (() => this.editor.setActiveTool("ellipse")),
-      'activate-line': (() => this.editor.setActiveTool("line")),
-      'activate-text': (() => this.editor.setActiveTool("text")),
-      'activate-fillbucket': (() => this.editor.setActiveTool("fillbucket")),
-      'activate-path-cursor': (() => this.editor.setActiveTool("pathcursor")),
-      'activate-eyedropper': (() => this.editor.setActiveTool("eyedropper")),
-      'deactivate-eyedropper': this.editor.activateLastTool,
-      'activate-pan': (() => this.editor.setActiveTool("pan")),
-      'deactivate-pan': this.editor.activateLastTool,
-      'activate-zoom': (() => this.editor.setActiveTool("zoom")),
-      'delete': this.editor.deleteSelectedObjects,
-      'preview-play-toggle': this.editor.togglePreviewPlaying,
-      'preview-play-from-start': this.editor.startPreviewPlayFromBeginning,
-      'break-apart': this.editor.breakApartSelection,
-      'undo': this.editor.undoAction,
-      'redo': this.editor.redoAction,
-      'leave-focus': this.editor.focusTimelineOfParentObject,
-      'do-nothing': (() => console.log("donothing")),
-      'copy': this.editor.copySelectionToClipboard,
-      'paste': this.editor.pasteFromClipboard,
-      'cut': this.editor.cutSelectionToClipboard,
-      'duplicate': this.editor.duplicateSelection,
-      'grow-brush-size': (() => this.editor.changeBrushSize(2)),
-      'shrink-brush-size': (() => this.editor.changeBrushSize(-2)),
-      'move-playhead-forwards': this.editor.movePlayheadForwards,
-      'move-playhead-backwards': this.editor.movePlayheadBackwards,
-      'extend-frame': this.editor.extendFrame,
-      'shrink-frame': this.editor.shrinkFrame,
-      'extend-and-push-other-frames': this.editor.extendSelectedFramesAndPushOtherFrames,
-      'shrink-and-pull-other-frames': this.editor.shrinkSelectedFramesAndPullOtherFrames,
-      'move-frame-right': this.editor.moveFrameRight,
-      'move-frame-left': this.editor.moveFrameLeft,
-      'create-tween': this.editor.createTween,
-      'cut-frame': this.editor.cutFrame,
-      'insert-blank-frame': this.editor.insertBlankFrame,
-      'select-all': this.editor.selectAll,
-      'bring-to-front': this.editor.sendSelectionToFront,
-      'send-to-back': this.editor.sendSelectionToBack,
-      'move-forwards': this.editor.moveSelectionForwards,
-      'move-backwards': this.editor.moveSelectionBackwards,
-      'nudge-up': this.editor.nudgeSelectionUp,
-      'nudge-down': this.editor.nudgeSelectionDown,
-      'nudge-left': this.editor.nudgeSelectionLeft,
-      'nudge-right': this.editor.nudgeSelectionRight,
-      'nudge-up-more': this.editor.nudgeSelectionUpMore,
-      'nudge-down-more': this.editor.nudgeSelectionDownMore,
-      'nudge-left-more': this.editor.nudgeSelectionLeftMore,
-      'nudge-right-more': this.editor.nudgeSelectionRightMore,
-      'toggle-script-editor': this.editor.toggleCodeEditor,
-      'export-project-as-wick-file': this.editor.exportProjectAsWickFile,
-      'export-project-to-new-window': this.editor.exportProjectToNewWindow,
-      'import-project-as-wick-file': (() => console.log("Ctrl-O as a shortcut doesn't work yet.")),
-      'create-clip-from-selection': (() => this.editor.createClipFromSelection("", false)),
-      'break-apart-selection': (() => this.editor.breakApartSelection()),
-      'export-selection': this.editor.exportSelectedClip,
-      'toggle-onion-skinning': this.editor.toggleOnionSkin,
-      'toggle-clip-borders': this.editor.toggleClipBorders,
-      'finish-repeating': this.finishRepeating,
-      'shrink-active-frames': this.editor.shrinkActiveFramesAndPullOtherFrames,
-      'extend-active-frames': this.editor.extendActiveFramesAndPushOtherFrames,
-    }
+      "activate-brush": () => this.editor.setActiveTool("brush"),
+      "activate-cursor": () => this.editor.setActiveTool("cursor"),
+      "activate-pencil": () => this.editor.setActiveTool("pencil"),
+      "activate-eraser": () => this.editor.setActiveTool("eraser"),
+      "activate-rectangle": () => this.editor.setActiveTool("rectangle"),
+      "activate-ellipse": () => this.editor.setActiveTool("ellipse"),
+      "activate-line": () => this.editor.setActiveTool("line"),
+      "activate-text": () => this.editor.setActiveTool("text"),
+      "activate-fillbucket": () => this.editor.setActiveTool("fillbucket"),
+      "activate-path-cursor": () => this.editor.setActiveTool("pathcursor"),
+      "activate-eyedropper": () => this.editor.setActiveTool("eyedropper"),
+      "deactivate-eyedropper": this.editor.activateLastTool,
+      "activate-pan": () => this.editor.setActiveTool("pan"),
+      "deactivate-pan": this.editor.activateLastTool,
+      "activate-zoom": () => this.editor.setActiveTool("zoom"),
+      delete: this.editor.deleteSelectedObjects,
+      "preview-play-toggle": this.editor.togglePreviewPlaying,
+      "preview-play-from-start": this.editor.startPreviewPlayFromBeginning,
+      "break-apart": this.editor.breakApartSelection,
+      undo: this.editor.undoAction,
+      redo: this.editor.redoAction,
+      "leave-focus": this.editor.focusTimelineOfParentObject,
+      "do-nothing": () => console.log("donothing"),
+      copy: this.editor.copySelectionToClipboard,
+      paste: this.editor.pasteFromClipboard,
+      cut: this.editor.cutSelectionToClipboard,
+      duplicate: this.editor.duplicateSelection,
+      "grow-brush-size": () => this.editor.changeBrushSize(2),
+      "shrink-brush-size": () => this.editor.changeBrushSize(-2),
+      "move-playhead-forwards": this.editor.movePlayheadForwards,
+      "move-playhead-backwards": this.editor.movePlayheadBackwards,
+      "extend-frame": this.editor.extendFrame,
+      "shrink-frame": this.editor.shrinkFrame,
+      "extend-and-push-other-frames": this.editor.extendSelectedFramesAndPushOtherFrames,
+      "shrink-and-pull-other-frames": this.editor.shrinkSelectedFramesAndPullOtherFrames,
+      "move-frame-right": this.editor.moveFrameRight,
+      "move-frame-left": this.editor.moveFrameLeft,
+      "create-tween": this.editor.createTween,
+      "cut-frame": this.editor.cutFrame,
+      "insert-blank-frame": this.editor.insertBlankFrame,
+      "select-all": this.editor.selectAll,
+      "bring-to-front": this.editor.sendSelectionToFront,
+      "send-to-back": this.editor.sendSelectionToBack,
+      "move-forwards": this.editor.moveSelectionForwards,
+      "move-backwards": this.editor.moveSelectionBackwards,
+      "nudge-up": this.editor.nudgeSelectionUp,
+      "nudge-down": this.editor.nudgeSelectionDown,
+      "nudge-left": this.editor.nudgeSelectionLeft,
+      "nudge-right": this.editor.nudgeSelectionRight,
+      "nudge-up-more": this.editor.nudgeSelectionUpMore,
+      "nudge-down-more": this.editor.nudgeSelectionDownMore,
+      "nudge-left-more": this.editor.nudgeSelectionLeftMore,
+      "nudge-right-more": this.editor.nudgeSelectionRightMore,
+      "toggle-script-editor": this.editor.toggleCodeEditor,
+      "export-project-as-wick-file": this.editor.exportProjectAsWickFile,
+      "export-project-to-new-window": this.editor.exportProjectToNewWindow,
+      "import-project-as-wick-file": () => console.log("Ctrl-O as a shortcut doesn't work yet."),
+      "create-clip-from-selection": () => this.editor.createClipFromSelection("", false),
+      "break-apart-selection": () => this.editor.breakApartSelection(),
+      "export-selection": this.editor.exportSelectedClip,
+      "toggle-onion-skinning": this.editor.toggleOnionSkin,
+      "toggle-clip-borders": this.editor.toggleClipBorders,
+      "finish-repeating": this.finishRepeating,
+      "shrink-active-frames": this.editor.shrinkActiveFramesAndPullOtherFrames,
+      "extend-active-frames": this.editor.extendActiveFramesAndPushOtherFrames
+    };
 
     // Wrap each handler for some custom functionality (see wrapHotkeyFunction)
-    for(let name in this.handlers) {
+    for (let name in this.handlers) {
       let origHandler = this.handlers[name];
-      this.handlers[name] = ((e) => {
+      this.handlers[name] = (e) => {
         this.wrapHotkeyFunction(e, name, origHandler);
-      });
+      };
     }
 
     // Emergency stopgap to make sure the repeat timers don't get stuck
-    document.addEventListener('keyup', () => {
+    document.addEventListener("keyup", () => {
       this.finishRepeating();
     });
-  }
+  };
 
   wrapHotkeyFunction = (e, name, fn) => {
-    if(e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+    if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
       // If we are not on a text input area, use the hotkey's function
       e.preventDefault();
       fn();
 
       // Start the repeat timers if this hotkey is repeatable
       var options = this.keyMap[name];
-      if(options.repeatable) {
+      if (options.repeatable) {
         this.repeatKeyTimeout = setTimeout(() => {
           this.repeatKeyInterval = setInterval(() => {
             fn();
@@ -533,17 +524,17 @@ class HotKeyInterface extends Object {
       // Otherwise, don't call preventDefault and the browser will do it's
       // native keyboard shortcut function (i.e. copy and stuff)
     }
-  }
+  };
 
   finishRepeating = () => {
-    if(this.repeatKeyInterval || this.repeatKeyTimeout) {
+    if (this.repeatKeyInterval || this.repeatKeyTimeout) {
       clearInterval(this.repeatKeyInterval);
       clearTimeout(this.repeatKeyTimeout);
       this.repeatKeyInterval = null;
       this.repeatKeyTimeout = null;
       this.editor.projectDidChange();
     }
-  }
+  };
 
   // Sets the hotkey interface's custom hotkeys. Ignores null or undefined inputs.
   // Expects a parameter customHotKeys of the following schema.
@@ -554,28 +545,28 @@ class HotKeyInterface extends Object {
   setCustomHotKeys = (customHotKeys) => {
     if (!customHotKeys) return; // Ignore operation if customHotKeys is not set.
     this.customHotKeys = customHotKeys;
-  }
+  };
 
   // Returns the application keymap, with modifications for custom hotkeys.
   getKeyMap = () => {
     return this.modifyKeyMap(this.keyMap, this.customHotKeys);
-  }
+  };
 
   // Returns the application key handlers, with modifications for custom hotkeys.
   getHandlers = () => {
     return this.handlers;
-  }
+  };
 
   // Returns essential keymap of the application, with modifications for custom hotkeys.
   getEssentialKeyMap = () => {
     let essentialMap = this.filterObject(this.essentialKeys, this.getKeyMap());
     return this.modifyKeyMap(essentialMap, this.customHotKeys);
-  }
+  };
 
   // Returns essential keyhandlers for the application, with modifications for custom hotkeys.
   getEssentialKeyHandlers = () => {
     return this.filterObject(this.essentialKeys, this.getHandlers());
-  }
+  };
 
   modifyKeyMap = (keyMap, customKeys) => {
     if (!customKeys) customKeys = {};
@@ -588,23 +579,22 @@ class HotKeyInterface extends Object {
 
     var replacement = "ctrl";
     if (isMac) {
-      replacement = "cmd"
+      replacement = "cmd";
     }
 
     Object.keys(keyMap).forEach((actionName) => {
-
       // Set default attributes...
       let oldSequences = keyMap[actionName].sequences.concat([]);
-      oldSequences.forEach((sequence,i) => {
+      oldSequences.forEach((sequence, i) => {
         let newSequence = sequence;
 
         if (typeof sequence === "string") {
           newSequence = sequence.replace("meta", replacement);
         } else if (typeof sequence === "object") {
           newSequence = {
-              sequence: sequence.sequence.replace("meta", replacement),
-              action: sequence.action,
-          }
+            sequence: sequence.sequence.replace("meta", replacement),
+            action: sequence.action
+          };
         }
         oldSequences[i] = newSequence;
       });
@@ -612,9 +602,9 @@ class HotKeyInterface extends Object {
       // Copy over each action.
       newKeyMap[actionName] = {
         name: keyMap[actionName].name,
-        sequences: oldSequences, // Ensure we get a deep copy of this array, avoid reference errors.
-      }
-      
+        sequences: oldSequences // Ensure we get a deep copy of this array, avoid reference errors.
+      };
+
       // Update keymap with new attributes.
       if (customKeys[actionName]) {
         let customSequences = customKeys[actionName];
@@ -629,17 +619,19 @@ class HotKeyInterface extends Object {
       }
     });
 
-    let keyup_exceptions = ["activate-pan", 'activate-eyedropper'];
+    let keyup_exceptions = ["activate-pan", "activate-eyedropper"];
     keyup_exceptions.forEach((exception) => {
       if (customKeys[exception]) {
         Object.keys(customKeys[exception]).forEach((key, i) => {
           let customSequence = customKeys[exception][key];
           if ((customSequence || customSequence === "") && newKeyMap["de" + exception]) {
             if (typeof customSequence === "string") {
-              newKeyMap["de" + exception].sequences[i] = {sequence: customSequence, action: "keyup"};
-            }
-            else if (typeof customSequence === "object") {
-              newKeyMap["de" + exception].sequences[i] = {...customSequence, action: "keyup"};
+              newKeyMap["de" + exception].sequences[i] = {
+                sequence: customSequence,
+                action: "keyup"
+              };
+            } else if (typeof customSequence === "object") {
+              newKeyMap["de" + exception].sequences[i] = { ...customSequence, action: "keyup" };
             }
           }
         });
@@ -647,7 +639,7 @@ class HotKeyInterface extends Object {
     });
 
     return newKeyMap;
-  }
+  };
 
   /**
    * Returns a filtered object that only contains provided keys
@@ -656,11 +648,11 @@ class HotKeyInterface extends Object {
    * @return {object}         filtered object
    */
   filterObject(filters, obj) {
-    let map = {}
+    let map = {};
 
-    this.essentialKeys.forEach(key => {
+    this.essentialKeys.forEach((key) => {
       if (key in obj) {
-        map[key] = obj[key]
+        map[key] = obj[key];
       }
     });
 
@@ -668,29 +660,29 @@ class HotKeyInterface extends Object {
   }
 
   // Replaces keys with symbols.
-  static replaceKeys (str) {
+  static replaceKeys(str) {
     const keys = [
-      ['shift', '⇪'],
-      ['Shift', '⇪'],
-      ['arrowleft', '⇨'],
-      ['left', '⇦'],
-      ['Left', '⇦'],
-      ['arrowright', '⇨'],
-      ['right', '⇨'],
-      ['Right', '⇨'],
-      ['arrowup', '⇧'],
-      ['up', '⇧'],
-      ['Up', '⇧'],
-      ['arrowdown', '⇩'],
-      ['down', '⇩'],
-      ['Down', '⇩'],
-      ['command', '⌘'],
-      ['Command', '⌘'],
-    ]
+      ["shift", "⇪"],
+      ["Shift", "⇪"],
+      ["arrowleft", "⇨"],
+      ["left", "⇦"],
+      ["Left", "⇦"],
+      ["arrowright", "⇨"],
+      ["right", "⇨"],
+      ["Right", "⇨"],
+      ["arrowup", "⇧"],
+      ["up", "⇧"],
+      ["Up", "⇧"],
+      ["arrowdown", "⇩"],
+      ["down", "⇩"],
+      ["Down", "⇩"],
+      ["command", "⌘"],
+      ["Command", "⌘"]
+    ];
 
     let newStr = str;
 
-    keys.forEach(swap => {
+    keys.forEach((swap) => {
       newStr = newStr.replace(swap[0], swap[1]);
     });
 
@@ -700,15 +692,15 @@ class HotKeyInterface extends Object {
   /**
    * Returns the first hotkey associated with an action from a keymap.
    * @param {Object} keymap - Keymap object
-   * @param {string} action - String representing an action in the editor. i.e. 'activate-zoom'. 
+   * @param {string} action - String representing an action in the editor. i.e. 'activate-zoom'.
    */
-  static getHotKey (keymap, action) {
-    if (!keymap) return '';
-    if (!action) return '';
+  static getHotKey(keymap, action) {
+    if (!keymap) return "";
+    if (!action) return "";
 
     let option = keymap[action];
-    if (!option) return '';
-    if (!option.sequences || !option.sequences[0]) return '';
+    if (!option) return "";
+    if (!option.sequences || !option.sequences[0]) return "";
 
     return option.sequences[0];
   }

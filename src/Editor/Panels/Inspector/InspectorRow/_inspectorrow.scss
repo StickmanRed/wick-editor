@@ -17,8 +17,8 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
-@use '../_inspector.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
+@use "../_inspector.scss" as *;
 
 $inspector-element-padding: 1.5%;
 $row-identifier-width: 30%;
@@ -76,14 +76,12 @@ $large-input-width: calc(100% - #{$row-identifier-width});
   width: $medium-input-width;
   padding-right: 0;
   padding-left: $inspector-element-padding;
-
 }
 
 .inspector-large-input-container {
   width: $large-input-width;
   padding-right: 0;
   padding-left: $inspector-element-padding;
-
 }
 
 .inspector-input-element {

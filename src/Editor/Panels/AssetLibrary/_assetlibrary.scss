@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $upload-button-height: 25px;
 $filter-height: 40px;
@@ -43,7 +43,7 @@ $filter-height: 40px;
 }
 
 .asset-library-title-text {
-  color: #FFFFFF; //$editor-primary-property-text;
+  color: #ffffff; //$editor-primary-property-text;
   font-size: 20px;
   display: inline-flex;
   align-items: center;
@@ -83,8 +83,8 @@ $filter-height: 40px;
 }
 
 .asset-library-filter-icon {
-  height: calc(#{$filter-height} * .5);
-  width: calc(#{$filter-height} * .5);
+  height: calc(#{$filter-height} * 0.5);
+  width: calc(#{$filter-height} * 0.5);
   margin-left: 4px;
   margin-right: 4px;
 }
@@ -101,9 +101,9 @@ $filter-height: 40px;
 #asset-library-filter-input {
   background: transparent;
   border: none;
-  color: #CFCFCF; //$editor-primary-property-text;
+  color: #cfcfcf; //$editor-primary-property-text;
 }
 
 #asset-library-filter-input::placeholder {
-  color: #CFCFCF; //$editor-primary-property-text;
+  color: #cfcfcf; //$editor-primary-property-text;
 }

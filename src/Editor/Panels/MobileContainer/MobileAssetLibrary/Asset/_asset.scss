@@ -17,7 +17,7 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@use 'Editor/_wickbrand.scss' as *;
+@use "Editor/_wickbrand.scss" as *;
 
 $asset-height: 28px;
 $asset-margin: 4px;
@@ -60,12 +60,12 @@ $asset-margin: 4px;
 
 .asset-item {
   border: none;
-  transition: .2s;
+  transition: 0.2s;
   width: calc(100% - 2 * #{$asset-margin});
   //height: $asset-height;
   line-height: $asset-height;
   background-color: $editor-secondary;
-  color: #FFFFFF; //$editor-secondary-text;
+  color: #ffffff; //$editor-secondary-text;
   margin-top: $asset-margin;
   margin-left: $asset-margin;
   margin-right: $asset-margin;
@@ -79,14 +79,14 @@ $asset-margin: 4px;
 
 .asset-item:hover {
   background-color: $editor-primary;
-  color: #FFFFFF; //$editor-primary-property-text;
+  color: #ffffff; //$editor-primary-property-text;
   cursor: grab;
 }
 
 .asset-icon {
   display: inline-flex;
-  width: calc(#{$asset-height} * .8);
-  height: calc(#{$asset-height} * .8);
+  width: calc(#{$asset-height} * 0.8);
+  height: calc(#{$asset-height} * 0.8);
   margin-right: 5px;
 }
 
@@ -101,7 +101,7 @@ $asset-margin: 4px;
 .asset-item.asset-selected {
   border: 2px solid $editor-green-highlight;
   margin: calc(#{$asset-margin} - 2px);
-  transition: .2s;
+  transition: 0.2s;
   background-color: $editor-primary;
-  color: #FFFFFF; //$editor-primary-property-text;
+  color: #ffffff; //$editor-primary-property-text;
 }
