@@ -22,11 +22,10 @@ export default defineConfig({
   input: "src/Wick.js",
   output: {
     banner: banner,
-    cleanDir: true,
     file: "dist/wickengine.js",
     format: "iife",
     name: "Wick",
-    sourcemap: true
+    minify: true
   },
   resolve: {
     alias: {

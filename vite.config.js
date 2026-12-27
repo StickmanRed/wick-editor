@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 
 export default defineConfig({
-  base: process.env.PUBLIC_URL || "/",
+  base: process.env.PUBLIC_URL || "/wick-editor/",
   server: {
     port: 3000,
     open: true
