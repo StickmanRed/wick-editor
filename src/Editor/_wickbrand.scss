@@ -318,11 +318,6 @@ $interface-input-roundness: 5px;
 $docked-title-height: 26px;
 $docked-margin: 6px;
 
-// Export some colors to be used in JS in some places (canvas, timeline)
-:export {
-  editorCanvasBorder: $editor-canvas-border;
-}
-
 button:focus, input:focus {
   //We went with outlines to avoid sizing weirdness,
   //borders may be good to fit around rounded elements, but 

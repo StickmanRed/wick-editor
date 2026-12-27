@@ -23,7 +23,7 @@ import WickInput from 'Editor/Util/WickInput/WickInput';
 import { Rnd } from 'react-rnd';
 import ActionButton from 'Editor/Util/ActionButton/ActionButton';
 import AddScriptPanel from './AddScriptPanel/AddScriptPanel';
-import { Console } from 'console-feed'
+import Console from 'console-feed/lib/Component';
 
 // Import Ace Editor and themes.
 import AceEditor from 'react-ace';
@@ -40,6 +40,8 @@ import 'Editor/styles/PopOuts/_wickcodeeditor.css';
 
 import capitalize from 'Editor/Util/DataFunctions/capitalize';
 import ToolIcon from '../../Util/ToolIcon/ToolIcon';
+
+import classNames from 'classnames';
 
 const editorThemes = [
   {
@@ -62,8 +64,6 @@ const editorThemes = [
     value: 'github',
     label: 'Github',
   }]
-
-let classNames = require('classnames');
 
 export default function WickCodeEditor(props) {
 
