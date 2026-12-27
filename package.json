@@ -11,7 +11,7 @@
   "scripts": {
     "start": "vite",
     "build": "vite build && cp CNAME_editor ./build/CNAME;",
-    "build-engine": "cd engine && shx mkdir -p dist && rolldown -c && node ./postbuild.js && shx cp -r dist/. ../public/corelibs/wick-engine/",
+    "build-engine": "cd engine && npm run build",
     "test": "",
     "engine-tests": "cd engine; python -m SimpleHTTPServer 9999",
     "format": "oxfmt",
