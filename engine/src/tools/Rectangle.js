@@ -17,7 +17,10 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-Wick.Tools.Rectangle = class extends Wick.Tool {
+import paper from 'lib/paper.js';
+import Tool from './Tool';
+
+export default class Rectangle extends Tool {
     /**
      *
      */
