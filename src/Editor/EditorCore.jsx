@@ -46,13 +46,6 @@ class EditorCore extends Component {
         this.project.toolSettings.setSetting('fillColor', new window.Wick.Color(color));
       };
 
-      // We must manually close the brush modes popup here, because otherwise the page
-      // will crash because the popup can no longer find the brush modes toggle button
-      // on the page.
-      // See: https://github.com/reactstrap/reactstrap/issues/894
-      this.toggleBrushModes(false);
-      this.toggleCursorTransformModes(false);
-
       this.projectDidChange({ actionName: "Set Active Tool: " + newTool });
     }
   }

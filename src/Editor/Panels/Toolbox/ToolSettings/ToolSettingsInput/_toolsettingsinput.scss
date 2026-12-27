@@ -46,11 +46,16 @@ $settings-input-size: 40px;
   margin-right: 4px;
 }
 
-.settings-numeric-slider-popover {
-  z-index: unset;
-}
-.settings-numeric-slider-popover .arrow::after {
-  border-bottom-color: $editor-primary;
+// https://css-tricks.com/snippets/css/css-triangle/
+.settings-numeric-slider-popover-arrow::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid $editor-primary;
+  translate: 0 -8px;
 }
 
 .settings-checkbox-input {
