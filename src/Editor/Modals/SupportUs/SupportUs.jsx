@@ -16,9 +16,7 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-
-import React, { Component, Fragment } from "react";
-import WickModal from "Editor/Modals/WickModal/WickModal";
+import Modal from "Editor/Theme/Modal/Modal";
 
 import flashy from "../../../resources/support-us-icons/flashy.png";
 import patreonLogoWhite from "../../../resources/support-us-icons/patreon-logo-white.svg";
@@ -29,203 +27,155 @@ import instagramIcon from "../../../resources/support-us-icons/instagram.svg";
 import twitterIcon from "../../../resources/support-us-icons/twitter.svg";
 import whiteHeart from "../../../resources/support-us-icons/white-heart.svg";
 
-import "./_supportus.scss";
+import styles from "./_supportus.module.scss";
 
-class SupportUs extends Component {
-  constructor() {
-    super();
+export default function SupportUs(props) {
+  const patreonProgress = 218;
+  const patreonGoal = 1000;
+  const githubProgress = 2;
+  const githubGoal = 10;
 
-    this.progressData = {
-      patreonProgress: 218,
-      patreonGoal: 1000,
-      githubProgress: 2,
-      githubGoal: 10
-    };
-  }
+  const renderContentDisplay = () => (
+    <div className={props.isMobile ? styles.ContentRowMobile : styles.ContentRow}>
+      <div className={styles.ContentCol}>
+        <ColTitle imageSrc={patreonLogoWhite} imageAlt="white patreon logo" title="Patreon" />
+        <ColContent
+          topText="for individuals and creators"
+          bottomText={"Goal: $" + patreonProgress + " / $" + patreonGoal + " per month"}
+          progress={patreonProgress / patreonGoal}
+          progressBarClassName={styles.PatreonProgress}
+        />
+        <ColButton
+          className={styles.PatreonButton}
+          link="https://www.patreon.com/WickEditor"
+          imageSrc={patreonLogoWhite}
+          imageAlt="white patreon logo"
+          text="Become a Patron"
+        />
+      </div>
+      <div className={styles.ContentCol}>
+        <ColTitle imageSrc={githubLogoWhite} imageAlt="white github logo" title="Github Sponsors" />
+        <ColContent
+          topText="for businesses and developers"
+          bottomText={"Goal: " + githubProgress + " of " + githubGoal + " sponsors found"}
+          progress={githubProgress / githubGoal}
+          progressBarClassName={styles.GithubProgress}
+        />
+        <ColButton
+          className={styles.GithubButton}
+          link="https://github.com/sponsors/Wicklets"
+          imageSrc={githubHeart}
+          imageAlt="pink heart"
+          text="Sponsor"
+        />
+      </div>
+    </div>
+  );
 
-  renderMobileModal(contentDisplay, footerDisplay) {
+  const renderFooterDisplay = () => (
+    <>
+      <p className={styles.FooterText}>
+        Follow us and share your work with <p className={styles.Hashtag}>#MadeWithWickEditor</p>!
+      </p>
+
+      <div className={styles.SocialIcons}>
+        <button
+          className={styles.SocialIcon}
+          onClick={function () {
+            window.open("https://www.facebook.com/wickeditor/", "_blank");
+          }}
+        >
+          <img className={styles.SocialImage} src={facebookIcon} alt="facebook logo"></img>
+        </button>
+        <button
+          className={styles.SocialIcon}
+          onClick={function () {
+            window.open("https://www.instagram.com/wickeditor/", "_blank");
+          }}
+        >
+          <img className={styles.SocialImage} src={instagramIcon} alt="instagram logo"></img>
+        </button>
+        <button
+          className={styles.SocialIcon}
+          onClick={function () {
+            window.open("https://twitter.com/wickeditor", "_blank");
+          }}
+        >
+          <img className={styles.SocialImage} src={twitterIcon} alt="twitter logo"></img>
+        </button>
+      </div>
+    </>
+  );
+
+  function renderMobileContent() {
     return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        className="support-modal-body-mobile"
-        overlayClassName="support-modal-overlay"
-      >
-        <div id="support-modal-interior-content">
-          <div id="support-modal-title-mobile">
-            <img
-              id="support-modal-title-img-mobile"
-              src={whiteHeart}
-              alt="white heart icon"
-              style={{
-                width: "24px",
-                height: "auto",
-                marginRight: "10px",
-                display: "inline-block"
-              }}
-            ></img>
-            <p id="support-modal-title-text">Support Us!</p>
-          </div>
-          {contentDisplay}
+      <div className={styles.Body}>
+        <div className={styles.TitleMobile}>
+          <img className={styles.TitleIconMobile} alt="white heart icon" src={whiteHeart} />
+          <p className={styles.TitleText}>Support Us!</p>
         </div>
-        {footerDisplay}
-      </WickModal>
+        {renderContentDisplay()}
+      </div>
     );
   }
 
-  renderDesktopModal(contentDisplay, footerDisplay) {
+  function renderDesktopContent() {
     return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        className="support-modal-body"
-        overlayClassName="support-modal-overlay"
-      >
-        <div id="support-modal-interior-content">
-          <div id="support-modal-title">
-            <img id="support-modal-title-img" alt="Wick Editor ghost flashy" src={flashy}></img>
-            <p id="support-modal-title-text">Wick Editor is supported by you!</p>
-          </div>
-
-          <p id="support-modal-benefit-text">Get Merch, get featured, and help Wick Editor Grow!</p>
-
-          <div class="support-modal-row">{contentDisplay}</div>
-
-          {footerDisplay}
+      <div className={styles.Body}>
+        <div className={styles.Title}>
+          <img className={styles.TitleIcon} alt="Wick Editor ghost flashy" src={flashy} />
+          <p className={styles.TitleText}>Wick Editor is supported by you!</p>
         </div>
-      </WickModal>
+        <p className={styles.BenefitText}>Get Merch, get featured, and help Wick Editor Grow!</p>
+        {renderContentDisplay()}
+      </div>
     );
   }
 
-  render() {
-    const contentDisplay = [
-      <Fragment key="support-us-fragment-1">
-        <div
-          key="support-us-patreon-cont"
-          class={this.props.isMobile ? "support-modal-col" : "support-modal-col left-col"}
-        >
-          <div class="support-modal-col-title">
-            <img
-              src={patreonLogoWhite}
-              alt="white patreon logo"
-              class="support-modal-col-title-img"
-            ></img>
-            <p class="support-modal-col-title-text">Patreon</p>
-          </div>
-          <p class="support-modal-col-text">for individuals and creators</p>
-          <div class="support-modal-progress-bar">
-            <div
-              class="support-modal-patreon-progress"
-              style={{
-                width:
-                  (this.progressData.patreonProgress / this.progressData.patreonGoal) * 100 + "%"
-              }}
-            ></div>
-          </div>
-          <p class="support-modal-col-text">
-            {"Goal: $" +
-              this.progressData.patreonProgress +
-              " / $" +
-              this.progressData.patreonGoal +
-              " per month"}
-          </p>
-          <button
-            class="support-modal-button patreon-button"
-            onClick={function () {
-              window.open("https://www.patreon.com/WickEditor", "_blank");
-            }}
-          >
-            <img
-              src={patreonLogoWhite}
-              alt="white patreon logo"
-              class="support-modal-button-img"
-            ></img>
-            <p class="support-modal-button-text">Become a Patron</p>
-          </button>
-        </div>
-
-        <div
-          key="support-us-github-cont"
-          class={this.props.isMobile ? "support-modal-col" : "support-modal-col right-col"}
-        >
-          <div class="support-modal-col-title">
-            <img
-              src={githubLogoWhite}
-              alt="white github log"
-              class="support-modal-col-title-img"
-            ></img>
-            <p class="support-modal-col-title-text">GitHub Sponsors</p>
-          </div>
-          <p class="support-modal-col-text">for businesses and developers</p>
-          <div class="support-modal-progress-bar">
-            <div
-              class="support-modal-github-progress"
-              style={{
-                width: (this.progressData.githubProgress / this.progressData.githubGoal) * 100 + "%"
-              }}
-            ></div>
-          </div>
-          <p class="support-modal-col-text">
-            {"Goal: " +
-              this.progressData.githubProgress +
-              " of " +
-              this.progressData.githubGoal +
-              " sponsors found"}
-          </p>
-          <button
-            class="support-modal-button github-button"
-            onClick={function () {
-              window.open("https://github.com/sponsors/Wicklets", "_blank");
-            }}
-          >
-            <img src={githubHeart} alt="pink heart" class="support-modal-button-img"></img>
-            <p class="support-modal-button-text">Sponsor</p>
-          </button>
-        </div>
-      </Fragment>
-    ];
-
-    const footerDisplay = [
-      <Fragment key="support-us-fragment-2">
-        <p id="support-modal-follow-text">
-          Follow us and share your work with <p id="support-modal-hashtag">#MadeWithWickEditor</p>!
-        </p>
-
-        <div id="support-modal-social-icons">
-          <button
-            class="support-modal-social-icon"
-            onClick={function () {
-              window.open("https://www.facebook.com/wickeditor/", "_blank");
-            }}
-          >
-            <img class="support-modal-social-img" src={facebookIcon} alt="facebook logo"></img>
-          </button>
-          <button
-            class="support-modal-social-icon"
-            onClick={function () {
-              window.open("https://www.instagram.com/wickeditor/", "_blank");
-            }}
-          >
-            <img class="support-modal-social-img" src={instagramIcon} alt="instagram logo"></img>
-          </button>
-          <button
-            class="support-modal-social-icon"
-            onClick={function () {
-              window.open("https://twitter.com/wickeditor", "_blank");
-            }}
-          >
-            <img class="support-modal-social-img" src={twitterIcon} alt="twitter logo"></img>
-          </button>
-        </div>
-      </Fragment>
-    ];
-
-    if (this.props.isMobile) {
-      return this.renderMobileModal(contentDisplay, footerDisplay);
-    } else {
-      return this.renderDesktopModal(contentDisplay, footerDisplay);
-    }
-  }
+  return (
+    <Modal.Base
+      className={props.isMobile ? styles.ModalMobile : styles.Modal}
+      open={props.open}
+      toggle={props.toggle}
+    >
+      <Modal.CloseButton toggle={props.toggle} />
+      <Modal.Container>
+        {props.isMobile ? renderMobileContent() : renderDesktopContent()}
+        {renderFooterDisplay()}
+      </Modal.Container>
+    </Modal.Base>
+  );
 }
 
-export default SupportUs;
+function ColTitle({ imageSrc, imageAlt, title }) {
+  return (
+    <div className={styles.ColTitle}>
+      <img className={styles.ColTitleImage} src={imageSrc} alt={imageAlt}></img>
+      <p className={styles.ColTitleText}>{title}</p>
+    </div>
+  );
+}
+function ColContent({ topText, bottomText, progress, progressBarClassName }) {
+  return (
+    <>
+      <p className={styles.ColText}>{topText}</p>
+      <div className={styles.ColProgressContainer}>
+        <div className={progressBarClassName} style={{ width: progress * 100 + "%" }}></div>
+      </div>
+      <p className={styles.ColText}>{bottomText}</p>
+    </>
+  );
+}
+function ColButton({ className, link, imageSrc, imageAlt, text }) {
+  return (
+    <button
+      className={className}
+      onClick={function () {
+        window.open(link, "_blank");
+      }}
+    >
+      <img className={styles.ColButtonImage} src={imageSrc} alt={imageAlt}></img>
+      <p className={styles.ColButtonText}>{text}</p>
+    </button>
+  );
+}

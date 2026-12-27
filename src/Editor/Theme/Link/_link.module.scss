@@ -1,0 +1,13 @@
+@use "Editor/_wickbrand.scss";
+
+.Link {
+  color: wickbrand.$editor-green-highlight;
+  text-decoration: none;
+}
+.Link:hover {
+  color: wickbrand.$editor-green-highlight-dark;
+  text-decoration: underline;
+}
+.External {
+  composes: Link;
+}

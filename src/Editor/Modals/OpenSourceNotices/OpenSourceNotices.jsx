@@ -16,28 +16,21 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
+import Modal from "Editor/Theme/Modal/Modal";
+import Link from "../../Theme/Link/ExternalLink";
 
-import React, { Component } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import WickModal from "Editor/Modals/WickModal/WickModal";
+import styles from "./_opensourcenotices.module.scss";
 
-import "./_opensourcenotices.scss";
-
-import classNames from "classnames";
-
-class OpenSourceNotices extends Component {
-  render() {
-    return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        className={classNames(
-          "open-source-notices-modal-container",
-          this.props.isMobile && "mobile"
-        )}
-        overlayClassName="open-source-notices-modal-overlay"
-      >
-        <div className="open-source-notices-body">
+export default function OpenSourceNotices({ isMobile, open, toggle }) {
+  return (
+    <Modal.Base
+      className={isMobile ? styles.ModalMobile : styles.Modal}
+      open={open}
+      toggle={toggle}
+    >
+      <Modal.CloseButton toggle={toggle} />
+      <Modal.Container>
+        <div className={styles.Body}>
           <h1> Wick Editor Open Source Notices </h1>
           <p>
             The Wick Editor is an open source project that utilizes the shared code of dozens of
@@ -48,8 +41,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/Wicklets/wick-editor">wick-editor</a>, License:
-            GPL-3.0
+            Library: <Link href="https://github.com/Wicklets/wick-editor">wick-editor</Link>,
+            License: GPL-3.0
           </h3>
           <h4>Used in: wick-editor</h4>
           <p>The wick-editor library is governed by the following license:</p>
@@ -1076,7 +1069,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/Jam3/audiobuffer-to-wav">audiobuffer-to-wav</a>,
+            Library:{" "}
+            <Link href="https://github.com/Jam3/audiobuffer-to-wav">audiobuffer-to-wav</Link>,
             License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -1123,8 +1117,9 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/niklasvh/base64-arraybuffer">base64-arraybuffer</a>
-            , License: MIT
+            Library:{" "}
+            <Link href="https://github.com/niklasvh/base64-arraybuffer">base64-arraybuffer</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The base64-arraybuffer library is governed by the following license:</p>
@@ -1173,7 +1168,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/twbs/bootstrap">bootstrap</a>, License: MIT
+            Library: <Link href="https://github.com/twbs/bootstrap">bootstrap</Link>, License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The bootstrap library is governed by the following license:</p>
@@ -1221,7 +1216,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/JedWatson/classnames">classnames</a>, License: MIT
+            Library: <Link href="https://github.com/JedWatson/classnames">classnames</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The classnames library is governed by the following license:</p>
@@ -1267,7 +1263,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/eligrey/FileSaver.js">file-saver</a>, License: MIT
+            Library: <Link href="https://github.com/eligrey/FileSaver.js">file-saver</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The file-saver library is governed by the following license:</p>
@@ -1302,7 +1299,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/tschaub/gh-pages">gh-pages</a>, License: MIT
+            Library: <Link href="https://github.com/tschaub/gh-pages">gh-pages</Link>, License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The gh-pages library is governed by the following license:</p>
@@ -1348,8 +1345,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/localForage/localForage">localforage</a>, License:
-            Apache-2.0
+            Library: <Link href="https://github.com/localForage/localForage">localforage</Link>,
+            License: Apache-2.0
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The localforage library is governed by the following license:</p>
@@ -1559,7 +1556,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/sass/node-sass">node-sass</a>, License: MIT
+            Library: <Link href="https://github.com/sass/node-sass">node-sass</Link>, License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The node-sass library is governed by the following license:</p>
@@ -1603,7 +1600,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/sindresorhus/query-string">query-string</a>,
+            Library: <Link href="https://github.com/sindresorhus/query-string">query-string</Link>,
             License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -1637,7 +1634,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/react-component/slider">rc-slider</a>, License: MIT
+            Library: <Link href="https://github.com/react-component/slider">rc-slider</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The rc-slider library is governed by the following license:</p>
@@ -1676,8 +1674,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/securingsincity/react-ace">react-ace</a>, License:
-            MIT
+            Library: <Link href="https://github.com/securingsincity/react-ace">react-ace</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-ace library is governed by the following license:</p>
@@ -1725,9 +1723,9 @@ class OpenSourceNotices extends Component {
 
           <h3>
             Library:{" "}
-            <a href="https://github.com/davidtheclark/react-aria-menubutton">
+            <Link href="https://github.com/davidtheclark/react-aria-menubutton">
               react-aria-menubutton
-            </a>
+            </Link>
             , License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -1774,8 +1772,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/casesandberg/react-color">react-color</a>, License:
-            MIT
+            Library: <Link href="https://github.com/casesandberg/react-color">react-color</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-color library is governed by the following license:</p>
@@ -1821,7 +1819,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/react-dnd/react-dnd">react-dnd-html5-backend</a>,
+            Library:{" "}
+            <Link href="https://github.com/react-dnd/react-dnd">react-dnd-html5-backend</Link>,
             License: BSD-3-Clause
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -1868,7 +1867,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/react-dnd/react-dnd">react-dnd</a>, License:
+            Library: <Link href="https://github.com/react-dnd/react-dnd">react-dnd</Link>, License:
             BSD-3-Clause
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -1915,7 +1914,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/facebook/react">react-dom</a>, License: MIT
+            Library: <Link href="https://github.com/facebook/react">react-dom</Link>, License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-dom library is governed by the following license:</p>
@@ -1961,7 +1960,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/fraserxu/react-dropdown">react-dropdown</a>,
+            Library: <Link href="https://github.com/fraserxu/react-dropdown">react-dropdown</Link>,
             License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -2009,7 +2008,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/react-dropzone/react-dropzone">react-dropzone</a>,
+            Library:{" "}
+            <Link href="https://github.com/react-dropzone/react-dropzone">react-dropzone</Link>,
             License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -2057,7 +2057,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/react-ga/react-ga">react-ga</a>, License:
+            Library: <Link href="https://github.com/react-ga/react-ga">react-ga</Link>, License:
             Apache-2.0
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -2089,8 +2089,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/greena13/react-hotkeys">react-hotkeys</a>, License:
-            ISC
+            Library: <Link href="https://github.com/greena13/react-hotkeys">react-hotkeys</Link>,
+            License: ISC
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-hotkeys library is governed by the following license:</p>
@@ -2116,7 +2116,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/reactjs/react-modal">react-modal</a>, License: MIT
+            Library: <Link href="https://github.com/reactjs/react-modal">react-modal</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-modal library is governed by the following license:</p>
@@ -2160,8 +2161,10 @@ class OpenSourceNotices extends Component {
 
           <h3>
             Library:{" "}
-            <a href="https://github.com/vlad-ignatov/react-numeric-input">react-numeric-input</a>,
-            License: MIT
+            <Link href="https://github.com/vlad-ignatov/react-numeric-input">
+              react-numeric-input
+            </Link>
+            , License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-numeric-input library is governed by the following license:</p>
@@ -2208,7 +2211,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/leefsmp/Re-Flex">react-reflex</a>, License: MIT
+            Library: <Link href="https://github.com/leefsmp/Re-Flex">react-reflex</Link>, License:
+            MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-reflex library is governed by the following license:</p>
@@ -2241,8 +2245,10 @@ class OpenSourceNotices extends Component {
 
           <h3>
             Library:{" "}
-            <a href="https://github.com/maslianok/react-resize-detector">react-resize-detector</a>,
-            License: MIT
+            <Link href="https://github.com/maslianok/react-resize-detector">
+              react-resize-detector
+            </Link>
+            , License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-resize-detector library is governed by the following license:</p>
@@ -2287,7 +2293,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/bokuweb/react-rnd">react-rnd</a>, License: MIT
+            Library: <Link href="https://github.com/bokuweb/react-rnd">react-rnd</Link>, License:
+            MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-rnd library is governed by the following license:</p>
@@ -2332,7 +2339,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/facebook/create-react-app">react-scripts</a>,
+            Library: <Link href="https://github.com/facebook/create-react-app">react-scripts</Link>,
             License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -2379,8 +2386,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/JedWatson/react-select">react-select</a>, License:
-            MIT
+            Library: <Link href="https://github.com/JedWatson/react-select">react-select</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-select library is governed by the following license:</p>
@@ -2426,7 +2433,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/reactjs/react-tabs">react-tabs</a>, License: MIT
+            Library: <Link href="https://github.com/reactjs/react-tabs">react-tabs</Link>, License:
+            MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-tabs library is governed by the following license:</p>
@@ -2469,7 +2477,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/fkhadra/react-toastify">react-toastify</a>,
+            Library: <Link href="https://github.com/fkhadra/react-toastify">react-toastify</Link>,
             License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
@@ -2515,8 +2523,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/wwayne/react-tooltip">react-tooltip</a>, License:
-            MIT
+            Library: <Link href="https://github.com/wwayne/react-tooltip">react-tooltip</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react-tooltip library is governed by the following license:</p>
@@ -2563,7 +2571,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/facebook/react">react</a>, License: MIT
+            Library: <Link href="https://github.com/facebook/react">react</Link>, License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The react library is governed by the following license:</p>
@@ -2609,7 +2617,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/reactstrap/reactstrap">reactstrap</a>, License: MIT
+            Library: <Link href="https://github.com/reactstrap/reactstrap">reactstrap</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The reactstrap library is governed by the following license:</p>
@@ -2655,7 +2664,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://bgrinshub.com/TinyColor">tinycolor2</a>, License: MIT
+            Library: <Link href="https://bgrinshub.com/TinyColor">tinycolor2</Link>, License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The tinycolor2 library is governed by the following license:</p>
@@ -2698,7 +2707,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/jashkenas/underscore">underscore</a>, License: MIT
+            Library: <Link href="https://github.com/jashkenas/underscore">underscore</Link>,
+            License: MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The underscore library is governed by the following license:</p>
@@ -2749,7 +2759,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/unshiftio/url-parse">url-parse</a>, License: MIT
+            Library: <Link href="https://github.com/unshiftio/url-parse">url-parse</Link>, License:
+            MIT
           </h3>
           <h4>Used in: Wick Editor Interface</h4>
           <p>The url-parse library is governed by the following license:</p>
@@ -2796,7 +2807,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/Wicklets/croquis.js">croquis.js</a>, License:
+            Library: <Link href="https://github.com/Wicklets/croquis.js">croquis.js</Link>, License:
             BSD-2-Clause
           </h3>
           <h4>Used in: wick-engine</h4>
@@ -2831,8 +2842,10 @@ class OpenSourceNotices extends Component {
 
           <h3>
             Library:{" "}
-            <a href="https://github.com/goessner/canvas-currentTransform">canvasTransform.js</a>,
-            License: MIT
+            <Link href="https://github.com/goessner/canvas-currentTransform">
+              canvasTransform.js
+            </Link>
+            , License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The canvasTransform.js library is governed by the following license:</p>
@@ -2878,7 +2891,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/jquery/esprima/">esprima</a>, License: BSD-2-Clause
+            Library: <Link href="https://github.com/jquery/esprima/">esprima</Link>, License:
+            BSD-2-Clause
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The esprima library is governed by the following license:</p>
@@ -2920,8 +2934,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/binarymax/floodfill.js">floodfill.js</a>, License:
-            MIT
+            Library: <Link href="https://github.com/binarymax/floodfill.js">floodfill.js</Link>,
+            License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The floodfill.js library is governed by the following license:</p>
@@ -2968,7 +2982,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/goldfire/howler.js">howlers.js</a>, License: MIT
+            Library: <Link href="https://github.com/goldfire/howler.js">howlers.js</Link>, License:
+            MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The howlers.js library is governed by the following license:</p>
@@ -3011,7 +3026,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/onury/invert-color">invert-color</a>, License: MIT
+            Library: <Link href="https://github.com/onury/invert-color">invert-color</Link>,
+            License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The invert-color library is governed by the following license:</p>
@@ -3058,7 +3074,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/shinnn/is-var-name">is-var-name</a>, License: ISC
+            Library: <Link href="https://github.com/shinnn/is-var-name">is-var-name</Link>, License:
+            ISC
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The is-var-name library is governed by the following license:</p>
@@ -3083,7 +3100,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/jquery/jquery">jquery</a>, License: MIT
+            Library: <Link href="https://github.com/jquery/jquery">jquery</Link>, License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The jquery library is governed by the following license:</p>
@@ -3127,7 +3144,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/jquery/jquery-mousewheel">jquery-mousewheel</a>,
+            Library:{" "}
+            <Link href="https://github.com/jquery/jquery-mousewheel">jquery-mousewheel</Link>,
             License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
@@ -3199,7 +3217,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/stuyam/pressure">pressure</a>, License: MIT
+            Library: <Link href="https://github.com/stuyam/pressure">pressure</Link>, License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The pressure library is governed by the following license:</p>
@@ -3245,7 +3263,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/Stuk/jszip">jsZip</a>, License: MIT
+            Library: <Link href="https://github.com/Stuk/jszip">jsZip</Link>, License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The jsZip library is governed by the following license:</p>
@@ -4252,7 +4270,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/mattdesl/lerp">lerp</a>, License: MIT
+            Library: <Link href="https://github.com/mattdesl/lerp">lerp</Link>, License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The lerp library is governed by the following license:</p>
@@ -4298,8 +4316,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/localForage/localForage">localForage</a>, License:
-            Apache License 2.0
+            Library: <Link href="https://github.com/localForage/localForage">localForage</Link>,
+            License: Apache License 2.0
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The localForage library is governed by the following license:</p>
@@ -4510,8 +4528,10 @@ class OpenSourceNotices extends Component {
 
           <h3>
             Library:{" "}
-            <a href="https://gist.github.com/lehni/a665d6f9d95dd055b0ff901f8e313780">offset.js</a>,
-            License: MIT
+            <Link href="https://gist.github.com/lehni/a665d6f9d95dd055b0ff901f8e313780">
+              offset.js
+            </Link>
+            , License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The offset.js library is governed by the following license:</p>
@@ -4535,7 +4555,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/paperjs/paper.js">paper.js</a>, License: MIT
+            Library: <Link href="https://github.com/paperjs/paper.js">paper.js</Link>, License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The paper.js library is governed by the following license:</p>
@@ -4585,8 +4605,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/bestiejs/platform.js/">platform.js</a>, License:
-            MIT
+            Library: <Link href="https://github.com/bestiejs/platform.js/">platform.js</Link>,
+            License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The platform.js library is governed by the following license:</p>
@@ -4632,7 +4652,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/oov/potrace">potrace</a>, License: GPL-2.0
+            Library: <Link href="https://github.com/oov/potrace">potrace</Link>, License: GPL-2.0
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The potrace library is governed by the following license:</p>
@@ -5177,7 +5197,8 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/zxqfox/reserved-words">reserved-words:0.1.2</a>,
+            Library:{" "}
+            <Link href="https://github.com/zxqfox/reserved-words">reserved-words:0.1.2</Link>,
             License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
@@ -5225,7 +5246,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/tweenjs/tween.js">tween.js</a>, License: MIT
+            Library: <Link href="https://github.com/tweenjs/tween.js">tween.js</Link>, License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The tween.js library is governed by the following license:</p>
@@ -5274,7 +5295,7 @@ class OpenSourceNotices extends Component {
           </p>
 
           <h3>
-            Library: <a href="https://github.com/uuidjs/uuid">uuid</a>, License: MIT
+            Library: <Link href="https://github.com/uuidjs/uuid">uuid</Link>, License: MIT
           </h3>
           <h4>Used in: wick-engine</h4>
           <p>The uuid library is governed by the following license:</p>
@@ -5319,8 +5340,7 @@ class OpenSourceNotices extends Component {
             <br />
           </p>
         </div>
-      </WickModal>
-    );
-  }
+      </Modal.Container>
+    </Modal.Base>
+  );
 }
-export default OpenSourceNotices;

@@ -1,0 +1,91 @@
+@use "Editor/_wickbrand.scss";
+
+.Modal {
+  width: 450px;
+  min-width: 240px;
+  transition:
+    height 0.5s,
+    width 0.5s;
+  transition-timing-function: ease-in-out;
+}
+.ModalMobile {
+  composes: Modal;
+  width: 90%;
+  max-width: 400px;
+}
+.Container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.Title {
+  font-size: 18px;
+  color: wickbrand.$editor-modal-text-gray;
+  font-weight: bold;
+  text-align: left;
+  width: 100%;
+}
+
+.Input {
+  margin-top: 10px;
+  width: 100%;
+}
+
+$info-margin: 12px;
+.InfoContainer {
+  display: flex;
+  flex-direction: row;
+  gap: $info-margin;
+  width: 100%;
+}
+
+.InfoItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.InfoItemMobile {
+  composes: InfoItem;
+  margin-bottom: 5px;
+}
+.InfoItemObject {
+  height: 120px;
+}
+.InfoItemButton {
+  width: 100%;
+  height: 28px;
+  margin-top: 10px;
+}
+
+.AdvancedOptions {
+  display: flex;
+  flex-direction: column;
+}
+.AdvancedCheckboxContainer {
+  margin-top: 8px;
+  display: flex;
+  margin-left: auto;
+}
+
+.AdvancedOptionTable td {
+  border-left: 0px;
+  padding-left: 4px;
+  color: white;
+}
+.AdvancedOptionTitle {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 0;
+}
+.AdvancedOptionLabel {
+  text-align: left;
+  color: wickbrand.$editor-modal-text-gray;
+  margin-bottom: 2px;
+}
+
+:global(#advanced-resolution-dropdown) {
+  width: 100px;
+  margin-right: 8px;
+}

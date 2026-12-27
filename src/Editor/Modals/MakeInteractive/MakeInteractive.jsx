@@ -19,7 +19,7 @@
 
 import React, { Component } from "react";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
-import WickModal from "Editor/Modals/WickModal/WickModal";
+import Modal from "Editor/Theme/Modal/Modal";
 import WickInput from "Editor/Util/WickInput/WickInput";
 import ObjectInfo from "../Util/ObjectInfo/ObjectInfo";
 
@@ -66,7 +66,7 @@ class MakeInteractive extends Component {
 
   render() {
     return (
-      <WickModal
+      <Modal.Base
         open={this.props.open}
         toggle={this.props.toggle}
         className="make-interactive-modal-body"
@@ -149,7 +149,7 @@ class MakeInteractive extends Component {
               Add to asset library
             </div> */}
         </div>
-      </WickModal>
+      </Modal.Base>
     );
   }
 }

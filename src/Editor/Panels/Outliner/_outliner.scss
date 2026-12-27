@@ -190,3 +190,7 @@ $outliner-break-size: calc(#{$editor-outline-padding} * 0.5);
   vertical-align: top;
   opacity: 1;
 }
+
+.no-bg {
+  background: none !important;
+}

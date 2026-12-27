@@ -16,63 +16,55 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
-
-import React, { Component } from "react";
 import ActionButton from "Editor/Util/ActionButton/ActionButton";
-import WickModal from "Editor/Modals/WickModal/WickModal";
+import ToolIcon from "Editor/Util/ToolIcon/ToolIcon";
+import Modal from "Editor/Theme/Modal/Modal";
 
-import "./_autosavewarning.scss";
+import styles from "./_autosavewarning.module.scss";
 
-class AutosaveWarning extends Component {
-  loadAndToggle = () => {
-    this.props.loadAutosavedProject(() => {
-      this.props.toggle();
+export default function AutosaveWarning({
+  open,
+  toggle,
+  loadAutosavedProject,
+  clearAutoSavedProject
+}) {
+  const loadAndToggle = () => {
+    loadAutosavedProject(() => {
+      toggle();
     });
   };
 
-  deleteAndToggle = () => {
-    this.props.clearAutoSavedProject(() => {
-      this.props.toggle();
+  const deleteAndToggle = () => {
+    clearAutoSavedProject(() => {
+      toggle();
     });
   };
 
-  render() {
-    return (
-      <WickModal
-        open={this.props.open}
-        toggle={this.props.toggle}
-        icon="autosave"
-        className="autosave-modal-body"
-        overlayClassName="autosave-modal-overlay"
-      >
-        <div id="autosave-modal-interior-content">
-          <div id="autosave-modal-title">Load Autosave?</div>
-          <div id="autosave-modal-footer">
-            <div id="autosave-modal-cancel">
-              <ActionButton
-                className="autosave-modal-button"
-                color="red"
-                action={this.deleteAndToggle}
-                text="Delete"
-                icon="delete-black"
-                iconClassName="autosave-icon"
-              />
-            </div>
-            <div id="autosave-modal-accept">
-              <ActionButton
-                className="autosave-modal-button"
-                color="green"
-                action={this.loadAndToggle}
-                text="Load"
-                icon="load"
-                iconClassName="autosave-icon"
-              />
-            </div>
-          </div>
+  return (
+    <Modal.Base open={open} toggle={toggle}>
+      <Modal.CloseButton toggle={toggle} />
+      <Modal.Container className={styles.Container}>
+        <div className={styles.Icon}>
+          <ToolIcon name="autosave" />
         </div>
-      </WickModal>
-    );
-  }
+        <div className={styles.Title}>Load Autosave?</div>
+        <div className={styles.Footer}>
+          <ActionButton
+            className={styles.FooterButton}
+            color="red"
+            action={deleteAndToggle}
+            text="Delete"
+            icon="delete-black"
+          />
+          <ActionButton
+            className={styles.FooterButton}
+            color="green"
+            action={loadAndToggle}
+            text="Load"
+            icon="load"
+          />
+        </div>
+      </Modal.Container>
+    </Modal.Base>
+  );
 }
-
-export default AutosaveWarning;
