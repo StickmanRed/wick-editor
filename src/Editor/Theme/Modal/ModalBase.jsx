@@ -7,7 +7,9 @@ export default function ModalBase({ children, className, open, toggle }) {
     <Dialog.Root open={open} onOpenChange={toggle}>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.Backdrop} />
-        <Dialog.Popup className={classNames(styles.Popup, className)}>{children}</Dialog.Popup>
+        <Dialog.Popup className={classNames(styles.Popup, className)} initialFocus={false}>
+          {children}
+        </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
   );

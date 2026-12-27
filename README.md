@@ -5,7 +5,7 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/Wicklets/wick-editor/issues">
+  <a href="https://github.com/StickmanRed/wick-editor/issues">
       <img src="https://img.shields.io/badge/contributions-welcome-orange.svg"/>
   </a>
   <a href="https://www.patreon.com/WickEditor">
@@ -26,14 +26,15 @@ The Wick Editor is a free and open-source tool for creating games, animations, a
 
 ## Getting started
 
-These instructions are for MacOS and Linux, we currently don't have instructions for Windows, but if you need help, please contact upstream!
-
 ### Requirements
 
 You'll need to download the following:
 
-- [NodeJS 14](https://nodejs.org/en/download) (**NOTE: This is a ancient version of NodeJS, from the ancient times**)
-- [NodeJS 14 from `scoop`](https://scoop.sh/#/apps?q=nodejs14&id=ad5eddce0b1705a4141b06f972d326a2aaf03d4c) (Great package manager for people who don't wanna install stuff using wonky installers)
+- NodeJS 24
+  - [Standalone](https://nodejs.org/en/download)
+  - [From `scoop`](https://scoop.sh/#/apps?q=nodejs24&id=4d42dba36e81e994bee9f58a0b48473e2f70d061) (Great package manager for people who don't wanna install stuff using wonky installers)
+  - [From `nvm-windows`](https://github.com/nvm-windows/nvm/releases)
+
 ### Installation
 
 1) Clone this repository:
@@ -67,7 +68,8 @@ You'll need to download the following:
     ```bash
     localhost:3000
     ```
-    (**NOTE: It may open up itself once `npm start` is ran**).
+
+    Note: This usually opens by itself after running `npm start`.
 
 Have fun hacking on Wick! 🎉
 
@@ -79,34 +81,14 @@ To deploy, you'll need to have push access to this repo.
 
 2) Run `npm run deploy`
 
-### Deploying to Prerelease
-
-1) Run `npm run prerelease-deploy`
-
-## Support
-
-<a href="https://www.patreon.com/WickEditor">
-	<img src="https://c5.patreon.com/external/logo/become_a_patron_button@2x.png" width="160">
-</a>
-
 ## License
 
 Wick Editor is under the GNU v3 Public License. See the [LICENSE](LICENSE.md) for more information.
 
 ## Links
 
-* [Wick Editor Site](https://www.wickeditor.com) (**NOT OWENED BY FORKERS**)
-* [Wick Editor Community Forum](https://forum.wickeditor.com/) (**Nice place, but, NOT OWENED BY FORKERS**)
-* [Follow on Twitter](https://twitter.com/wickeditor) (**NOT OWENED BY FORKERS**)
-* [Follow on Facebook](https://www.facebook.com/wickeditor/) (**NOT OWENED BY FORKERS**)
-
-
-
-## Building and Releasing the Desktop App 
-
-Please refer to this Wiki entry for information on our desktop build processes! [https://github.com/Wicklets/wick-editor/wiki/Building-Desktop-Editors-for-Release](https://github.com/Wicklets/wick-editor/wiki/Building-Desktop-Editors-for-Release). (**NOTE: We don't actually build these, old electron is a finicky mess**).
-
-If you are familiar with electron-builder, electron-packager, or have experience building desktop electron apps for production, we could use your help! Please message us or open an issue.
+* [Wick Editor Site](https://www.wickeditor.com) (**NOT OWNED BY FORKERS**)
+* [Wick Editor Community Forum](https://forum.wickeditor.com/) (**Nice place, but, NOT OWNED BY FORKERS**)
 
 ## Contributors
 <a href="https://github.com/StickmanRed/wick-editor/graphs/contributors">

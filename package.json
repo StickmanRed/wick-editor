@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build && cp CNAME_editor ./build/CNAME;",
+    "build": "vite build",
     "build-engine": "cd engine && npm run build",
     "test": "",
     "engine-tests": "cd engine; python -m SimpleHTTPServer 9999",
