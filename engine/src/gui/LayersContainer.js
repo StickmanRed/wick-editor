@@ -17,37 +17,37 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import GUIElement from './GUIElement';
+import Wick from "src/Wick";
+import GUIElement from "./GUIElement";
 
 export default class LayersContainer extends GUIElement {
-    constructor (model) {
-        super(model);
+  constructor(model) {
+    super(model);
 
-        this.layerCreateLabel = new Wick.GUIElement.LayerCreateLabel(model);
-    }
+    this.layerCreateLabel = new Wick.GUIElement.LayerCreateLabel(model);
+  }
 
-    draw () {
-        var ctx = this.ctx;
+  draw() {
+    var ctx = this.ctx;
 
-        // Background
-        ctx.fillStyle = Wick.GUIElement.TIMELINE_BACKGROUND_COLOR;
-        ctx.beginPath();
-        ctx.rect(0, this.project.scrollY, Wick.GUIElement.LAYERS_CONTAINER_WIDTH, this.canvas.height);
-        ctx.fill();
+    // Background
+    ctx.fillStyle = Wick.GUIElement.TIMELINE_BACKGROUND_COLOR;
+    ctx.beginPath();
+    ctx.rect(0, this.project.scrollY, Wick.GUIElement.LAYERS_CONTAINER_WIDTH, this.canvas.height);
+    ctx.fill();
 
-        // Draw layers
-        this.model.layers.forEach(layer => {
-            ctx.save();
-            ctx.translate(0, layer.index * this.gridCellHeight);
-                layer.guiElement.draw();
-            ctx.restore();
-        });
+    // Draw layers
+    this.model.layers.forEach((layer) => {
+      ctx.save();
+      ctx.translate(0, layer.index * this.gridCellHeight);
+      layer.guiElement.draw();
+      ctx.restore();
+    });
 
-        // New layer creation label
-        ctx.save();
-        ctx.translate(0, this.model.layers.length * this.gridCellHeight);
-            this.layerCreateLabel.draw();
-        ctx.restore();
-    }
+    // New layer creation label
+    ctx.save();
+    ctx.translate(0, this.model.layers.length * this.gridCellHeight);
+    this.layerCreateLabel.draw();
+    ctx.restore();
+  }
 }

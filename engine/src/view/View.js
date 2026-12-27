@@ -17,81 +17,79 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
+import paper from "lib/paper.js";
 
 export default class View {
-    /**
-     * The paper.js scope that all Wick.View subclasses will use to render to.
-     */
-    static get paperScope () {
-        if(!this._paperScope) {
-            this._paperScope = new paper.PaperScope();
+  /**
+   * The paper.js scope that all Wick.View subclasses will use to render to.
+   */
+  static get paperScope() {
+    if (!this._paperScope) {
+      this._paperScope = new paper.PaperScope();
 
-            // Create dummy paper.js instance so we can access paper classes
-            var canvas = window.document.createElement('canvas');
-            this._paperScope.setup(canvas);
-        }
-
-        // Use active paper scope for window.paper alias
-        window.paper = this._paperScope;
-
-        // Activate the paper scope
-        this._paperScope.activate();
-
-        return this._paperScope;
+      // Create dummy paper.js instance so we can access paper classes
+      var canvas = window.document.createElement("canvas");
+      this._paperScope.setup(canvas);
     }
 
-    /**
-     *
-     */
-    constructor (model) {
-        this.model = model;
-        this._eventHandlers = {};
-    }
+    // Use active paper scope for window.paper alias
+    window.paper = this._paperScope;
 
-    /**
-     *
-     */
-    set model (model) {
-        this._model = model;
-    }
+    // Activate the paper scope
+    this._paperScope.activate();
 
-    get model () {
-        return this._model;
-    }
+    return this._paperScope;
+  }
 
-    /**
-     *
-     */
-    get paper () {
-        return View.paperScope;
-    }
+  /**
+   *
+   */
+  constructor(model) {
+    this.model = model;
+    this._eventHandlers = {};
+  }
 
-    /**
-     *
-     */
-    render () {
+  /**
+   *
+   */
+  set model(model) {
+    this._model = model;
+  }
 
-    }
+  get model() {
+    return this._model;
+  }
 
-    /**
-     *
-     */
-    on (eventName, fn) {
-        if(!this._eventHandlers[eventName]) {
-            this._eventHandlers[eventName] = [];
-        }
-        this._eventHandlers[eventName].push(fn);
-    }
+  /**
+   *
+   */
+  get paper() {
+    return View.paperScope;
+  }
 
-    /**
-     *
-     */
-    fireEvent (eventName, e, actionName) {
-        var eventFns = this._eventHandlers[eventName];
-        if(!eventFns) return;
-        eventFns.forEach(fn => {
-            fn(e, actionName);
-        });
+  /**
+   *
+   */
+  render() {}
+
+  /**
+   *
+   */
+  on(eventName, fn) {
+    if (!this._eventHandlers[eventName]) {
+      this._eventHandlers[eventName] = [];
     }
+    this._eventHandlers[eventName].push(fn);
+  }
+
+  /**
+   *
+   */
+  fireEvent(eventName, e, actionName) {
+    var eventFns = this._eventHandlers[eventName];
+    if (!eventFns) return;
+    eventFns.forEach((fn) => {
+      fn(e, actionName);
+    });
+  }
 }

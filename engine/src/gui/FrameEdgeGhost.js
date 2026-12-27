@@ -17,118 +17,130 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import Ghost from './Ghost';
+import Wick from "src/Wick";
+import Ghost from "./Ghost";
 
 export default class FrameEdgeGhost extends Ghost {
-    constructor (model, edge) {
-        super(model);
+  constructor(model, edge) {
+    super(model);
 
-        this._mainFrame = model;
-        this._frames = [];
-        if(edge === 'left') {
-            this._frames = model.project.selection.getLeftmostFrames();
-        } else if (edge === 'right') {
-            this._frames = model.project.selection.getRightmostFrames();
-        }
-
-        this._edge = edge;
+    this._mainFrame = model;
+    this._frames = [];
+    if (edge === "left") {
+      this._frames = model.project.selection.getLeftmostFrames();
+    } else if (edge === "right") {
+      this._frames = model.project.selection.getRightmostFrames();
     }
 
-    draw () {
-        super.draw();
+    this._edge = edge;
+  }
 
-        var ctx = this.ctx;
+  draw() {
+    super.draw();
 
-        var mainFrame = this._mainFrame;
+    var ctx = this.ctx;
 
-        // Calculate position values...
-        var start = mainFrame.start - this._mainFrame.start;
-        var row = mainFrame.parentLayer.index - this._mainFrame.parentLayer.index;
+    var mainFrame = this._mainFrame;
 
-        this.moveCols = Math.round(this._mouseDiff.x / this.gridCellWidth);
+    // Calculate position values...
+    var start = mainFrame.start - this._mainFrame.start;
+    var row = mainFrame.parentLayer.index - this._mainFrame.parentLayer.index;
 
-        // Prevent 'inside out' frames
-        var movePx = this._mouseDiff.x;
-        this._frames.forEach(frame => {
-            var length = frame.length;
+    this.moveCols = Math.round(this._mouseDiff.x / this.gridCellWidth);
 
-            if(this._edge === 'right') {
-                this.moveCols = Math.max(-length + 1, this.moveCols);
-            } else if(this._edge === 'left') {
-                this.moveCols = Math.min(length - 1, this.moveCols);
-            }
-            if(this._edge === 'right') {
-                movePx = Math.max(movePx, this.moveCols * this.gridCellWidth);
-            } else if(this._edge === 'left') {
-                movePx = Math.min(movePx, this.moveCols * this.gridCellWidth);
-            }
-        });
+    // Prevent 'inside out' frames
+    var movePx = this._mouseDiff.x;
+    this._frames.forEach((frame) => {
+      var length = frame.length;
 
-        this._frames.forEach(frame => {
-            var x = start * this.gridCellWidth;
-            var y = row * this.gridCellHeight;
-            var width = frame.length * this.gridCellWidth;
-            var height = this.gridCellHeight;
+      if (this._edge === "right") {
+        this.moveCols = Math.max(-length + 1, this.moveCols);
+      } else if (this._edge === "left") {
+        this.moveCols = Math.min(length - 1, this.moveCols);
+      }
+      if (this._edge === "right") {
+        movePx = Math.max(movePx, this.moveCols * this.gridCellWidth);
+      } else if (this._edge === "left") {
+        movePx = Math.min(movePx, this.moveCols * this.gridCellWidth);
+      }
+    });
 
-            // Offset frame by it's position
-            var gridDiffX = frame.start - mainFrame.start;
-            var gridDiffY = frame.parentLayer.index - mainFrame.parentLayer.index;
-            ctx.save();
-            ctx.translate(gridDiffX * this.gridCellWidth, gridDiffY * this.gridCellHeight);
+    this._frames.forEach((frame) => {
+      var x = start * this.gridCellWidth;
+      var y = row * this.gridCellHeight;
+      var width = frame.length * this.gridCellWidth;
+      var height = this.gridCellHeight;
 
-            // New length of frames based on mouse x,y
-            // (this makes things feel more responsive)
-            ctx.save();
-            ctx.globalAlpha = 0.4;
-            ctx.fillStyle = Wick.GUIElement.FRAME_GHOST_COLOR;
-            ctx.beginPath();
-            if(this._edge === 'right') {
-                ctx.roundRect(x, y, width + movePx, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
-            } else if(this._edge === 'left') {
-                ctx.roundRect(x + movePx, y, width - movePx, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
-            }
-            ctx.fill();
-            ctx.restore();
+      // Offset frame by it's position
+      var gridDiffX = frame.start - mainFrame.start;
+      var gridDiffY = frame.parentLayer.index - mainFrame.parentLayer.index;
+      ctx.save();
+      ctx.translate(gridDiffX * this.gridCellWidth, gridDiffY * this.gridCellHeight);
 
-            // New length of frames based on grid cells moved
-            // (this makes it easy to tell where frames will land)
-            ctx.strokeStyle = '#00ff00';
-            ctx.setLineDash([5, 5]);
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            if(this._edge === 'right') {
-                ctx.roundRect(x, y, width + this.moveCols * this.gridCellWidth, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
-            } else if(this._edge === 'left') {
-                var gridMovePx = this.moveCols * this.gridCellWidth;
-                ctx.roundRect(x + gridMovePx, y, width - gridMovePx, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
-            }
-            ctx.save();
-            ctx.globalAlpha = 0.8;
-                ctx.stroke();
-            ctx.restore();
+      // New length of frames based on mouse x,y
+      // (this makes things feel more responsive)
+      ctx.save();
+      ctx.globalAlpha = 0.4;
+      ctx.fillStyle = Wick.GUIElement.FRAME_GHOST_COLOR;
+      ctx.beginPath();
+      if (this._edge === "right") {
+        ctx.roundRect(x, y, width + movePx, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
+      } else if (this._edge === "left") {
+        ctx.roundRect(x + movePx, y, width - movePx, height, Wick.GUIElement.FRAME_BORDER_RADIUS);
+      }
+      ctx.fill();
+      ctx.restore();
 
-            ctx.restore();
-        });
-    }
+      // New length of frames based on grid cells moved
+      // (this makes it easy to tell where frames will land)
+      ctx.strokeStyle = "#00ff00";
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (this._edge === "right") {
+        ctx.roundRect(
+          x,
+          y,
+          width + this.moveCols * this.gridCellWidth,
+          height,
+          Wick.GUIElement.FRAME_BORDER_RADIUS
+        );
+      } else if (this._edge === "left") {
+        var gridMovePx = this.moveCols * this.gridCellWidth;
+        ctx.roundRect(
+          x + gridMovePx,
+          y,
+          width - gridMovePx,
+          height,
+          Wick.GUIElement.FRAME_BORDER_RADIUS
+        );
+      }
+      ctx.save();
+      ctx.globalAlpha = 0.8;
+      ctx.stroke();
+      ctx.restore();
 
-    finish () {
-        // Move frames
-        this._frames.forEach(frame => {
-            frame._originalLayer = frame.parentLayer;
-            frame.remove();
+      ctx.restore();
+    });
+  }
 
-            if(this._edge === 'right') {
-                frame.end += this.moveCols;
-            } else if (this._edge === 'left') {
-                frame.start += this.moveCols;
-            }
-        });
+  finish() {
+    // Move frames
+    this._frames.forEach((frame) => {
+      frame._originalLayer = frame.parentLayer;
+      frame.remove();
 
-        // Re-add frames to trigger overlap/gap cleanup
-        this._frames.forEach(frame => {
-            frame._originalLayer.addFrame(frame);
-            delete frame._originalLayer;
-        });
-    }
+      if (this._edge === "right") {
+        frame.end += this.moveCols;
+      } else if (this._edge === "left") {
+        frame.start += this.moveCols;
+      }
+    });
+
+    // Re-add frames to trigger overlap/gap cleanup
+    this._frames.forEach((frame) => {
+      frame._originalLayer.addFrame(frame);
+      delete frame._originalLayer;
+    });
+  }
 }

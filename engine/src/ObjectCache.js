@@ -17,7 +17,7 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
+import Wick from "src/Wick";
 
 // NOTE:
 // This should probably not be global, and instead, each Wick.Project should own an ObjectCache.
@@ -27,162 +27,162 @@ import Wick from 'src/Wick';
  * Global utility class for storing and retrieving large file data.
  */
 export default class WickObjectCache {
-    /**
-     * Create a WickObjectCache.
-     */
-    constructor () {
-        this._objects = {};
-        this._objectsNeedAutosave = {};
-    }
+  /**
+   * Create a WickObjectCache.
+   */
+  constructor() {
+    this._objects = {};
+    this._objectsNeedAutosave = {};
+  }
 
-    /**
-     * Add an object to the cache.
-     * @param {Wick.Base} object - the object to add
-     */
-    addObject (object) {
-        this._objects[object.uuid] = object;
+  /**
+   * Add an object to the cache.
+   * @param {Wick.Base} object - the object to add
+   */
+  addObject(object) {
+    this._objects[object.uuid] = object;
 
-        /*object.children.forEach(child => {
+    /*object.children.forEach(child => {
             this.addObject(child);
         });*/
+  }
+
+  /**
+   * Remove an object from the cache.
+   * @param {Wick.Base} object - the object to remove from the cache
+   */
+  removeObject(object) {
+    if (object.classname === "Project") {
+      object.destroy();
+      return; // TODO, remove this.
+    }
+    delete this._objects[object.uuid];
+  }
+
+  /**
+   * Remove an object from the cache.
+   * @param {string} uuid - uuid of the object to remove from the cache
+   */
+  removeObjectByUUID(uuid) {
+    delete this._objects[uuid];
+  }
+
+  /**
+   * Remove all objects from the Object Cache.
+   */
+  clear() {
+    this._objects = {};
+    this._objectsNeedAutosave = {};
+  }
+
+  /**
+   * Get an object by its UUID.
+   * @returns {Wick.Base}
+   */
+  getObjectByUUID(uuid) {
+    if (!uuid) {
+      console.error("ObjectCache: getObjectByUUID: uuid is required.");
     }
 
-    /**
-     * Remove an object from the cache.
-     * @param {Wick.Base} object - the object to remove from the cache
-     */
-    removeObject (object) {
-        if (object.classname === 'Project') {
-            object.destroy();
-            return; // TODO, remove this.
-        }
-        delete this._objects[object.uuid];
+    var object = this._objects[uuid];
+    if (!object) {
+      console.error("Warning: object with uuid " + uuid + " was not found in the cache.");
+      return null;
+    } else {
+      return object;
+    }
+  }
+
+  /**
+   * All objects in the cache.
+   * @returns {Wick.Base[]}
+   */
+  getAllObjects() {
+    var allObjects = [];
+
+    for (var uuid in this._objects) {
+      allObjects.push(this._objects[uuid]);
     }
 
-    /**
-     * Remove an object from the cache.
-     * @param {string} uuid - uuid of the object to remove from the cache
-     */
-    removeObjectByUUID(uuid) {
-        delete this._objects[uuid];
-    }
+    return allObjects;
+  }
 
-    /**
-     * Remove all objects from the Object Cache.
-     */
-    clear () {
-        this._objects = {};
-        this._objectsNeedAutosave = {};
-    }
+  /**
+   * Remove all objects that are in the project, but are no longer linked to the root object.
+   * This is basically a garbage collection function. This function attempts to keep objects
+   * that are referenced in undo/redo.
+   * @param {Wick.Project} project - the project to use to determine which objects have no references
+   */
+  removeUnusedObjects(project) {
+    var activeObjects = this.getActiveObjects(project);
+    let uuids = activeObjects.map((obj) => obj.uuid);
+    uuids.push(project.uuid); // Don't forget to include the project itself...
 
-    /**
-     * Get an object by its UUID.
-     * @returns {Wick.Base}
-     */
-    getObjectByUUID (uuid) {
-        if(!uuid) {
-            console.error('ObjectCache: getObjectByUUID: uuid is required.');
-        }
+    let uuidSet = new Set(uuids);
 
-        var object = this._objects[uuid];
-        if(!object) {
-            console.error("Warning: object with uuid " + uuid + " was not found in the cache.");
-            return null;
-        } else {
-            return object;
-        }
-    }
+    let historyIDs = project.history.getObjectUUIDs();
 
-    /**
-     * All objects in the cache.
-     * @returns {Wick.Base[]}
-     */
-    getAllObjects () {
-        var allObjects = [];
+    uuidSet = new Set([...historyIDs, ...uuidSet]);
 
-        for (var uuid in this._objects) {
-            allObjects.push(this._objects[uuid]);
-        }
+    this.getAllObjects().forEach((object) => {
+      if (!uuidSet.has(object.uuid)) {
+        this.removeObject(object);
+      }
+    });
+  }
 
-        return allObjects;
-    }
+  /**
+   * Removes all objects with the temporary flag set to true.
+   */
+  removeTemporaryObjects() {
+    this.getAllObjects().forEach((obj) => {
+      if (obj.temporary) {
+        this.removeObject(obj);
+      }
+    });
+  }
 
-    /**
-     * Remove all objects that are in the project, but are no longer linked to the root object.
-     * This is basically a garbage collection function. This function attempts to keep objects
-     * that are referenced in undo/redo.
-     * @param {Wick.Project} project - the project to use to determine which objects have no references
-     */
-    removeUnusedObjects (project) {
-        var activeObjects = this.getActiveObjects(project);
-        let uuids = activeObjects.map(obj => obj.uuid);
-        uuids.push(project.uuid); // Don't forget to include the project itself...
+  /**
+   * Get all objects that are referenced in the given project.
+   * @param {Wick.Project} project - the project to check if children are active in.
+   * @returns {Wick.Base[]} the active objects.
+   */
+  getActiveObjects(project) {
+    // This does the same thing, but it's WAY faster.
+    return project.getChildrenRecursive().map((object) => {
+      return this.getObjectByUUID(object.uuid);
+    });
+  }
 
-        let uuidSet = new Set(uuids);
+  /**
+   * Saves an object to be autosaved upon the next auto save.
+   * @param {Wick.Base} object object to be saved.
+   */
+  markObjectToBeAutosaved(object) {
+    this._objectsNeedAutosave[object.uuid] = true;
+  }
 
-        let historyIDs = project.history.getObjectUUIDs();
+  /**
+   * Removes a given object from the list of objects that must be autosaved.
+   * @param {Wick.Base} object - the object to remove from the list of objects to be autosaved.
+   */
+  clearObjectToBeAutosaved(object) {
+    delete this._objectsNeedAutosave[object.uuid];
+  }
 
-        uuidSet = new Set([...historyIDs, ...uuidSet]);
+  /**
+   * Returns true if a given object is marked to be autosaved during the next autosave.
+   * @param {Wick.Base} object - the object to check for autosave
+   */
+  objectNeedsAutosave(object) {
+    return Wick.ObjectCache._objectsNeedAutosave[object.uuid];
+  }
 
-        this.getAllObjects().forEach(object => {
-            if(!uuidSet.has(object.uuid)) {
-                this.removeObject(object);
-            }
-        });
-    }
-
-    /**
-     * Removes all objects with the temporary flag set to true.
-     */
-    removeTemporaryObjects () {
-        this.getAllObjects().forEach(obj => {
-            if (obj.temporary) {
-                this.removeObject(obj);
-            }
-        })
-    }
-
-    /**
-     * Get all objects that are referenced in the given project.
-     * @param {Wick.Project} project - the project to check if children are active in.
-     * @returns {Wick.Base[]} the active objects.
-     */
-    getActiveObjects (project) {
-        // This does the same thing, but it's WAY faster.
-        return project.getChildrenRecursive().map(object => {
-            return this.getObjectByUUID(object.uuid);
-        });
-    }
-
-    /**
-     * Saves an object to be autosaved upon the next auto save.
-     * @param {Wick.Base} object object to be saved.
-     */
-    markObjectToBeAutosaved (object) {
-        this._objectsNeedAutosave[object.uuid] = true;
-    }
-
-    /**
-     * Removes a given object from the list of objects that must be autosaved.
-     * @param {Wick.Base} object - the object to remove from the list of objects to be autosaved.
-     */
-    clearObjectToBeAutosaved (object) {
-        delete this._objectsNeedAutosave[object.uuid];
-    }
-
-    /**
-     * Returns true if a given object is marked to be autosaved during the next autosave.
-     * @param {Wick.Base} object - the object to check for autosave
-     */
-    objectNeedsAutosave (object) {
-        return Wick.ObjectCache._objectsNeedAutosave[object.uuid];
-    }
-
-    /**
-     * Returns an array of objects that currently need to be autosaved.
-     * @returns {Wick.Base[]} The objects that are marked to be autosaved.
-     */
-    getObjectsNeedAutosaved () {
-        return Object.keys(this._objectsNeedAutosave).map(uuid => this.getObjectByUUID(uuid));
-    }
+  /**
+   * Returns an array of objects that currently need to be autosaved.
+   * @returns {Wick.Base[]} The objects that are marked to be autosaved.
+   */
+  getObjectsNeedAutosaved() {
+    return Object.keys(this._objectsNeedAutosave).map((uuid) => this.getObjectByUUID(uuid));
+  }
 }

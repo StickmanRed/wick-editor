@@ -17,89 +17,92 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import View from './View';
+import Wick from "src/Wick";
+import View from "./View";
 
 export default class Layer extends View {
-    static get BASE_ONION_OPACITY() {
-        return 0.35;
+  static get BASE_ONION_OPACITY() {
+    return 0.35;
+  }
+
+  constructor() {
+    super();
+
+    this.activeFrameLayers = [];
+    this.onionSkinnedFramesLayers = [];
+
+    this.activeFrameContainers = [];
+  }
+
+  render() {
+    // Add active frame layers
+    this.activeFrameLayers = [];
+    var frame = this.model.activeFrame;
+    if (frame) {
+      frame.view.render();
+
+      this.activeFrameLayers.push(frame.view.objectsLayer);
+
+      frame.view.objectsLayer.locked = false;
+      frame.view.objectsLayer.opacity = this.model._opacity;
     }
 
-    constructor(wickLayer) {
-        super();
+    // Disable mouse events on layers if they are locked.
+    // (However, this is ignored while the project is playing so the interact tool always works.)
+    // (This is also ignored for layers which are inside clips and not the current focus.)
+    this.activeFrameLayers.forEach((layer) => {
+      if (this.model.project.playing || !this.model.parentClip.isFocus) {
+        layer.locked = false;
+      } else {
+        layer.locked = this.model.locked;
+      }
+    });
 
-        this.activeFrameLayers = [];
-        this.onionSkinnedFramesLayers = [];
+    // Add onion skinning, if necessary.
+    this.onionSkinnedFramesLayers = [];
 
-        this.activeFrameContainers = [];
+    if (
+      this.model.project &&
+      this.model.project.onionSkinEnabled &&
+      !this.model.project.playing &&
+      this.model.parentClip.isFocus
+    ) {
+      this.addOnionSkin();
+    }
+  }
+
+  addOnionSkin() {
+    this.model.frames
+      .filter((frame) => {
+        return frame.onionSkinned;
+      })
+      .forEach((frame) => {
+        this.onionSkinFrame(frame);
+      });
+  }
+
+  onionSkinFrame(frame) {
+    var onionSkinSeekBackwards = this.model.project.onionSkinSeekBackwards;
+    var onionSkinSeekForwards = this.model.project.onionSkinSeekForwards;
+    var playheadPosition = this.model.project.focus.timeline.playheadPosition;
+
+    frame.view.render();
+
+    this.onionSkinnedFramesLayers.push(frame.view.objectsLayer);
+
+    var seek = 1;
+    if (frame.midpoint < playheadPosition) {
+      seek = onionSkinSeekBackwards;
+    } else if (frame.midpoint > playheadPosition) {
+      seek = onionSkinSeekForwards;
     }
 
-    render() {
-        // Add active frame layers
-        this.activeFrameLayers = [];
-        var frame = this.model.activeFrame;
-        if (frame) {
-            frame.view.render();
+    var dist = frame.distanceFrom(playheadPosition);
+    var onionMult = (seek - dist + 1) / seek;
+    onionMult = Math.min(1, Math.max(0, onionMult));
+    var opacity = onionMult * Wick.View.Layer.BASE_ONION_OPACITY;
 
-            this.activeFrameLayers.push(frame.view.objectsLayer);
-
-            frame.view.objectsLayer.locked = false;
-            frame.view.objectsLayer.opacity = this.model._opacity;
-        }
-
-        // Disable mouse events on layers if they are locked.
-        // (However, this is ignored while the project is playing so the interact tool always works.)
-        // (This is also ignored for layers which are inside clips and not the current focus.)
-        this.activeFrameLayers.forEach(layer => {
-            if (this.model.project.playing || !this.model.parentClip.isFocus) {
-                layer.locked = false;
-            } else {
-                layer.locked = this.model.locked;
-            }
-        });
-
-        // Add onion skinning, if necessary.
-        this.onionSkinnedFramesLayers = [];
-
-        if (this.model.project &&
-            this.model.project.onionSkinEnabled &&
-            !this.model.project.playing &&
-            this.model.parentClip.isFocus){
-                this.addOnionSkin();
-        }
-
-    }
-
-    addOnionSkin () {
-        this.model.frames.filter(frame => {
-            return frame.onionSkinned;
-        }).forEach(frame => {
-            this.onionSkinFrame(frame);
-        });
-    }
-
-    onionSkinFrame (frame) {
-        var onionSkinSeekBackwards = this.model.project.onionSkinSeekBackwards;
-        var onionSkinSeekForwards = this.model.project.onionSkinSeekForwards;
-        var playheadPosition = this.model.project.focus.timeline.playheadPosition;
-
-        frame.view.render();
-
-        this.onionSkinnedFramesLayers.push(frame.view.objectsLayer);
-
-        var seek = 1;
-        if(frame.midpoint < playheadPosition) {
-            seek = onionSkinSeekBackwards;
-        } else if(frame.midpoint > playheadPosition) {
-            seek = onionSkinSeekForwards;
-        }
-
-        var dist = frame.distanceFrom(playheadPosition);
-        var onionMult = ((seek - dist) + 1) / seek;
-        onionMult = Math.min(1, Math.max(0, onionMult));
-        var opacity = onionMult * Wick.View.Layer.BASE_ONION_OPACITY;
-
-        frame.view.objectsLayer.locked = true;
-        frame.view.objectsLayer.opacity = opacity * this.model._opacity;
-    }
+    frame.view.objectsLayer.locked = true;
+    frame.view.objectsLayer.opacity = opacity * this.model._opacity;
+  }
 }

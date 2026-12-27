@@ -25,38 +25,39 @@
     by zrispo (github.com/zrispo) (zach@wickeditor.com)
  */
 
-import potrace from 'lib/potrace.js';
-import paper from 'lib/paper.js';
-import Wick from 'src/Wick';
+import potrace from "lib/potrace.js";
+import paper from "lib/paper.js";
+import Wick from "src/Wick";
 
 paper.Path.inject({
-    potrace: function(args) {
-        var self = this;
-        if(!args) throw new Error('Path.potrace: args is required.');
-        if(!args.resolution) throw new Error('Path.potrace: args.resolution is required.');
-        if(!args.done) throw new Error('Path.potrace: args.done is required.');
+  potrace: function (args) {
+    var self = this;
+    if (!args) throw new Error("Path.potrace: args is required.");
+    if (!args.resolution) throw new Error("Path.potrace: args.resolution is required.");
+    if (!args.done) throw new Error("Path.potrace: args.done is required.");
 
-        var finalRasterResolution = Wick.View.paperScope.view.resolution*args.resolution/window.devicePixelRatio;
-        var raster = this.rasterize(finalRasterResolution);
-        raster.remove();
-        var rasterDataURL = raster.toDataURL();
+    var finalRasterResolution =
+      (Wick.View.paperScope.view.resolution * args.resolution) / window.devicePixelRatio;
+    var raster = this.rasterize(finalRasterResolution);
+    raster.remove();
+    var rasterDataURL = raster.toDataURL();
 
-        if(rasterDataURL === 'data:,') {
-            args.done(null);
-        }
-
-        // https://oov.github.io/potrace/
-        var img = new Image();
-        img.onload = function() {
-            var svg = potrace.fromImage(img).toSVG(1/args.resolution);
-            var potracePath = Wick.View.paperScope.project.importSVG(svg);
-            potracePath.position.x = self.position.x;
-            potracePath.position.y = self.position.y;
-            potracePath.remove();
-            potracePath.closed = true;
-            potracePath.children[0].closed = true;
-            args.done(potracePath.children[0]);
-        }
-        img.src = rasterDataURL;
+    if (rasterDataURL === "data:,") {
+      args.done(null);
     }
+
+    // https://oov.github.io/potrace/
+    var img = new Image();
+    img.onload = function () {
+      var svg = potrace.fromImage(img).toSVG(1 / args.resolution);
+      var potracePath = Wick.View.paperScope.project.importSVG(svg);
+      potracePath.position.x = self.position.x;
+      potracePath.position.y = self.position.y;
+      potracePath.remove();
+      potracePath.closed = true;
+      potracePath.children[0].closed = true;
+      args.done(potracePath.children[0]);
+    };
+    img.src = rasterDataURL;
+  }
 });

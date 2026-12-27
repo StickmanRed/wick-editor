@@ -16,359 +16,362 @@
  * You should have received a copy of the GNU General Public License
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
-
+// oxlint-disable
 paper.Selection = class {
-    /**
-     * Create a new paper.js selection.
-     * @param {paper.Layer} layer - the layer to add the selection GUI to. Defaults to the active layer.
-     * @param {paper.Item[]} items - the items to select.
-     * @param {number} x - the amount the selection is translated on the x-axis
-     * @param {number} y - the amount the selection is translated on the y-axis
-     * @param {number} scaleX - the amount the selection is scaled on the x-axis
-     * @param {number} scaleY - the amount the selection is scaled on the y-axis
-     * @param {number} rotation - the amount the selection is rotated
-     * @param {number} originX - the origin point of all transforms. Defaults to the center of selected items.
-     * @param {number} originY - the origin point of all transforms. Defaults to the center of selected items.
-     */
-    constructor (args) {
-        if(!args) args = {};
+  /**
+   * Create a new paper.js selection.
+   * @param {paper.Layer} layer - the layer to add the selection GUI to. Defaults to the active layer.
+   * @param {paper.Item[]} items - the items to select.
+   * @param {number} x - the amount the selection is translated on the x-axis
+   * @param {number} y - the amount the selection is translated on the y-axis
+   * @param {number} scaleX - the amount the selection is scaled on the x-axis
+   * @param {number} scaleY - the amount the selection is scaled on the y-axis
+   * @param {number} rotation - the amount the selection is rotated
+   * @param {number} originX - the origin point of all transforms. Defaults to the center of selected items.
+   * @param {number} originY - the origin point of all transforms. Defaults to the center of selected items.
+   */
+  constructor(args) {
+    if (!args) args = {};
 
-        this._lockScalingToAspectRatio = false;
+    this._lockScalingToAspectRatio = false;
 
-        this._layer = args.layer || paper.project.activeLayer;
-        this._items = args.items || [];
-        this._transformation = {
-            x: args.x || 0,
-            y: args.y || 0,
-            scaleX: args.scaleX || 1.0,
-            scaleY: args.scaleY || 1.0,
-            rotation: args.rotation || 0,
-            originX: 0,
-            originY: 0,
-        };
+    this._layer = args.layer || paper.project.activeLayer;
+    this._items = args.items || [];
+    this._transformation = {
+      x: args.x || 0,
+      y: args.y || 0,
+      scaleX: args.scaleX || 1.0,
+      scaleY: args.scaleY || 1.0,
+      rotation: args.rotation || 0,
+      originX: 0,
+      originY: 0
+    };
 
-        this._untransformedBounds = paper.Selection._getBoundsOfItems(this._items);
+    this._untransformedBounds = paper.Selection._getBoundsOfItems(this._items);
 
-        // Origin/pivot point is set to the center of the bounds, unless one is given in args
-        if(args.originX !== undefined) {
-            this._transformation.originX = args.originX;
-        } else {
-            this._transformation.originX = this._untransformedBounds.center.x;
-        }
-
-        if(args.originY !== undefined) {
-            this._transformation.originY = args.originY;
-        } else {
-            this._transformation.originY = this._untransformedBounds.center.y;
-        }
-
-        this._rebuild();
+    // Origin/pivot point is set to the center of the bounds, unless one is given in args
+    if (args.originX !== undefined) {
+      this._transformation.originX = args.originX;
+    } else {
+      this._transformation.originX = this._untransformedBounds.center.x;
     }
 
-    /**
-     * The layer where the selection GUI was created.
-     * @type {paper.Layer}
-     */
-    get layer () {
-        return this._layer;
+    if (args.originY !== undefined) {
+      this._transformation.originY = args.originY;
+    } else {
+      this._transformation.originY = this._untransformedBounds.center.y;
     }
 
-    /**
-     * The items in this selection.
-     * @type {paper.Item[]}
-     */
-    get items () {
-        return this._items;
-    }
+    this._rebuild();
+  }
 
-    set items (items) {
-        this._destroy(false);
-        this._items = items;
-    }
+  /**
+   * The layer where the selection GUI was created.
+   * @type {paper.Layer}
+   */
+  get layer() {
+    return this._layer;
+  }
 
-    /**
-     * The transformation applied to the selected items.
-     * @type {object}
-     */
-    get transformation () {
-        return JSON.parse(JSON.stringify(this._transformation));
-    }
+  /**
+   * The items in this selection.
+   * @type {paper.Item[]}
+   */
+  get items() {
+    return this._items;
+  }
 
-    set transformation (transformation) {
-        this._destroy(true);
-        this._transformation = transformation;
-        this._create();
-    }
+  set items(items) {
+    this._destroy(false);
+    this._items = items;
+  }
 
-    /**
-     * Update the transformation with new values.
-     * @param {object} newTransformation - an object containing new values for the transformation.
-     */
-    updateTransformation (newTransformation) {
-        this.transformation = Object.assign(this.transformation, newTransformation);
-    }
+  /**
+   * The transformation applied to the selected items.
+   * @type {object}
+   */
+  get transformation() {
+    return JSON.parse(JSON.stringify(this._transformation));
+  }
 
-    /**
-     * Toggles if scaling will preserve aspect ratio.
-     * @type {boolean}
-     */
-    get lockScalingToAspectRatio () {
-        return this._lockScalingToAspectRatio;
-    }
+  set transformation(transformation) {
+    this._destroy(true);
+    this._transformation = transformation;
+    this._create();
+  }
 
-    set lockScalingToAspectRatio (lockScalingToAspectRatio) {
-        this._lockScalingToAspectRatio = lockScalingToAspectRatio;
-    }
+  /**
+   * Update the transformation with new values.
+   * @param {object} newTransformation - an object containing new values for the transformation.
+   */
+  updateTransformation(newTransformation) {
+    this.transformation = Object.assign(this.transformation, newTransformation);
+  }
 
-    /**
-     * The absolute position of the top-left handle of the selection.
-     * @type {paper.Point}
-     */
-    get position () {
-        return this._untransformedBounds.topLeft.transform(this._matrix);
-    }
+  /**
+   * Toggles if scaling will preserve aspect ratio.
+   * @type {boolean}
+   */
+  get lockScalingToAspectRatio() {
+    return this._lockScalingToAspectRatio;
+  }
 
-    set position (position) {
-        var d = position.subtract(this.position);
-        this.updateTransformation({
-            x: this.transformation.x + d.x,
-            y: this.transformation.y + d.y,
-        });
-    }
+  set lockScalingToAspectRatio(lockScalingToAspectRatio) {
+    this._lockScalingToAspectRatio = lockScalingToAspectRatio;
+  }
 
-    /**
-     * The absolute position of the origin of the selection.
-     * @type {paper.Point}
-     */
-    get origin () {
-        return new paper.Point(
-            this._transformation.originX,
-            this._transformation.originY
-        ).transform(this._matrix);
-    }
+  /**
+   * The absolute position of the top-left handle of the selection.
+   * @type {paper.Point}
+   */
+  get position() {
+    return this._untransformedBounds.topLeft.transform(this._matrix);
+  }
 
-    set origin (origin) {
-        var d = origin.subtract(this.origin);
-        this.updateTransformation({
-            x: this.transformation.x + d.x,
-            y: this.transformation.y + d.y,
-        });
-    }
+  set position(position) {
+    var d = position.subtract(this.position);
+    this.updateTransformation({
+      x: this.transformation.x + d.x,
+      y: this.transformation.y + d.y
+    });
+  }
 
-    /**
-     * The width of the selection.
-     * @type {number}
-     */
-    get width () {
-        return this._untransformedBounds.width * this.transformation.scaleX;
-    }
+  /**
+   * The absolute position of the origin of the selection.
+   * @type {paper.Point}
+   */
+  get origin() {
+    return new paper.Point(this._transformation.originX, this._transformation.originY).transform(
+      this._matrix
+    );
+  }
 
-    set width (width) {
-        var d = this.width / width;
-        this.updateTransformation({
-            scaleX: this.transformation.scaleX / d,
-        });
-    }
+  set origin(origin) {
+    var d = origin.subtract(this.origin);
+    this.updateTransformation({
+      x: this.transformation.x + d.x,
+      y: this.transformation.y + d.y
+    });
+  }
 
-    /**
-     * The height of the selection.
-     * @type {number}
-     */
-    get height () {
-        return this._untransformedBounds.height * this.transformation.scaleY;
-    }
+  /**
+   * The width of the selection.
+   * @type {number}
+   */
+  get width() {
+    return this._untransformedBounds.width * this.transformation.scaleX;
+  }
 
-    set height (height) {
-        var d = this.height / height;
-        this.updateTransformation({
-            scaleY: this.transformation.scaleY / d,
-        });
-    }
+  set width(width) {
+    var d = this.width / width;
+    this.updateTransformation({
+      scaleX: this.transformation.scaleX / d
+    });
+  }
 
-    /**
-     * The x-scale of the selection.
-     * @type {number}
-     */
-    get scaleX () {
-        return this.transformation.scaleX;
-    }
+  /**
+   * The height of the selection.
+   * @type {number}
+   */
+  get height() {
+    return this._untransformedBounds.height * this.transformation.scaleY;
+  }
 
-    set scaleX (scaleX) {
-        this.updateTransformation({
-            scaleX: scaleX,
-        });
-    }
+  set height(height) {
+    var d = this.height / height;
+    this.updateTransformation({
+      scaleY: this.transformation.scaleY / d
+    });
+  }
 
-    /**
-     * The y-scale of the selection.
-     * @type {number}
-     */
-    get scaleY () {
-        return this.transformation.scaleY;
-    }
+  /**
+   * The x-scale of the selection.
+   * @type {number}
+   */
+  get scaleX() {
+    return this.transformation.scaleX;
+  }
 
-    set scaleY (scaleY) {
-        this.updateTransformation({
-            scaleY: scaleY,
-        });
-    }
+  set scaleX(scaleX) {
+    this.updateTransformation({
+      scaleX: scaleX
+    });
+  }
 
-    /**
-     * The rotation of the selection.
-     * @type {number}
-     */
-    get rotation () {
-        return this.transformation.rotation;
-    }
+  /**
+   * The y-scale of the selection.
+   * @type {number}
+   */
+  get scaleY() {
+    return this.transformation.scaleY;
+  }
 
-    set rotation (rotation) {
-        this.updateTransformation({
-            rotation: rotation,
-        });
-    }
+  set scaleY(scaleY) {
+    this.updateTransformation({
+      scaleY: scaleY
+    });
+  }
 
-    /**
-     * Return a paper.js path attribute of the selection.
-     * @param {string} attributeName - the name of the attribute
-     */
-    getPathAttribute (attributeName) {
-        if(this.items.length === 0) {
-            console.error('getPathAttribute(): Nothing in the selection!');
-        }
-        return this.items[0][attributeName];
-    }
+  /**
+   * The rotation of the selection.
+   * @type {number}
+   */
+  get rotation() {
+    return this.transformation.rotation;
+  }
 
-    /**
-     * Update a paper.js path attribute of the selection.
-     * @param {string} attributeName - the name of the attribute
-     * @param {object} attributeValue - the value of the attribute to change
-     */
-    setPathAttrribute (attributeName, attributeValue) {
-        this.items.forEach(item => {
-            item[attributeName] = attributeValue;
-        });
-    }
+  set rotation(rotation) {
+    this.updateTransformation({
+      rotation: rotation
+    });
+  }
 
-    /**
-     * The fill color of the selection.
-     */
-    get fillColor () {
-        return this.getPathAttribute('fillColor');
+  /**
+   * Return a paper.js path attribute of the selection.
+   * @param {string} attributeName - the name of the attribute
+   */
+  getPathAttribute(attributeName) {
+    if (this.items.length === 0) {
+      console.error("getPathAttribute(): Nothing in the selection!");
     }
+    return this.items[0][attributeName];
+  }
 
-    set fillColor (fillColor) {
-        this.setPathAttrribute('fillColor', fillColor);
-    }
+  /**
+   * Update a paper.js path attribute of the selection.
+   * @param {string} attributeName - the name of the attribute
+   * @param {object} attributeValue - the value of the attribute to change
+   */
+  setPathAttrribute(attributeName, attributeValue) {
+    this.items.forEach((item) => {
+      item[attributeName] = attributeValue;
+    });
+  }
 
-    /**
-     * The stroke color of the selection.
-     */
-    get strokeColor () {
-        return this.getPathAttribute('strokeColor');
-    }
+  /**
+   * The fill color of the selection.
+   */
+  get fillColor() {
+    return this.getPathAttribute("fillColor");
+  }
 
-    set strokeColor (strokeColor) {
-        this.setPathAttrribute('strokeColor', strokeColor);
-    }
+  set fillColor(fillColor) {
+    this.setPathAttrribute("fillColor", fillColor);
+  }
 
-    /**
-     * The stroke color of the selection.
-     */
-    get strokeWidth () {
-        return this.getPathAttribute('strokeWidth');
-    }
+  /**
+   * The stroke color of the selection.
+   */
+  get strokeColor() {
+    return this.getPathAttribute("strokeColor");
+  }
 
-    set strokeWidth (strokeWidth) {
-        this.setPathAttrribute('strokeWidth', strokeWidth);
-    }
+  set strokeColor(strokeColor) {
+    this.setPathAttrribute("strokeColor", strokeColor);
+  }
 
-    /**
-     * Flip the selection horizontally.
-     */
-    flipHorizontally () {
-        // TODO replace
-        /*
+  /**
+   * The stroke color of the selection.
+   */
+  get strokeWidth() {
+    return this.getPathAttribute("strokeWidth");
+  }
+
+  set strokeWidth(strokeWidth) {
+    this.setPathAttrribute("strokeWidth", strokeWidth);
+  }
+
+  /**
+   * Flip the selection horizontally.
+   */
+  flipHorizontally() {
+    // TODO replace
+    /*
         this.updateTransformation({
             scaleX: -this.transformation.scaleX,
         });
         */
-    }
+  }
 
-    /**
-     * Flip the selection vertically.
-     */
-    flipVertically () {
-        // TODO replace
-        /*
+  /**
+   * Flip the selection vertically.
+   */
+  flipVertically() {
+    // TODO replace
+    /*
         this.updateTransformation({
             scaleY: -this.transformation.scaleY,
         });
         */
-    }
+  }
 
-    /**
-     * Moves the selected items forwards.
-     */
-    moveForwards () {
-        paper.Selection._sortItemsByLayer(this._items).forEach(items => {
-            paper.Selection._sortItemsByZIndex(items).reverse().forEach(item => {
-                if(item.nextSibling && this._items.indexOf(item.nextSibling) === -1) {
-                    item.insertAbove(item.nextSibling);
-                }
-            });
+  /**
+   * Moves the selected items forwards.
+   */
+  moveForwards() {
+    paper.Selection._sortItemsByLayer(this._items).forEach((items) => {
+      paper.Selection._sortItemsByZIndex(items)
+        .reverse()
+        .forEach((item) => {
+          if (item.nextSibling && this._items.indexOf(item.nextSibling) === -1) {
+            item.insertAbove(item.nextSibling);
+          }
         });
-    }
+    });
+  }
 
-    /**
-     * Moves the selected items backwards.
-     */
-    moveBackwards () {
-        paper.Selection._sortItemsByLayer(this._items).forEach(items => {
-            paper.Selection._sortItemsByZIndex(items).forEach(item => {
-                if(item.previousSibling && this._items.indexOf(item.previousSibling) === -1) {
-                    item.insertBelow(item.previousSibling);
-                }
-            });
+  /**
+   * Moves the selected items backwards.
+   */
+  moveBackwards() {
+    paper.Selection._sortItemsByLayer(this._items).forEach((items) => {
+      paper.Selection._sortItemsByZIndex(items).forEach((item) => {
+        if (item.previousSibling && this._items.indexOf(item.previousSibling) === -1) {
+          item.insertBelow(item.previousSibling);
+        }
+      });
+    });
+  }
+
+  /**
+   * Brings the selected objects to the front.
+   */
+  bringToFront() {
+    paper.Selection._sortItemsByLayer(this._items).forEach((items) => {
+      paper.Selection._sortItemsByZIndex(items).forEach((item) => {
+        item.bringToFront();
+      });
+    });
+  }
+
+  /**
+   * Sends the selected objects to the back.
+   */
+  sendToBack() {
+    paper.Selection._sortItemsByLayer(this._items).forEach((items) => {
+      paper.Selection._sortItemsByZIndex(items)
+        .reverse()
+        .forEach((item) => {
+          item.sendToBack();
         });
-    }
+    });
+  }
 
-    /**
-     * Brings the selected objects to the front.
-     */
-    bringToFront () {
-        paper.Selection._sortItemsByLayer(this._items).forEach(items => {
-            paper.Selection._sortItemsByZIndex(items).forEach(item => {
-                item.bringToFront();
-            });
-        });
-    }
+  /**
+   * Nudge the selection by a specified amount.
+   */
+  nudge(x, y) {
+    // TODO replace
+    //this.position = this.position.add(new paper.Point(x, y));
+  }
 
-    /**
-     * Sends the selected objects to the back.
-     */
-    sendToBack () {
-        paper.Selection._sortItemsByLayer(this._items).forEach(items => {
-            paper.Selection._sortItemsByZIndex(items).reverse().forEach(item => {
-                item.sendToBack();
-            });
-        });
-    }
-
-    /**
-     * Nudge the selection by a specified amount.
-     */
-    nudge (x, y) {
-        // TODO replace
-        //this.position = this.position.add(new paper.Point(x, y));
-    }
-
-    /**
-     * Move a handle and use the new handle position to scale the selection.
-     * @param {string} handleName - the name of the handle to move
-     * @param {paper.Point} position - the position to move the handle to
-     */
-    moveHandleAndScale (handleName, position) {
-        /*
+  /**
+   * Move a handle and use the new handle position to scale the selection.
+   * @param {string} handleName - the name of the handle to move
+   * @param {paper.Point} position - the position to move the handle to
+   */
+  moveHandleAndScale(handleName, position) {
+    /*
         var newHandlePosition = position;
         var currentHandlePosition = this._untransformedBounds[handleName];
 
@@ -394,15 +397,15 @@ paper.Selection = class {
             scaleY: this.lockScalingToAspectRatio ? newScale.x : newScale.y,
         });
         */
-    }
+  }
 
-    /**
-     * Move a handle and use the new position of the handle to rotate the selection.
-     * @param {string} handleName - the name of the handle to move
-     * @param {paper.Point} position - the position to move the handle to
-     */
-    moveHandleAndRotate (handleName, position) {
-        /*
+  /**
+   * Move a handle and use the new position of the handle to rotate the selection.
+   * @param {string} handleName - the name of the handle to move
+   * @param {paper.Point} position - the position to move the handle to
+   */
+  moveHandleAndRotate(handleName, position) {
+    /*
         var newHandlePosition = position;
         var currentHandlePosition = this._untransformedBounds[handleName];
 
@@ -417,73 +420,72 @@ paper.Selection = class {
             rotation: this.transformation.rotation + angleDiff,
         });
         */
+  }
+
+  _rebuild() {
+    if (this._gui) {
+      this._gui.destroy();
     }
 
-    _rebuild () {
-        if(this._gui) {
-            this._gui.destroy();
-        }
+    this._gui = new paper.SelectionGUI({
+      items: this._items,
+      transformation: this._transformation,
+      bounds: this._untransformedBounds
+    });
 
-        this._gui = new paper.SelectionGUI({
-            items: this._items,
-            transformation: this._transformation,
-            bounds: this._untransformedBounds,
-        });
-
-        // Don't add GUI to paper if nothing is selected...
-        if(this._items.length > 0) {
-            this._layer.addChild(this._gui.item);
-        }
+    // Don't add GUI to paper if nothing is selected...
+    if (this._items.length > 0) {
+      this._layer.addChild(this._gui.item);
     }
+  }
 
-    _destroy () {
-        this._gui.destroy();
+  _destroy() {
+    this._gui.destroy();
+  }
+
+  /* helper function: calculate the bounds of the smallest rectangle that contains all given items. */
+  static _getBoundsOfItems(items) {
+    if (items.length === 0) return new paper.Rectangle();
+
+    var bounds = null;
+    items.forEach((item) => {
+      bounds = bounds ? bounds.unite(item.bounds) : item.bounds;
+    });
+
+    return bounds;
+  }
+
+  /* helper function for ordering */
+  static _sortItemsByLayer(items) {
+    var layerLists = {};
+
+    items.forEach((item) => {
+      // Create new list for the item's layer if it doesn't exist
+      var layerID = item.layer.id;
+      if (!layerLists[layerID]) {
+        layerLists[layerID] = [];
+      }
+
+      // Add this item to its corresponding layer list
+      layerLists[layerID].push(item);
+    });
+
+    // Convert id->array object to array of arrays
+    var layerItemsArrays = [];
+    for (var layerID in layerLists) {
+      layerItemsArrays.push(layerLists[layerID]);
     }
+    return layerItemsArrays;
+  }
 
-    /* helper function: calculate the bounds of the smallest rectangle that contains all given items. */
-    static _getBoundsOfItems (items) {
-        if(items.length === 0)
-            return new paper.Rectangle();
-
-        var bounds = null;
-        items.forEach(item => {
-            bounds = bounds ? bounds.unite(item.bounds) : item.bounds;
-        });
-
-        return bounds;
-    }
-
-    /* helper function for ordering */
-    static _sortItemsByLayer (items) {
-        var layerLists = {};
-
-        items.forEach(item => {
-            // Create new list for the item's layer if it doesn't exist
-            var layerID = item.layer.id;
-            if(!layerLists[layerID]) {
-                layerLists[layerID] = [];
-            }
-
-            // Add this item to its corresponding layer list
-            layerLists[layerID].push(item);
-        });
-
-        // Convert id->array object to array of arrays
-        var layerItemsArrays = [];
-        for (var layerID in layerLists) {
-            layerItemsArrays.push(layerLists[layerID])
-        }
-        return layerItemsArrays;
-    }
-
-    /* helper function for ordering */
-    static _sortItemsByZIndex (items) {
-        return items.sort(function (a,b) {
-            return a.index - b.index;
-        });
-    }
+  /* helper function for ordering */
+  static _sortItemsByZIndex(items) {
+    return items.sort(function (a, b) {
+      return a.index - b.index;
+    });
+  }
 };
 
 paper.PaperScope.inject({
-    Selection: paper.Selection,
+  Selection: paper.Selection
 });

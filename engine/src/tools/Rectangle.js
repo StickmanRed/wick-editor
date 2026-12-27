@@ -17,92 +17,90 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
-import Tool from './Tool';
+import paper from "lib/paper.js";
+import Tool from "./Tool";
 
 export default class Rectangle extends Tool {
-    /**
-     *
-     */
-    constructor () {
-        super();
+  /**
+   *
+   */
+  constructor() {
+    super();
 
-        this.name = 'rectangle';
+    this.name = "rectangle";
 
-        this.path = null;
+    this.path = null;
 
-        this.topLeft = null;
-        this.bottomRight = null;
+    this.topLeft = null;
+    this.bottomRight = null;
+  }
+
+  get doubleClickEnabled() {
+    return false;
+  }
+
+  /**
+   *
+   * @type {string}
+   */
+  get cursor() {
+    return "crosshair";
+  }
+
+  get isDrawingTool() {
+    return true;
+  }
+
+  onActivate() {}
+
+  onDeactivate() {
+    if (this.path) {
+      this.path.remove();
+      this.path = null;
+    }
+  }
+
+  onMouseDown(e) {
+    this.topLeft = e.point;
+    this.bottomRight = e.point;
+  }
+
+  onMouseDrag(e) {
+    if (this.path) this.path.remove();
+
+    this.bottomRight = e.point;
+
+    // Lock width and height if shift is held down
+    if (e.modifiers.shift) {
+      var d = this.bottomRight.subtract(this.topLeft);
+      var max = Math.max(Math.abs(d.x), Math.abs(d.y));
+      this.bottomRight.x = this.topLeft.x + max * (d.x < 0 ? -1 : 1);
+      this.bottomRight.y = this.topLeft.y + max * (d.y < 0 ? -1 : 1);
     }
 
-    get doubleClickEnabled () {
-        return false;
+    var bounds = new this.paper.Rectangle(
+      new paper.Point(this.topLeft.x, this.topLeft.y),
+      new paper.Point(this.bottomRight.x, this.bottomRight.y)
+    );
+    if (this.getSetting("cornerRadius") !== 0) {
+      this.path = new this.paper.Path.Rectangle(bounds, this.getSetting("cornerRadius"));
+    } else {
+      this.path = new this.paper.Path.Rectangle(bounds);
     }
 
-    /**
-     *
-     * @type {string}
-     */
-    get cursor () {
-        return 'crosshair';
-    }
+    this.path.fillColor = this.getSetting("fillColor").rgba;
+    this.path.strokeColor = this.getSetting("strokeColor").rgba;
+    this.path.strokeWidth = this.getSetting("strokeWidth");
+    this.path.strokeCap = "round";
+  }
 
-    get isDrawingTool () {
-        return true;
-    }
+  onMouseUp() {
+    if (!this.path) return;
 
-    onActivate (e) {
+    this.path.remove();
+    this.addPathToProject(this.path);
+    this.path = null;
 
-    }
-
-    onDeactivate (e) {
-        if(this.path) {
-            this.path.remove();
-            this.path = null;
-        }
-    }
-
-    onMouseDown (e) {
-        this.topLeft = e.point;
-        this.bottomRight = e.point;
-    }
-
-    onMouseDrag (e) {
-        if(this.path) this.path.remove();
-
-        this.bottomRight = e.point;
-
-        // Lock width and height if shift is held down
-        if(e.modifiers.shift) {
-            var d = this.bottomRight.subtract(this.topLeft);
-            var max = Math.max(Math.abs(d.x), Math.abs(d.y));
-            this.bottomRight.x = this.topLeft.x + max * (d.x < 0 ? -1 : 1);
-            this.bottomRight.y = this.topLeft.y + max * (d.y < 0 ? -1 : 1);
-        }
-
-        var bounds = new this.paper.Rectangle(
-            new paper.Point(this.topLeft.x, this.topLeft.y),
-            new paper.Point(this.bottomRight.x, this.bottomRight.y)
-        );
-        if(this.getSetting('cornerRadius') !== 0) {
-            this.path = new this.paper.Path.Rectangle(bounds, this.getSetting('cornerRadius'));
-        } else {
-            this.path = new this.paper.Path.Rectangle(bounds);
-        }
-
-        this.path.fillColor = this.getSetting('fillColor').rgba;
-        this.path.strokeColor = this.getSetting('strokeColor').rgba;
-        this.path.strokeWidth = this.getSetting('strokeWidth');
-        this.path.strokeCap = 'round';
-    }
-
-    onMouseUp (e) {
-        if(!this.path) return;
-
-        this.path.remove();
-        this.addPathToProject(this.path);
-        this.path = null;
-
-        this.fireEvent({eventName: 'canvasModified', actionName: 'rectangle'});
-    }
+    this.fireEvent({ eventName: "canvasModified", actionName: "rectangle" });
+  }
 }

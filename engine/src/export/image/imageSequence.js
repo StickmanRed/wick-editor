@@ -17,47 +17,49 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import JSZip from 'lib/jszip.js';
-import Wick from 'src/Wick';
+import JSZip from "lib/jszip.js";
+import Wick from "src/Wick";
 
 /**
  * Utility class for generating image sequences.
  */
 export default class ImageSequence {
-    /**
-     * Create a png sequence from a project.
-     * @param {Wick.Project} project - the project to create a png sequence from
-     * @param {function} callback - Function called when the file is created. Contains the file as a parameter.
-     **/
-    static toPNGSequence (args) {
-        let { project, onProgress, onFinish } = args;
+  /**
+   * Create a png sequence from a project.
+   * @param {Wick.Project} project - the project to create a png sequence from
+   * @param {function} callback - Function called when the file is created. Contains the file as a parameter.
+   **/
+  static toPNGSequence(args) {
+    let { project, onProgress, onFinish } = args;
 
-        var zip = new JSZip();
+    var zip = new JSZip();
 
-        let buildZip = (files) => {
-            let index = 0;
-            files.forEach((file) => {
-                var blob = Wick.ExportUtils.dataURItoBlob(file.src);
+    let buildZip = (files) => {
+      let index = 0;
+      files.forEach((file) => {
+        var blob = Wick.ExportUtils.dataURItoBlob(file.src);
 
-                let paddedNum = (index + '').padStart(12, '0');
-                zip.file('frame' + paddedNum + '.png', blob);
-                index += 1;
-            });
+        let paddedNum = (index + "").padStart(12, "0");
+        zip.file("frame" + paddedNum + ".png", blob);
+        index += 1;
+      });
 
-            zip.generateAsync({
-                type: 'blob',
-                compression: "DEFLATE",
-                compressionOptions: {
-                    level: 9
-                },
-            }).then(onFinish);
-        }
+      zip
+        .generateAsync({
+          type: "blob",
+          compression: "DEFLATE",
+          compressionOptions: {
+            level: 9
+          }
+        })
+        .then(onFinish);
+    };
 
-        project.generateImageSequence({
-            width: args.width,
-            height: args.height,
-            onFinish: buildZip,
-            onProgress: onProgress,
-        });
-    }
+    project.generateImageSequence({
+      width: args.width,
+      height: args.height,
+      onFinish: buildZip,
+      onProgress: onProgress
+    });
+  }
 }

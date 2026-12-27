@@ -17,75 +17,91 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import Wick from 'src/Wick';
-import Button from './Button';
+import Wick from "src/Wick";
+import Button from "./Button";
 
 export default class BreadcrumbsButton extends Button {
-    constructor (model) {
-        super(model, {
-            clickFn: () => {
-                this.model.project.focus = model;
-                this.projectWasModified();
-            }
-        });
+  constructor(model) {
+    super(model, {
+      clickFn: () => {
+        this.model.project.focus = model;
+        this.projectWasModified();
+      }
+    });
+  }
+
+  draw() {
+    super.draw();
+
+    var ctx = this.ctx;
+
+    // Button label settings
+    ctx.font = "14px Nunito Sans";
+    var textContent = this.model.identifier || "Clip";
+    var textWidth = ctx.measureText(textContent).width;
+    var textX = Wick.GUIElement.BREADCRUMBS_PADDING;
+    var textY = Wick.GUIElement.BREADCRUMBS_HEIGHT / 2 + Wick.GUIElement.BREADCRUMBS_PADDING;
+
+    // Fill color based on mouse interactions
+    var buttonBodyColor = "red";
+    if (this.model === this.model.project.focus) {
+      buttonBodyColor = Wick.GUIElement.BREADCRUMBS_ACTIVE_BUTTON_FILL_COLOR;
+    } else if (this.mouseState === "down") {
+      buttonBodyColor = Wick.GUIElement.BREADCRUMBS_INACTIVE_BUTTON_FILL_COLOR;
+    } else if (this.mouseState === "over") {
+      buttonBodyColor = Wick.GUIElement.BREADCRUMBS_HOVER_BUTTON_FILL_COLOR;
+    } else {
+      buttonBodyColor = Wick.GUIElement.BREADCRUMBS_INACTIVE_BUTTON_FILL_COLOR;
+    }
+
+    var buttonWidth = textWidth + Wick.GUIElement.BREADCRUMBS_PADDING * 2;
+    this.buttonWidth = buttonWidth; // Save how large the button is to use in other places...
+
+    // Button body
+    ctx.fillStyle = buttonBodyColor;
+    ctx.beginPath();
+    ctx.roundRect(
+      0,
+      0,
+      buttonWidth,
+      Wick.GUIElement.BREADCRUMBS_HEIGHT,
+      Wick.GUIElement.FRAME_BORDER_RADIUS
+    );
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.rect(
+      0,
+      Wick.GUIElement.BREADCRUMBS_HEIGHT / 2,
+      buttonWidth,
+      Wick.GUIElement.BREADCRUMBS_HEIGHT / 2
+    );
+    ctx.fill();
+
+    // Add the active highlight to the tab if necessary.
+    if (this.model === this.model.project.focus) {
+      ctx.fillStyle = Wick.GUIElement.BREADCRUMBS_ACTIVE_BORDER_COLOR;
+      ctx.beginPath();
+      ctx.rect(
+        0,
+        Wick.GUIElement.BREADCRUMBS_HEIGHT - Wick.GUIElement.BREADCRUMBS_HIGHLIGHT_HEIGHT,
+        buttonWidth,
+        Wick.GUIElement.BREADCRUMBS_HIGHLIGHT_HEIGHT
+      );
+      ctx.fill();
+    }
+
+    // Button label text
+    ctx.fillStyle = "#BBBBBB";
+    ctx.fillText(textContent, textX, textY);
+  }
+
+  get bounds() {
+    return {
+      x: 0,
+      y: 0,
+      width: this.buttonWidth,
+      height: Wick.GUIElement.BREADCRUMBS_HEIGHT
     };
-
-    draw () {
-        super.draw();
-
-        var ctx = this.ctx;
-
-        // Button label settings
-        ctx.font = "14px Nunito Sans";
-        var textContent = this.model.identifier || 'Clip';
-        var textWidth = ctx.measureText(textContent).width;
-        var textX = Wick.GUIElement.BREADCRUMBS_PADDING;
-        var textY = Wick.GUIElement.BREADCRUMBS_HEIGHT/2 + Wick.GUIElement.BREADCRUMBS_PADDING;
-
-        // Fill color based on mouse interactions
-        var buttonBodyColor = 'red';
-        if(this.model === this.model.project.focus) {
-           buttonBodyColor = Wick.GUIElement.BREADCRUMBS_ACTIVE_BUTTON_FILL_COLOR;
-        } else if(this.mouseState === 'down') {
-            buttonBodyColor = Wick.GUIElement.BREADCRUMBS_INACTIVE_BUTTON_FILL_COLOR;
-        } else if (this.mouseState === 'over') {
-            buttonBodyColor = Wick.GUIElement.BREADCRUMBS_HOVER_BUTTON_FILL_COLOR;
-        } else {
-            buttonBodyColor = Wick.GUIElement.BREADCRUMBS_INACTIVE_BUTTON_FILL_COLOR;
-        }
-
-        var buttonWidth = textWidth + Wick.GUIElement.BREADCRUMBS_PADDING*2;
-        this.buttonWidth = buttonWidth; // Save how large the button is to use in other places...
-
-        // Button body
-        ctx.fillStyle = buttonBodyColor;
-        ctx.beginPath();
-        ctx.roundRect(0, 0, buttonWidth, Wick.GUIElement.BREADCRUMBS_HEIGHT, Wick.GUIElement.FRAME_BORDER_RADIUS);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.rect(0, Wick.GUIElement.BREADCRUMBS_HEIGHT/2, buttonWidth, Wick.GUIElement.BREADCRUMBS_HEIGHT/2);
-        ctx.fill();
-
-        // Add the active highlight to the tab if necessary.
-        if (this.model === this.model.project.focus) {
-            ctx.fillStyle = Wick.GUIElement.BREADCRUMBS_ACTIVE_BORDER_COLOR;
-            ctx.beginPath();
-            ctx.rect(0, Wick.GUIElement.BREADCRUMBS_HEIGHT - Wick.GUIElement.BREADCRUMBS_HIGHLIGHT_HEIGHT, buttonWidth, Wick.GUIElement.BREADCRUMBS_HIGHLIGHT_HEIGHT);
-            ctx.fill();
-        }
-
-        // Button label text
-        ctx.fillStyle = '#BBBBBB';
-        ctx.fillText(textContent, textX, textY);
-    }
-
-    get bounds () {
-        return {
-            x: 0,
-            y: 0,
-            width: this.buttonWidth,
-            height: Wick.GUIElement.BREADCRUMBS_HEIGHT,
-        }
-    }
-};
+  }
+}

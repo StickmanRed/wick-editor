@@ -17,133 +17,129 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
-import Wick from 'src/Wick';
-import Tool from './Tool';
+import paper from "lib/paper.js";
+import Wick from "src/Wick";
+import Tool from "./Tool";
 
 export default class Interact extends Tool {
-    /**
-     * Creates an Interact tool.
-     */
-    constructor () {
-        super();
+  /**
+   * Creates an Interact tool.
+   */
+  constructor() {
+    super();
 
-        this.name = 'interact';
+    this.name = "interact";
 
-        this._keysDown = [];
-        this._lastKeyDown = null;
-        this._mouseIsDown = false;
-        this._mousePosition = new paper.Point(0,0);
-        this._mouseTargets = [];
+    this._keysDown = [];
+    this._lastKeyDown = null;
+    this._mouseIsDown = false;
+    this._mousePosition = new paper.Point(0, 0);
+    this._mouseTargets = [];
+  }
+
+  onActivate() {}
+
+  onDeactivate() {}
+
+  onMouseMove(e) {
+    this._mousePosition = e.point;
+  }
+
+  onMouseDrag(e) {
+    this._mousePosition = e.point;
+  }
+
+  onMouseDown(e) {
+    this._mousePosition = e.point;
+    this._mouseIsDown = true;
+  }
+
+  onMouseUp(e) {
+    this._mousePosition = e.point;
+    this._mouseIsDown = false;
+  }
+
+  onKeyDown(e) {
+    this._lastKeyDown = e.key;
+
+    if (this._keysDown.indexOf(e.key) === -1) {
+      this._keysDown.push(e.key);
     }
+  }
 
-    onActivate (e) {
+  onKeyUp(e) {
+    this._keysDown = this._keysDown.filter((key) => {
+      return key !== e.key;
+    });
+  }
 
-    }
+  get mousePosition() {
+    return this._mousePosition;
+  }
 
-    onDeactivate (e) {
+  get mouseIsDown() {
+    return this._mouseIsDown;
+  }
 
-    }
+  get keysDown() {
+    return this._keysDown;
+  }
 
-    onMouseMove (e) {
-        this._mousePosition = e.point;
-    }
+  get lastKeyDown() {
+    return this._lastKeyDown;
+  }
 
-    onMouseDrag (e) {
-        this._mousePosition = e.point;
-    }
+  get mouseTargets() {
+    return this._mouseTargets;
+  }
 
-    onMouseDown (e) {
-        this._mousePosition = e.point;
-        this._mouseIsDown = true;
-    }
+  get doubleClickEnabled() {
+    return false;
+  }
 
-    onMouseUp (e) {
-        this._mousePosition = e.point;
-        this._mouseIsDown = false;
-    }
+  /**
+   * Use the current position of the mouse to determine which object(s) are under the mouse
+   */
+  determineMouseTargets() {
+    var targets = [];
 
-    onKeyDown (e) {
-        this._lastKeyDown = e.key;
+    var hitResult = this.paper.project.hitTest(this.mousePosition, {
+      fill: true,
+      stroke: true,
+      curves: true,
+      segments: true
+    });
 
-        if(this._keysDown.indexOf(e.key) === -1) {
-            this._keysDown.push(e.key);
+    // Check for clips under the mouse.
+    if (hitResult) {
+      var uuid = hitResult.item.data.wickUUID;
+      if (uuid) {
+        var path = Wick.ObjectCache.getObjectByUUID(uuid);
+
+        if (path && !path.parentClip.isRoot) {
+          var clip = path.parentClip;
+          var lineageWithoutRoot = clip.lineage;
+          lineageWithoutRoot.pop();
+          targets = lineageWithoutRoot;
         }
+      }
+    } else if (this.project.activeFrame) {
+      // No clips are under the mouse, so the frame is under the mouse.
+      targets = [this.project.activeFrame];
+    } else {
+      targets = [];
     }
 
-    onKeyUp (e) {
-        this._keysDown = this._keysDown.filter(key => {
-            return key !== e.key;
-        });
+    // Update cursor
+    if (this.project.hideCursor) {
+      this.setCursor("none");
+    } else {
+      if (targets) {
+        clip = targets[0];
+        clip && this.setCursor(clip.cursor);
+      }
     }
 
-    get mousePosition () {
-        return this._mousePosition;
-    }
-
-    get mouseIsDown () {
-        return this._mouseIsDown;
-    }
-
-    get keysDown () {
-        return this._keysDown;
-    }
-
-    get lastKeyDown () {
-        return this._lastKeyDown;
-    }
-
-    get mouseTargets () {
-        return this._mouseTargets;
-    }
-
-    get doubleClickEnabled () {
-        return false;
-    }
-
-    /**
-     * Use the current position of the mouse to determine which object(s) are under the mouse
-     */
-    determineMouseTargets () {
-        var targets = [];
-
-        var hitResult = this.paper.project.hitTest(this.mousePosition, {
-            fill: true,
-            stroke: true,
-            curves: true,
-            segments: true,
-        });
-   
-        // Check for clips under the mouse.
-        if(hitResult) {
-            var uuid = hitResult.item.data.wickUUID;
-            if(uuid) {
-                var path = Wick.ObjectCache.getObjectByUUID(uuid);
-
-                if (path && !path.parentClip.isRoot) {
-                    var clip = path.parentClip;
-                    var lineageWithoutRoot = clip.lineage;
-                    lineageWithoutRoot.pop();
-                    targets = lineageWithoutRoot;
-                }
-            }
-        } else if(this.project.activeFrame) {
-            // No clips are under the mouse, so the frame is under the mouse.
-            targets = [this.project.activeFrame];
-        } else {
-            targets = [];
-        }
-
-        // Update cursor
-        if(this.project.hideCursor) {
-            this.setCursor('none');
-        } else {
-            if (targets) {
-                clip = targets[0];
-                clip && this.setCursor(clip.cursor)
-            }
-        }
-
-        this._mouseTargets = targets;
-    }
+    this._mouseTargets = targets;
+  }
 }

@@ -17,86 +17,90 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
+import paper from "lib/paper.js";
 
 class PaperJSOrderingUtils {
-    /**
-     * Moves the selected items forwards.
-     */
-    static moveForwards (items) {
-        PaperJSOrderingUtils._sortItemsByLayer(items).forEach(layerItems => {
-            PaperJSOrderingUtils._sortItemsByZIndex(layerItems).reverse().forEach(item => {
-                if(item.nextSibling && items.indexOf(item.nextSibling) === -1) {
-                    item.insertAbove(item.nextSibling);
-                }
-            });
+  /**
+   * Moves the selected items forwards.
+   */
+  static moveForwards(items) {
+    PaperJSOrderingUtils._sortItemsByLayer(items).forEach((layerItems) => {
+      PaperJSOrderingUtils._sortItemsByZIndex(layerItems)
+        .reverse()
+        .forEach((item) => {
+          if (item.nextSibling && items.indexOf(item.nextSibling) === -1) {
+            item.insertAbove(item.nextSibling);
+          }
         });
-    }
+    });
+  }
 
-    /**
-     * Moves the selected items backwards.
-     */
-    static moveBackwards (items) {
-        PaperJSOrderingUtils._sortItemsByLayer(items).forEach(layerItems => {
-            PaperJSOrderingUtils._sortItemsByZIndex(layerItems).forEach(item => {
-                if(item.previousSibling && items.indexOf(item.previousSibling) === -1) {
-                    item.insertBelow(item.previousSibling);
-                }
-            });
-        });
-    }
-
-    /**
-     * Brings the selected objects to the front.
-     */
-    static bringToFront (items) {
-        PaperJSOrderingUtils._sortItemsByLayer(items).forEach(layerItems => {
-            PaperJSOrderingUtils._sortItemsByZIndex(layerItems).forEach(item => {
-                item.bringToFront();
-            });
-        });
-    }
-
-    /**
-     * Sends the selected objects to the back.
-     */
-    static sendToBack (items) {
-        PaperJSOrderingUtils._sortItemsByLayer(items).forEach(layerItems => {
-            PaperJSOrderingUtils._sortItemsByZIndex(layerItems).reverse().forEach(item => {
-                item.sendToBack();
-            });
-        });
-    }
-
-    static _sortItemsByLayer (items) {
-        var layerLists = {};
-
-        items.forEach(item => {
-            // Create new list for the item's layer if it doesn't exist
-            var layerID = item.layer.id;
-            if(!layerLists[layerID]) {
-                layerLists[layerID] = [];
-            }
-
-            // Add this item to its corresponding layer list
-            layerLists[layerID].push(item);
-        });
-
-        // Convert id->array object to array of arrays
-        var layerItemsArrays = [];
-        for (var layerID in layerLists) {
-            layerItemsArrays.push(layerLists[layerID])
+  /**
+   * Moves the selected items backwards.
+   */
+  static moveBackwards(items) {
+    PaperJSOrderingUtils._sortItemsByLayer(items).forEach((layerItems) => {
+      PaperJSOrderingUtils._sortItemsByZIndex(layerItems).forEach((item) => {
+        if (item.previousSibling && items.indexOf(item.previousSibling) === -1) {
+          item.insertBelow(item.previousSibling);
         }
-        return layerItemsArrays;
-    }
+      });
+    });
+  }
 
-    static _sortItemsByZIndex (items) {
-        return items.sort(function (a,b) {
-            return a.index - b.index;
+  /**
+   * Brings the selected objects to the front.
+   */
+  static bringToFront(items) {
+    PaperJSOrderingUtils._sortItemsByLayer(items).forEach((layerItems) => {
+      PaperJSOrderingUtils._sortItemsByZIndex(layerItems).forEach((item) => {
+        item.bringToFront();
+      });
+    });
+  }
+
+  /**
+   * Sends the selected objects to the back.
+   */
+  static sendToBack(items) {
+    PaperJSOrderingUtils._sortItemsByLayer(items).forEach((layerItems) => {
+      PaperJSOrderingUtils._sortItemsByZIndex(layerItems)
+        .reverse()
+        .forEach((item) => {
+          item.sendToBack();
         });
+    });
+  }
+
+  static _sortItemsByLayer(items) {
+    var layerLists = {};
+
+    items.forEach((item) => {
+      // Create new list for the item's layer if it doesn't exist
+      var layerID = item.layer.id;
+      if (!layerLists[layerID]) {
+        layerLists[layerID] = [];
+      }
+
+      // Add this item to its corresponding layer list
+      layerLists[layerID].push(item);
+    });
+
+    // Convert id->array object to array of arrays
+    var layerItemsArrays = [];
+    for (var layerID in layerLists) {
+      layerItemsArrays.push(layerLists[layerID]);
     }
-};
+    return layerItemsArrays;
+  }
+
+  static _sortItemsByZIndex(items) {
+    return items.sort(function (a, b) {
+      return a.index - b.index;
+    });
+  }
+}
 
 paper.PaperScope.inject({
-    OrderingUtils: PaperJSOrderingUtils,
+  OrderingUtils: PaperJSOrderingUtils
 });

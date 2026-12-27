@@ -17,199 +17,199 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import paper from 'lib/paper.js';
-import View from './View';
+import paper from "lib/paper.js";
+import View from "./View";
 
 export default class Selection extends View {
-    /**
-     * Create a new Selection view.
-     */
-    constructor () {
-        super();
+  /**
+   * Create a new Selection view.
+   */
+  constructor() {
+    super();
 
-        this.layer = new this.paper.Layer();
+    this.layer = new this.paper.Layer();
 
-        this._widget = new paper.SelectionWidget({
-            layer: this.layer,
-        });
-        this.paper.project.selectionWidget = this._widget;
+    this._widget = new paper.SelectionWidget({
+      layer: this.layer
+    });
+    this.paper.project.selectionWidget = this._widget;
+  }
+
+  /**
+   * The selection widget
+   */
+  get widget() {
+    if (this.dirty) {
+      this.dirty = false;
+      this.render();
     }
+    return this._widget;
+  }
 
-    /**
-     * The selection widget
-     */
-    get widget () {
-        if(this.dirty) {
-            this.dirty = false;
-            this.render();
-        }
-        return this._widget;
-    }
+  /**
+   *
+   */
+  applyChanges() {
+    this.model.widgetRotation = this.widget.rotation;
+    this.model.widgetShear = this.widget.shear;
+    this.model.pivotPoint = {
+      x: this.widget.pivot.x,
+      y: this.widget.pivot.y
+    };
+  }
 
-    /**
-     *
-     */
-    applyChanges () {
-        this.model.widgetRotation = this.widget.rotation;
-        this.model.widgetShear = this.widget.shear;
-        this.model.pivotPoint = {
-            x: this.widget.pivot.x,
-            y: this.widget.pivot.y,
-        };
-    }
+  /**
+   *
+   */
+  get x() {
+    return this.widget.position.x;
+  }
 
-    /**
-     *
-     */
-    get x () {
-        return this.widget.position.x;
-    }
+  set x(x) {
+    this.widget.position = new paper.Point(x, this.widget.position.y);
+    this.model.project.view.applyChanges();
+  }
 
-    set x (x) {
-        this.widget.position = new paper.Point(x, this.widget.position.y);
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  get y() {
+    return this.widget.position.y;
+  }
 
-    /**
-     *
-     */
-    get y () {
-        return this.widget.position.y;
-    }
+  set y(y) {
+    this.widget.position = new paper.Point(this.widget.position.x, y);
+    this.model.project.view.applyChanges();
+  }
 
-    set y (y) {
-        this.widget.position = new paper.Point(this.widget.position.x, y);
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  get width() {
+    return this.widget.width;
+  }
 
-    /**
-     *
-     */
-    get width () {
-        return this.widget.width;
-    }
+  set width(width) {
+    this.widget.width = width;
+    this.model.project.view.applyChanges();
+  }
 
-    set width (width) {
-        this.widget.width = width;
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  get height() {
+    return this.widget.height;
+  }
 
-    /**
-     *
-     */
-    get height () {
-        return this.widget.height;
-    }
+  set height(height) {
+    this.widget.height = height;
+    this.model.project.view.applyChanges();
+  }
 
-    set height (height) {
-        this.widget.height = height;
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  get rotation() {
+    return this.widget.rotation;
+  }
 
-    /**
-     *
-     */
-    get rotation () {
-        return this.widget.rotation;
-    }
+  set rotation(rotation) {
+    this.widget.rotation = rotation;
+    this.model.project.view.applyChanges();
+    this.model.widgetRotation = rotation;
+  }
 
-    set rotation (rotation) {
-        this.widget.rotation = rotation;
-        this.model.project.view.applyChanges();
-        this.model.widgetRotation = rotation;
-    }
+  /**
+   *
+   */
+  get shear() {
+    return this.widget.shear;
+  }
 
-    /**
-     *
-     */
-    get shear () {
-        return this.widget.shear;
-    }
+  set shear(shear) {
+    this.widget.shear = shear;
+    this.model.project.view.applyChanges();
+    this.model.widgetShear = shear;
+  }
 
-    set shear (shear) {
-        this.widget.shear = shear;
-        this.model.project.view.applyChanges();
-        this.model.widgetShear = shear;
-    }
+  /**
+   *
+   */
+  flipHorizontally() {
+    this.widget.flipHorizontally();
+    this.model.project.view.applyChanges();
+  }
 
-    /**
-     *
-     */
-    flipHorizontally () {
-        this.widget.flipHorizontally();
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  flipVertically() {
+    this.widget.flipVertically();
+    this.model.project.view.applyChanges();
+  }
 
-    /**
-     *
-     */
-    flipVertically () {
-        this.widget.flipVertically();
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  sendToBack() {
+    paper.OrderingUtils.sendToBack(this._getSelectedObjectViews());
+    this.model.project.view.applyChanges();
+  }
 
-    /**
-     *
-     */
-    sendToBack () {
-        paper.OrderingUtils.sendToBack(this._getSelectedObjectViews());
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  bringToFront() {
+    paper.OrderingUtils.bringToFront(this._getSelectedObjectViews());
+    this.model.project.view.applyChanges();
+  }
 
-    /**
-     *
-     */
-    bringToFront () {
-        paper.OrderingUtils.bringToFront(this._getSelectedObjectViews());
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  moveForwards() {
+    paper.OrderingUtils.moveForwards(this._getSelectedObjectViews());
+    this.model.project.view.applyChanges();
+  }
 
-    /**
-     *
-     */
-    moveForwards () {
-        paper.OrderingUtils.moveForwards(this._getSelectedObjectViews());
-        this.model.project.view.applyChanges();
-    }
+  /**
+   *
+   */
+  moveBackwards() {
+    paper.OrderingUtils.moveBackwards(this._getSelectedObjectViews());
+    this.model.project.view.applyChanges();
+  }
 
-    /**
-     *
-     */
-    moveBackwards () {
-        paper.OrderingUtils.moveBackwards(this._getSelectedObjectViews());
-        this.model.project.view.applyChanges();
-    }
+  render() {
+    this._widget.build({
+      boxRotation: this.model.widgetRotation,
+      boxShear: this.model.widgetShear,
+      items: this._getSelectedObjectViews(),
+      pivot: new paper.Point(this.model.pivotPoint.x, this.model.pivotPoint.y),
+      useGradientGUI: this.model.useGradientGUI,
+      selectedStopIndex: this.model.selectedStopIndex
+    });
+  }
 
-    render () {
-        this._widget.build({
-            boxRotation: this.model.widgetRotation,
-            boxShear: this.model.widgetShear,
-            items: this._getSelectedObjectViews(),
-            pivot: new paper.Point(this.model.pivotPoint.x, this.model.pivotPoint.y),
-            useGradientGUI: this.model.useGradientGUI,
-            selectedStopIndex: this.model.selectedStopIndex
-        });
-    }
+  _getSelectedObjects() {
+    return this.model.getSelectedObjects("Canvas");
+  }
 
-    _getSelectedObjects () {
-        return this.model.getSelectedObjects('Canvas');
-    }
+  _getObjectViews(objects) {
+    return objects.map((object) => {
+      return object.view.item || object.view.group;
+    });
+  }
 
-    _getObjectViews (objects) {
-        return objects.map(object => {
-            return object.view.item || object.view.group;
-        });
-    }
+  _getObjectsBounds(objects) {
+    return this.widget._calculateBoundingBoxOfItems(this._getObjectViews(objects));
+  }
 
-    _getObjectsBounds (objects) {
-        return this.widget._calculateBoundingBoxOfItems(this._getObjectViews(objects));
-    }
+  _getSelectedObjectViews() {
+    return this._getObjectViews(this._getSelectedObjects());
+  }
 
-    _getSelectedObjectViews () {
-        return this._getObjectViews(this._getSelectedObjects());
-    }
-
-    _getSelectedObjectsBounds () {
-        return this._getObjectsBounds(this._getSelectedObjects());
-    }
+  _getSelectedObjectsBounds() {
+    return this._getObjectsBounds(this._getSelectedObjects());
+  }
 }

@@ -2,12 +2,15 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [
     "*.md",
+    "*.min.js",
     ".github/**",
     ".vscode/**",
-    "engine/**",
     "public/**",
     "svg/**",
-    "fastgif.js"
+    "fastgif.js",
+    "engine/lib/**",
+    "engine/tests/**",
+    "engine/**/wickengine.js"
   ],
 
   "trailingComma": "none"

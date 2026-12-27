@@ -17,61 +17,57 @@
  * along with Wick Engine.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import JSZip from 'lib/jszip.js';
-import Wick from 'src/Wick';
+import JSZip from "lib/jszip.js";
+import Wick from "src/Wick";
 
 /**
  * Utility class for bundling Wick projects inside ZIP files.
  */
 export default class ZIPExport {
-    static bundleProject (project, done) {
-        this._downloadDependenciesFiles(items => {
-            Wick.WickFile.toWickFile(project, wickFile => {
-                this._bundleFilesIntoZip(wickFile, items, done);
-            });
-        });
-    }
-
-    static _downloadDependenciesFiles (done) {
-      var list = [];
-      var urls = [
-          "index.html",
-          "preloadjs.min.js",
-          "wickengine.js",
-      ];
-      var results = [];
-
-      urls.forEach(function(url, i) {
-          list.push(
-              fetch(Wick.resourcepath + url).then(function(res){
-                  results[i] = {
-                      data: res.blob(),
-                      name: url,
-                  }
-              })
-          );
+  static bundleProject(project, done) {
+    this._downloadDependenciesFiles((items) => {
+      Wick.WickFile.toWickFile(project, (wickFile) => {
+        this._bundleFilesIntoZip(wickFile, items, done);
       });
+    });
+  }
 
-      Promise
-          .all(list)
-          .then(function() {
-              done(results);
-          });
-    }
+  static _downloadDependenciesFiles(done) {
+    var list = [];
+    var urls = ["index.html", "preloadjs.min.js", "wickengine.js"];
+    var results = [];
 
-    static _bundleFilesIntoZip (wickFile, dependenciesFiles, done) {
-        var zip = new JSZip();
-        dependenciesFiles.forEach(file => {
-            zip.file(file.name, file.data);
-        });
-        zip.file('project.wick', wickFile);
+    urls.forEach(function (url, i) {
+      list.push(
+        fetch(Wick.resourcepath + url).then(function (res) {
+          results[i] = {
+            data: res.blob(),
+            name: url
+          };
+        })
+      );
+    });
 
-        zip.generateAsync({
-            type:"blob",
-            compression: "DEFLATE",
-            compressionOptions: {
-                level: 9
-            },
-        }).then(done);
-    }
+    Promise.all(list).then(function () {
+      done(results);
+    });
+  }
+
+  static _bundleFilesIntoZip(wickFile, dependenciesFiles, done) {
+    var zip = new JSZip();
+    dependenciesFiles.forEach((file) => {
+      zip.file(file.name, file.data);
+    });
+    zip.file("project.wick", wickFile);
+
+    zip
+      .generateAsync({
+        type: "blob",
+        compression: "DEFLATE",
+        compressionOptions: {
+          level: 9
+        }
+      })
+      .then(done);
+  }
 }
