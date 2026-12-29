@@ -1,4 +1,32 @@
 describe('Wick.GUIElement.Project', function() {
+    it('should draw the full frame of waveform after a sound offset', function () {
+        var project = new Wick.Project();
+        project.framerate = 10;
+        var frame = project.activeFrame;
+        frame.end = 10;
+        frame.soundStart = 500;
+
+        // Four half-second bands. The frame should show only the middle two.
+        var waveform = document.createElement('canvas');
+        waveform.width = 1200;
+        waveform.height = 40;
+        var ctx = waveform.getContext('2d');
+        ['red', 'lime', 'blue', 'yellow'].forEach(function (color, index) {
+            ctx.fillStyle = color;
+            ctx.fillRect(index * 300, 0, 300, waveform.height);
+        });
+        Object.defineProperty(frame, 'sound', {value: {duration: 2, waveform: waveform}});
+
+        var gui = frame.guiElement;
+        gui.canvas.width = frame.length * gui.gridCellWidth;
+        gui.draw();
+        function pixelAt(x) {
+            return Array.from(gui.ctx.getImageData(x, gui.gridCellHeight / 2, 1, 1).data);
+        }
+        expect(pixelAt(gui.canvas.width / 4)).to.deep.equal([0, 255, 0, 255]);
+        expect(pixelAt(gui.canvas.width * 3 / 4)).to.deep.equal([0, 0, 255, 255]);
+    });
+
     it('should render timeline correctly', function () {
         var project = new Wick.Project();
 
