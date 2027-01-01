@@ -1,0 +1,54 @@
+import { describe, it, expect } from "vitest";
+import "../../dist/wickengine";
+
+describe("Wick.Tools.None", function () {
+  it("should activate without errors", function () {
+    var project = new Wick.Project();
+    project.tools.none.activate();
+  });
+
+  it("should fire warnings when clicked (no frame)", () =>
+    new Promise((done) => {
+      var project = new Wick.Project();
+      project.activeFrame.remove();
+
+      project.view.render();
+      project.onError((e) => {
+        expect(e).to.equal("CLICK_NOT_ALLOWED_NO_FRAME");
+        done();
+      });
+
+      project.tools.none.activate();
+      project.tools.none.onMouseDown({});
+    }));
+
+  it("should fire warnings when clicked (layer locked)", () =>
+    new Promise((done) => {
+      var project = new Wick.Project();
+      project.activeLayer.locked = true;
+
+      project.view.render();
+      project.onError((e) => {
+        expect(e).to.equal("CLICK_NOT_ALLOWED_LAYER_LOCKED");
+        done();
+      });
+
+      project.tools.none.activate();
+      project.tools.none.onMouseDown({});
+    }));
+
+  it("should fire warnings when clicked (layer hidden)", () =>
+    new Promise((done) => {
+      var project = new Wick.Project();
+      project.activeLayer.hidden = true;
+
+      project.view.render();
+      project.onError((e) => {
+        expect(e).to.equal("CLICK_NOT_ALLOWED_LAYER_HIDDEN");
+        done();
+      });
+
+      project.tools.none.activate();
+      project.tools.none.onMouseDown({});
+    }));
+});

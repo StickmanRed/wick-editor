@@ -9,7 +9,6 @@
     "svg/**",
     "fastgif.js",
     "engine/lib/**",
-    "engine/tests/**",
     "engine/**/wickengine.js"
   ],
 
