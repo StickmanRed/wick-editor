@@ -1,25 +1,29 @@
-describe('Wick.Tools.Line', function() {
-    it('should activate without errors', function() {
-        var project = new Wick.Project();
-        project.tools.line.activate();
-    });
+import { describe, it, expect } from "vitest";
+import "../../dist/wickengine";
 
-    it('Should draw a line', function(done) {
-        var project = new Wick.Project();
-        var line = project.tools.line;
+describe("Wick.Tools.Line", function () {
+  it("should activate without errors", function () {
+    var project = new Wick.Project();
+    project.tools.line.activate();
+  });
 
-        project.view.render();
+  it("Should draw a line", () =>
+    new Promise((done) => {
+      var project = new Wick.Project();
+      var line = project.tools.line;
 
-        project.view.on('canvasModified', function (e) {
-            expect(project.activeFrame.paths.length).to.equal(1);
-            done();
-        });
+      project.view.render();
 
-        line.activate();
-        line.onMouseDown({point: new paper.Point(25,25), modifiers: {}});
-        line.onMouseDrag({point: new paper.Point(75,75), modifiers: {}});
-        line.onMouseUp({point: new paper.Point(75,75), modifiers: {}});
-    });
+      project.view.on("canvasModified", function (_e) {
+        expect(project.activeFrame.paths.length).to.equal(1);
+        done();
+      });
+
+      line.activate();
+      line.onMouseDown({ point: new paper.Point(25, 25), modifiers: {} });
+      line.onMouseDrag({ point: new paper.Point(75, 75), modifiers: {} });
+      line.onMouseUp({ point: new paper.Point(75, 75), modifiers: {} });
+    }));
 });
 
 /*
