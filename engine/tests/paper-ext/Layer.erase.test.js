@@ -1,9 +1,8 @@
 import { describe, it, expect } from "vitest";
 import "../../dist/wickengine";
+const paper = Wick.View.paperScope;
 
 describe("Paper.Layer.erase", function () {
-  const paper = Wick.View.paperScope;
-
   it("should call erase() on an empty layer with an empty path without errors", function () {
     var layer = new paper.Layer();
     layer.erase(new paper.Path({ insert: false }));
