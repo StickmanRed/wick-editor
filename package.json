@@ -9,16 +9,16 @@
     "url": "https://github.com/StickmanRed/wick-editor.git"
   },
   "scripts": {
-    "start": "vite",
-    "build": "vite build",
+    "start": "vp dev",
+    "build": "vp build",
     "build-engine": "cd engine && npm run build",
     "test": "",
-    "test-engine": "cd engine && vitest --config=vitest.browser.config.js",
-    "format": "oxfmt",
-    "lint": "oxlint",
+    "test-engine": "cd engine && vp test --config=vitest.browser.config.js",
+    "format": "vp fmt",
+    "lint": "vp lint",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build -a",
-    "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%/&vite build&gh-pages -d build --dest %npm_config_pagename%"
+    "deploy-subpage": "set PUBLIC_URL=/wick-editor/%npm_config_pagename%/&vp build&gh-pages -d build --dest %npm_config_pagename%"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -49,15 +49,17 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
-    "@vitest/browser-preview": "^5.1.2",
-    "@vitest/ui": "^5.1.2",
+    "@vitest/ui": "5.1.2",
     "gh-pages": "^5.0.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
     "rolldown": "^1.4.0",
     "sass": "^1.108.2",
     "shx": "^0.4.0",
-    "vite": "^8.4.2",
-    "vitest": "^5.1.2"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vitest": "5.1.2"
   }
 }

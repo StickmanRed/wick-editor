@@ -1,5 +1,5 @@
-import { defineConfig } from "vitest/config";
-import { preview } from "@vitest/browser-preview";
+import { defineConfig } from "vite-plus";
+import { preview } from "vite-plus/test/browser-preview";
 import path from "node:path";
 import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);

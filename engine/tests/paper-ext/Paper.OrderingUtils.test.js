@@ -1,4 +1,4 @@
-import { describe, it } from "vitest";
+import { describe, it } from "vite-plus/test";
 
 describe("Paper.OrderingUtils", function () {
   describe("#sendToBack", function () {
